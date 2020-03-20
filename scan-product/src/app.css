@@ -20,6 +20,43 @@ This is where the vast majority of your CSS code goes. */
 The following CSS rule changes the font size of all Buttons that have the
 "-primary" class modifier.
 */
-Button.-primary {
+/* Button.-primary {
     font-size: 18;
+} */
+
+.mdi {
+    font-family: "Material Icons", "MaterialIcons-Regular";
+  }
+  
+.fa {
+    font-family: "FontAwesome", "fontawesome-webfont";
+}
+
+ActivityIndicator {
+    color: black;
+    background-color: whitesmoke;
+    border-radius: 50;
+    padding: 5;
+    width: 50;
+    height: 50;
+}
+
+.icon-sm {
+    text-align: center;
+    font-size: 22;
+    vertical-align: center;
+    color: rgb(60, 64, 78);;
+}
+
+.icon-md {
+    text-align: center;
+    font-size: 28;
+    vertical-align: center;
+}
+
+.icon-bg {
+    text-align: center;
+    font-size: 130;
+    vertical-align: center;
+    color: rgb(60, 64, 78);;
 }

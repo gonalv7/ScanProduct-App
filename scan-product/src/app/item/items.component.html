@@ -9,10 +9,7 @@ So you can still use template expressions, bindings, templates as well as all th
 <!--
 The ActionBar is the NativeScript common abstraction over the Android ActionBar and iOS NavigationBar.
 http://docs.nativescript.org/ui/action-bar
--->
-<ActionBar title="My App">
-</ActionBar>
-
+--> 
 <!--
 The GridLayout arranges its child elements in a table structure of rows and columns.
 A cell can contain multiple child elements, they can span over multiple rows and columns,
@@ -23,12 +20,14 @@ These components make use of the NativeScript core theme, which styles them with
 The theme also provides a set of helper class names such as p-20, h1, h2, and text-center to enhance styling.
 You can learn more about the NativeScript core theme at https://github.com/nativescript/theme
 -->
-<GridLayout>
-    <ListView [items]="items">
-        <ng-template let-item="item">
-            <StackLayout>
-                <Label [nsRouterLink]="['/item', item.id]" [text]="item.name"></Label>
-            </StackLayout>
-        </ng-template>
-    </ListView>
-</GridLayout>
+<ActBarTitle row="0" [showBackButton]="true" [barTitle]="'Titulo'" [firstActionIcon]="'mdi-share'">
+    <GridLayout row="1">
+        <ListView [items]="items">
+            <ng-template let-item="item">
+                <StackLayout>
+                    <Label [nsRouterLink]="['/item', item.id]" [text]="item.name"></Label>
+                </StackLayout>
+            </ng-template>
+        </ListView>
+    </GridLayout>
+</ActBarTitle>

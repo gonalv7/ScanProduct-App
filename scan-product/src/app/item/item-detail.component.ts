@@ -3,6 +3,7 @@ import { ActivatedRoute } from "@angular/router";
 
 import { Item } from "./item";
 import { ItemService } from "./item.service";
+import { Page } from "tns-core-modules/ui/page/page";
 
 @Component({
     selector: "ns-details",
@@ -13,11 +14,13 @@ export class ItemDetailComponent implements OnInit {
 
     constructor(
         private itemService: ItemService,
-        private route: ActivatedRoute
+        private route: ActivatedRoute,
+        private page: Page
     ) { }
 
     ngOnInit(): void {
         const id = +this.route.snapshot.params.id;
         this.item = this.itemService.getItem(id);
+        this.page.actionBarHidden = true;
     }
 }
