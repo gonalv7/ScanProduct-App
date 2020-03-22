@@ -1,0 +1,18 @@
+.login-background {
+  background: linear-gradient(to bottom, lightblue,#302b63,#24243e);
+}
+
+.card-style {
+  font-size: 14px;
+  background: #fff
+}
+
+.btn-login{
+  background: #008CBA;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+
+}
+
+
