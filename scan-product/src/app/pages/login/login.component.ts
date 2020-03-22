@@ -31,7 +31,7 @@ export class LoginComponent implements OnInit {
                 ApplicationSettings.setBoolean("authenticated", true);
                 this.router.navigate(["/secure"], { clearHistory: true });
             } else {
-               // (new SnackBar()).simple("Incorrect Credentials!");
+
             }
         } else {
         }
