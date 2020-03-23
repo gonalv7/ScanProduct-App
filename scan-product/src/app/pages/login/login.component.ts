@@ -22,9 +22,6 @@ export class LoginComponent implements OnInit {
     }
 
     public ngOnInit() {
-        if(ApplicationSettings.getBoolean("authenticated", false)) {
-            this.router.navigate(["/secure"], { clearHistory: true });
-        }
     }
 
     public login() {
