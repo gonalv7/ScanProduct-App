@@ -10,6 +10,7 @@ import { IfAndroidDirective, IfIosDirective } from './utils/if-platform.directiv
 import { ItemsComponent } from "./item/items.component";
 import { ItemDetailComponent } from "./item/item-detail.component";
 import { ActionBarTitleComponent } from "./components/action-bar/action-bar-title.component";
+import { DevicePictureComponent } from "./components/device-picture/device-picture.component";
 
 
 @NgModule({
@@ -32,7 +33,8 @@ import { ActionBarTitleComponent } from "./components/action-bar/action-bar-titl
         IfIosDirective,
         ItemsComponent,
         ItemDetailComponent,
-        ActionBarTitleComponent
+        ActionBarTitleComponent,
+        DevicePictureComponent
     ],
     providers: [],
     schemas: [

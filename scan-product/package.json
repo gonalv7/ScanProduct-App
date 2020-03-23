@@ -1,11 +1,11 @@
 {
   "nativescript": {
     "id": "org.nativescript.scanproduct",
-    "tns-android": {
-      "version": "6.3.1"
-    },
     "tns-ios": {
       "version": "6.3.0"
+    },
+    "tns-android": {
+      "version": "6.4.1"
     }
   },
   "description": "NativeScript Application",
@@ -23,6 +23,9 @@
     "@nativescript/theme": "~2.2.1",
     "nativescript-angular": "~8.20.3",
     "nativescript-ngx-fonticon": "^5.0.2",
+    "nativescript-advanced-permissions": "^1.2.0",
+    "nativescript-camera": "^4.0.2",
+    "nativescript-imagepicker": "^6.0.3",
     "reflect-metadata": "~0.1.12",
     "rxjs": "^6.4.0",
     "tns-core-modules": "~6.3.0",

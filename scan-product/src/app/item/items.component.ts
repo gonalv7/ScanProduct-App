@@ -11,10 +11,9 @@ import { Page } from "tns-core-modules/ui/page/page";
 export class ItemsComponent implements OnInit {
     items: Array<Item>;
 
-    constructor(private itemService: ItemService, private _page: Page) { }
+    constructor(private itemService: ItemService) { }
 
     ngOnInit(): void {
-        this._page.actionBarHidden = true;
         this.items = this.itemService.getItems();
     }
 }
