@@ -11,6 +11,7 @@ import { ItemsComponent } from "./item/items.component";
 import { ItemDetailComponent } from "./item/item-detail.component";
 import { ActionBarTitleComponent } from "./components/action-bar/action-bar-title.component";
 import { DevicePictureComponent } from "./components/device-picture/device-picture.component";
+import { LoginComponent } from "./pages/login/login.component";
 
 
 @NgModule({
@@ -34,7 +35,8 @@ import { DevicePictureComponent } from "./components/device-picture/device-pictu
         ItemsComponent,
         ItemDetailComponent,
         ActionBarTitleComponent,
-        DevicePictureComponent
+        DevicePictureComponent,
+        LoginComponent
     ],
     providers: [],
     schemas: [
