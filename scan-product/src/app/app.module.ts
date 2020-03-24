@@ -1,16 +1,17 @@
 import { NgModule, NO_ERRORS_SCHEMA } from "@angular/core";
 import { NativeScriptModule } from "nativescript-angular/nativescript.module";
+import { NativeScriptFormsModule } from "nativescript-angular/forms";
+import { TNSFontIconModule } from "nativescript-ngx-fonticon";
+import { NativeScriptHttpClientModule } from "nativescript-angular/http-client";
 
 import { AppRoutingModule } from "./app-routing.module";
 import { AppComponent } from "./app.component";
+import { IfAndroidDirective, IfIosDirective } from './utils/if-platform.directive';
 import { ItemsComponent } from "./item/items.component";
 import { ItemDetailComponent } from "./item/item-detail.component";
+import { ActionBarTitleComponent } from "./components/action-bar/action-bar-title.component";
+import { LoginComponent } from "./pages/login/login.component";
 
-// Uncomment and add to NgModule imports if you need to use two-way binding
-// import { NativeScriptFormsModule } from "nativescript-angular/forms";
-
-// Uncomment and add to NgModule imports if you need to use the HttpClient wrapper
-// import { NativeScriptHttpClientModule } from "nativescript-angular/http-client";
 
 @NgModule({
     bootstrap: [
@@ -18,12 +19,22 @@ import { ItemDetailComponent } from "./item/item-detail.component";
     ],
     imports: [
         NativeScriptModule,
-        AppRoutingModule
+        AppRoutingModule,
+        NativeScriptFormsModule,
+        NativeScriptHttpClientModule,
+        TNSFontIconModule.forRoot({
+            fa: require("../assets/css/font-awesome.css"),
+            mdi: require("../assets/css/material-design-icons.css")
+        }),
     ],
     declarations: [
         AppComponent,
+        IfAndroidDirective,
+        IfIosDirective,
         ItemsComponent,
-        ItemDetailComponent
+        ItemDetailComponent,
+        ActionBarTitleComponent,
+        LoginComponent
     ],
     providers: [],
     schemas: [
