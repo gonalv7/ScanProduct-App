@@ -60,3 +60,8 @@ ActivityIndicator {
     vertical-align: center;
     color: rgb(60, 64, 78);;
 }
+
+.text-link {
+    color: dodgerblue;
+    text-decoration: underline;
+  }

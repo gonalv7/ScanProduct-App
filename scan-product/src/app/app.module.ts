@@ -7,11 +7,10 @@ import { NativeScriptHttpClientModule } from "nativescript-angular/http-client";
 import { AppRoutingModule } from "./app-routing.module";
 import { AppComponent } from "./app.component";
 import { IfAndroidDirective, IfIosDirective } from './utils/if-platform.directive';
-import { ItemsComponent } from "./item/items.component";
-import { ItemDetailComponent } from "./item/item-detail.component";
 import { ActionBarTitleComponent } from "./components/action-bar/action-bar-title.component";
 import { DevicePictureComponent } from "./components/device-picture/device-picture.component";
 import { LoginComponent } from "./pages/login/login.component";
+import { RegisterProductComponent } from "./pages/register-product/register-product.component";
 
 
 @NgModule({
@@ -32,11 +31,10 @@ import { LoginComponent } from "./pages/login/login.component";
         AppComponent,
         IfAndroidDirective,
         IfIosDirective,
-        ItemsComponent,
-        ItemDetailComponent,
         ActionBarTitleComponent,
         DevicePictureComponent,
-        LoginComponent
+        LoginComponent,
+        RegisterProductComponent
     ],
     providers: [],
     schemas: [

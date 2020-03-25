@@ -25,11 +25,12 @@ export class LoginComponent implements OnInit {
     }
 
     public login() {
-        if(this.user.email && this.user.password) {
-            //llamar al servicio
-        } else {
-            DialogUtils.showErrorDialog("Error", "Debe ingresar todos los campos");
-        }
+        // if(this.user.email && this.user.password) {
+        //     //llamar al servicio
+        // } else {
+        //     DialogUtils.showErrorDialog("Error", "Debe ingresar todos los campos");
+        // }
+        this.router.navigateByUrl("/register-product");
     }
 
 }

@@ -8,11 +8,10 @@ import * as imagepicker from 'nativescript-imagepicker';
 import { ImageAsset } from 'tns-core-modules/image-asset/image-asset';
 
 export class CameraUtils {
-    static selectCameraOrGalleryOption(cameraEffect: () => void) {
+    static selectCameraOrGalleryOption() {
         let image : ImageAsset;
         let file: string;
         return new Promise((resolve, reject) => {
-            cameraEffect();
             dialogs.action({
                 message: 'Elija una opción',
                 cancelButtonText: 'Cancelar',
@@ -27,13 +26,12 @@ export class CameraUtils {
                             image = picture;
                             fromAsset(picture).then(res => {
                                 imageSource = res;
-                                const base64 = imageSource.toBase64String('jpeg',0);
+                                const base64 = imageSource.toBase64String('jpeg', 0);
                                 file = 'data:image/jpeg;base64,' + base64;
+                                resolve({"image": image, "file": file});
                             });
-                            cameraEffect();
-                            resolve({"image": image, "file": file})
                         }, (error) => {
-                            cameraEffect();
+                            console.log(error);
                         });
                     }
                 } else if (result === 'Escoger de galeria') {
@@ -53,18 +51,16 @@ export class CameraUtils {
                                 image = selection[0];
                                 fromAsset(selection[0]).then(res => {
                                     imageSource = res;
-                                    const base64 = imageSource.toBase64String('jpeg',0);
+                                    const base64 = imageSource.toBase64String('jpeg', 0);
                                     file = 'data:image/jpeg;base64,' + base64;
-                                    resolve({"image": image, "file": file})
+                                    resolve({"image": image, "file": file});
                                 });
                             }
-                            cameraEffect();
                         }).catch((error) => {
-                            cameraEffect();
+                            console.log(error);
                         });
                     }
                 } else {
-                    cameraEffect();
                 }
             });
         });
