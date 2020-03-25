@@ -1,5 +1,4 @@
-.icon-camera {
-    border-radius: 40;
-    width: 34;
-    height: 32;
+Image {
+    border-color:lightgray;
+    border-width: 2;
 }
