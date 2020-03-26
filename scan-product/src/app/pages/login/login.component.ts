@@ -30,7 +30,7 @@ export class LoginComponent implements OnInit {
         // } else {
         //     DialogUtils.showErrorDialog("Error", "Debe ingresar todos los campos");
         // }
-        this.router.navigateByUrl("/register-product");
+        this.router.navigateByUrl("/valorate-product");
     }
 
 }

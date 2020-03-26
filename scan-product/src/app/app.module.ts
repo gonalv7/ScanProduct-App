@@ -3,6 +3,7 @@ import { NativeScriptModule } from "nativescript-angular/nativescript.module";
 import { NativeScriptFormsModule } from "nativescript-angular/forms";
 import { TNSFontIconModule } from "nativescript-ngx-fonticon";
 import { NativeScriptHttpClientModule } from "nativescript-angular/http-client";
+import { TNSCheckBoxModule } from '@nstudio/nativescript-checkbox/angular';
 
 import { AppRoutingModule } from "./app-routing.module";
 import { AppComponent } from "./app.component";
@@ -11,6 +12,7 @@ import { ActionBarTitleComponent } from "./components/action-bar/action-bar-titl
 import { DevicePictureComponent } from "./components/device-picture/device-picture.component";
 import { LoginComponent } from "./pages/login/login.component";
 import { RegisterProductComponent } from "./pages/register-product/register-product.component";
+import { ValorateProductComponent } from "./pages/valorate-product/valorate-product.component";
 
 
 @NgModule({
@@ -26,6 +28,7 @@ import { RegisterProductComponent } from "./pages/register-product/register-prod
             fa: require("../assets/css/font-awesome.css"),
             mdi: require("../assets/css/material-design-icons.css")
         }),
+        TNSCheckBoxModule
     ],
     declarations: [
         AppComponent,
@@ -34,7 +37,8 @@ import { RegisterProductComponent } from "./pages/register-product/register-prod
         ActionBarTitleComponent,
         DevicePictureComponent,
         LoginComponent,
-        RegisterProductComponent
+        RegisterProductComponent,
+        ValorateProductComponent
     ],
     providers: [],
     schemas: [
