@@ -18,5 +18,8 @@
             <Label [text]="firstActionIcon | fonticon" class="mdi icon-md" (tap)="excecuteFirstAction()" [ngStyle]="{ 'color': firstActionTapColor}"></Label>
         </StackLayout>
     </StackLayout>
-    <ng-content></ng-content>
+    <GridLayout row="1">
+        <ng-content></ng-content>
+        <ActivityIndicator [busy]="showSpinner" [visibility]="showSpinner ? 'visible' : 'collapse'"></ActivityIndicator>
+    </GridLayout>
 </GridLayout>

@@ -45,6 +45,8 @@ ActivityIndicator {
     padding: 5;
     width: 50;
     height: 50;
+    horizontal-alignment: center;
+    vertical-alignment: center;
 }
 
 .icon-sm {

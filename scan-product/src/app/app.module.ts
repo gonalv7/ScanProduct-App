@@ -8,11 +8,12 @@ import { TNSCheckBoxModule } from '@nstudio/nativescript-checkbox/angular';
 import { AppRoutingModule } from "./app-routing.module";
 import { AppComponent } from "./app.component";
 import { IfAndroidDirective, IfIosDirective } from './utils/if-platform.directive';
-import { ActionBarTitleComponent } from "./components/action-bar/action-bar-title.component";
+import { ActionBarContainerComponent } from "./components/action-bar-container/action-bar-container.component";
 import { DevicePictureComponent } from "./components/device-picture/device-picture.component";
 import { LoginComponent } from "./pages/login/login.component";
 import { RegisterProductComponent } from "./pages/register-product/register-product.component";
 import { ValorateProductComponent } from "./pages/valorate-product/valorate-product.component";
+import { ServiceUtils } from './utils/service-util';
 
 
 @NgModule({
@@ -34,13 +35,15 @@ import { ValorateProductComponent } from "./pages/valorate-product/valorate-prod
         AppComponent,
         IfAndroidDirective,
         IfIosDirective,
-        ActionBarTitleComponent,
+        ActionBarContainerComponent,
         DevicePictureComponent,
         LoginComponent,
         RegisterProductComponent,
         ValorateProductComponent
     ],
-    providers: [],
+    providers: [
+        ServiceUtils
+    ],
     schemas: [
         NO_ERRORS_SCHEMA
     ]

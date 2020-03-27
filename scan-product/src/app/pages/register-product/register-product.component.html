@@ -1,4 +1,4 @@
-<ActBarTitle [showBackButton]="true" [barTitle]="'Nuevo Producto'" [firstActionIcon]="''">
+<ActBarContainer [showBackButton]="true" [barTitle]="'Nuevo Producto'" [firstActionIcon]="''" [showSpinner]="showSpinner">
     <FlexBoxLayout row="1" flexDirection="column" justifyContent="space-between" class="m-20">
         <TextField hint="Ingrese nombre de producto" class="h3" [(ngModel)]="product.name"></TextField>
         <DevicePicture (getPictureEvent)="getFirstPicture($event)"></DevicePicture>
@@ -6,4 +6,4 @@
         <DevicePicture (getPictureEvent)="getThirdPicture($event)"></DevicePicture>
         <Button class="btn btn-primary" text="Guardar" (tap)="createProduct()"></Button>
     </FlexBoxLayout>
-</ActBarTitle>
+</ActBarContainer>
