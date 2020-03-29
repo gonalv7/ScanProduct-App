@@ -1,20 +1,19 @@
 import { NgModule } from "@angular/core";
 import { NativeScriptRouterModule } from "nativescript-angular/router";
 import { Routes } from "@angular/router";
-
-import { ItemsComponent } from "./item/items.component";
-import { ItemDetailComponent } from "./item/item-detail.component";
 import { LoginComponent } from "./pages/login/login.component";
 import { StoreRegistryComponent } from "./pages/store-registry/store-registry.component";
 import { ScanProductComponent } from "./pages/scan-product/scan-product.component";
+import { RegisterProductComponent } from "./pages/register-product/register-product.component";
+import { ValorateProductComponent } from "./pages/valorate-product/valorate-product.component";
 
 const routes: Routes = [
     { path: "", redirectTo: "/login", pathMatch: "full" },
-    { path: "items", component: ItemsComponent },
     { path: "login", component: LoginComponent },
-    { path: "item/:id", component: ItemDetailComponent },
     { path: "store-registry", component: StoreRegistryComponent },
-    { path: "scan-product", component: ScanProductComponent }
+    { path: "scan-product", component: ScanProductComponent },
+    { path: "register-product", component: RegisterProductComponent },
+    { path: "valorate-product", component: ValorateProductComponent }
 ];
 
 @NgModule({

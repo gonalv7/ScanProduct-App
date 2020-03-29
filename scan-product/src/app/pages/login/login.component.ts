@@ -1,6 +1,4 @@
 import { Component, OnInit } from "@angular/core";
-import { RouterExtensions } from "nativescript-angular/router";
-import * as ApplicationSettings from "tns-core-modules/application-settings";
 import { registerElement } from 'nativescript-angular/element-registry';
 import { CardView } from '@nstudio/nativescript-cardview';
 import { DialogUtils } from "~/app/utils/dialog-utils";
@@ -30,6 +28,11 @@ export class LoginComponent implements OnInit {
         } else {
             DialogUtils.showErrorDialog("Error", "Debe ingresar todos los campos");
         }
+        // if(this.user.email && this.user.password) {
+        //     //llamar al servicio
+        // } else {
+        //     DialogUtils.showErrorDialog("Error", "Debe ingresar todos los campos");
+        // }
     }
 
 }

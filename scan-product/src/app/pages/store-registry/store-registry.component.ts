@@ -9,7 +9,8 @@ registerElement('CardView', () => CardView);
 
 @Component({
     moduleId: module.id,
-    templateUrl: "store-registry.component.html"
+    templateUrl: "store-registry.component.html",
+    styleUrls: ['./store-registry-common.css'],
 })
 export class StoreRegistryComponent implements OnInit {
     store: Store;

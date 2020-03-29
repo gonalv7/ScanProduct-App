@@ -4,6 +4,7 @@ import { registerElement } from 'nativescript-angular/element-registry';
 import { CardView } from '@nstudio/nativescript-cardview';
 import { Page } from 'tns-core-modules/ui/page';
 import { BarcodeScanner } from 'nativescript-barcodescanner';
+import { DialogUtils } from "~/app/utils/dialog-utils";
 registerElement('CardView', () => CardView);
 
 @Component({
@@ -44,7 +45,7 @@ export class ScanProductComponent implements OnInit {
           showTorchButton: true,
         }).then(
           (result) => {
-              //get product
+             this.router.navigateByUrl("/register-product");
           },
           (error) => {
           }

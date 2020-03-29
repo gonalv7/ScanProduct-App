@@ -3,16 +3,19 @@ import { NativeScriptModule } from "nativescript-angular/nativescript.module";
 import { NativeScriptFormsModule } from "nativescript-angular/forms";
 import { TNSFontIconModule } from "nativescript-ngx-fonticon";
 import { NativeScriptHttpClientModule } from "nativescript-angular/http-client";
+import { TNSCheckBoxModule } from '@nstudio/nativescript-checkbox/angular';
 
 import { AppRoutingModule } from "./app-routing.module";
 import { AppComponent } from "./app.component";
 import { IfAndroidDirective, IfIosDirective } from './utils/if-platform.directive';
-import { ItemsComponent } from "./item/items.component";
-import { ItemDetailComponent } from "./item/item-detail.component";
-import { ActionBarTitleComponent } from "./components/action-bar/action-bar-title.component";
+import { ActionBarContainerComponent } from "./components/action-bar-container/action-bar-container.component";
+import { DevicePictureComponent } from "./components/device-picture/device-picture.component";
 import { LoginComponent } from "./pages/login/login.component";
 import { StoreRegistryComponent } from "./pages/store-registry/store-registry.component";
 import { ScanProductComponent } from "./pages/scan-product/scan-product.component";
+import { RegisterProductComponent } from "./pages/register-product/register-product.component";
+import { ValorateProductComponent } from "./pages/valorate-product/valorate-product.component";
+import { ServiceUtils } from './utils/service-util';
 
 
 @NgModule({
@@ -28,19 +31,24 @@ import { ScanProductComponent } from "./pages/scan-product/scan-product.componen
             fa: require("../assets/css/font-awesome.css"),
             mdi: require("../assets/css/material-design-icons.css")
         }),
+        TNSCheckBoxModule
     ],
     declarations: [
         AppComponent,
         IfAndroidDirective,
         IfIosDirective,
-        ItemsComponent,
-        ItemDetailComponent,
-        ActionBarTitleComponent,
         LoginComponent,
         StoreRegistryComponent,
-        ScanProductComponent
+        ScanProductComponent,
+        ActionBarContainerComponent,
+        DevicePictureComponent,
+        LoginComponent,
+        RegisterProductComponent,
+        ValorateProductComponent
     ],
-    providers: [],
+    providers: [
+        ServiceUtils
+    ],
     schemas: [
         NO_ERRORS_SCHEMA
     ]

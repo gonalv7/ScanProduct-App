@@ -3,17 +3,18 @@ import { RouterExtensions } from 'nativescript-angular/router';
 
 
 @Component({
-  selector: 'ActBarTitle',
+  selector: 'ActBarContainer',
   moduleId: module.id,
-  templateUrl: './action-bar-title.component.html',
-  styleUrls: ['./action-bar-common.css'],
+  templateUrl: './action-bar-container.component.html',
+  styleUrls: ['./action-bar-container-common.css'],
 })
-export class ActionBarTitleComponent implements OnInit {
+export class ActionBarContainerComponent implements OnInit {
   tapColor: string;
   firstActionTapColor: string;
   @Input() firstActionIcon: string;
   @Input() secondActionIcon: string;
   @Input() showBackButton: boolean;
+  @Input() showSpinner: boolean = false;
   @Input('barTitle') barTitle: string;
   @Output() firstActionEvent = new EventEmitter<string>();
   @Output() secondActionEvent = new EventEmitter<string>();
