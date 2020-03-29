@@ -11,6 +11,8 @@ import { ItemsComponent } from "./item/items.component";
 import { ItemDetailComponent } from "./item/item-detail.component";
 import { ActionBarTitleComponent } from "./components/action-bar/action-bar-title.component";
 import { LoginComponent } from "./pages/login/login.component";
+import { StoreRegistryComponent } from "./pages/store-registry/store-registry.component";
+import { ScanProductComponent } from "./pages/scan-product/scan-product.component";
 
 
 @NgModule({
@@ -34,7 +36,9 @@ import { LoginComponent } from "./pages/login/login.component";
         ItemsComponent,
         ItemDetailComponent,
         ActionBarTitleComponent,
-        LoginComponent
+        LoginComponent,
+        StoreRegistryComponent,
+        ScanProductComponent
     ],
     providers: [],
     schemas: [

@@ -48,15 +48,28 @@ ActivityIndicator {
     color: rgb(60, 64, 78);;
 }
 
-.icon-md {
-    text-align: center;
-    font-size: 28;
-    vertical-align: center;
-}
-
-.icon-bg {
-    text-align: center;
-    font-size: 130;
-    vertical-align: center;
-    color: rgb(60, 64, 78);;
-}
+.login-background {
+    background: linear-gradient(to bottom, lightblue,#302b63,#24243e);
+  }
+  
+  .card-style {
+    font-size: 16px;
+    background: #F5F5F5
+  }
+  
+  .btn-login{
+    background: #008CBA;
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+  
+  }
+  
+  .input-field{
+    font-size: 16px;
+    color: black
+  }
+  
+  .input-color{
+    color: black
+  }
