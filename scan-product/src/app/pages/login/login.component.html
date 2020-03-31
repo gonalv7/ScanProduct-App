@@ -3,15 +3,15 @@
                 <StackLayout class="form" padding="15">
                     <StackLayout class="input-field">
                         <Label text="Documento" class="label font-weight-bold m-b-5"></Label>
-                        <TextField hint="Ingrese su documento" class="input" [(ngModel)]="input.email"></TextField>
+                        <TextField hint="Ingrese su documento" class="input" [(ngModel)]="user.email"></TextField>
                         <StackLayout class="hr-light"></StackLayout>
                     </StackLayout>
                     <StackLayout class="input-field">
                         <Label text="Contraseña" class="label font-weight-bold m-b-5"></Label>
-                        <TextField hint="Ingrese su contraseña" secure="true" class="input" [(ngModel)]="input.password"></TextField>
+                        <TextField hint="Ingrese su contraseña" secure="true" class="input" [(ngModel)]="user.password"></TextField>
                         <StackLayout class="hr-light"></StackLayout>
                     </StackLayout>
                     <Button class="btn btn-primary" text="Ingresar" (tap)="login()"></Button>
                 </StackLayout>
             </CardView>
-    </GridLayout>`
+    </GridLayout>

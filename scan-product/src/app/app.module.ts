@@ -11,6 +11,8 @@ import { IfAndroidDirective, IfIosDirective } from './utils/if-platform.directiv
 import { ActionBarContainerComponent } from "./components/action-bar-container/action-bar-container.component";
 import { DevicePictureComponent } from "./components/device-picture/device-picture.component";
 import { LoginComponent } from "./pages/login/login.component";
+import { StoreRegistryComponent } from "./pages/store-registry/store-registry.component";
+import { ScanProductComponent } from "./pages/scan-product/scan-product.component";
 import { RegisterProductComponent } from "./pages/register-product/register-product.component";
 import { ValorateProductComponent } from "./pages/valorate-product/valorate-product.component";
 import { ServiceUtils } from './utils/service-util';
@@ -35,6 +37,9 @@ import { ServiceUtils } from './utils/service-util';
         AppComponent,
         IfAndroidDirective,
         IfIosDirective,
+        LoginComponent,
+        StoreRegistryComponent,
+        ScanProductComponent,
         ActionBarContainerComponent,
         DevicePictureComponent,
         LoginComponent,
