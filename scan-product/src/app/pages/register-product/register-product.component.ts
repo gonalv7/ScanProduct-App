@@ -6,6 +6,7 @@ import { Product } from "~/app/shared/product";
 import { ProductService } from "~/app/shared/product.service";
 import { Observable, Subscription } from "rxjs";
 registerElement('CardView', () => CardView);
+import { setInterval, clearInterval } from "tns-core-modules/timer";
 
 @Component({
     moduleId: module.id,
@@ -42,7 +43,8 @@ export class RegisterProductComponent implements OnInit {
     createProduct() {
         console.log(JSON.stringify(this.product));
 
-        this.postProduct$ = this._productService.post(this.product);
+        // this.postProduct$ = this._productService.post(this.product);
+
 
         // this.subscription = this.postProduct$.subscribe(
         //     () => {
@@ -60,7 +62,10 @@ export class RegisterProductComponent implements OnInit {
         //         this.tapSuggestEffect();
         //     });
         // });
-
         this.showSpinner = true;
+        setTimeout(() => {
+            this._router.navigate(['/valorate-product'])
+        }, 1000);
+
     }
 }

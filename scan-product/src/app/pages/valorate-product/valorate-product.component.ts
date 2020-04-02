@@ -41,5 +41,9 @@ export class ValorateProductComponent implements OnInit {
 
         console.log(JSON.stringify(this.valoration));
         this.showSpinner = true;
+
+        setTimeout(() => {
+            this._router.navigate(['/scan-product'])
+        }, 1000);
     }
 }
