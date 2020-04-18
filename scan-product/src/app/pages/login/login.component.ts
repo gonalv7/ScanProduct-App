@@ -18,6 +18,7 @@ const firebase = require("nativescript-plugin-firebase");
 export class LoginComponent implements OnInit {
 
     public user: User;
+    loginUrl = Config.apiUrl + '/users/';
 
     public constructor(private _router: Router, private _sessionService: UserSessionService) {
         this.user = new User();
@@ -41,7 +42,7 @@ export class LoginComponent implements OnInit {
                         forceRefresh: false
                     }).then((resAuth) => {
                         http.request({
-                            url: Config.apiUrl + "/users/" + res.uid,
+                            url: this.loginUrl + res.uid,
                             method: "GET",
                             headers: { "Authorization": "Bearer " + resAuth.token }
                         }).then(

@@ -1,4 +1,4 @@
-<ActBarContainer [barTitle]="'Nuevo Local'" [firstActionIcon]="''" [showSpinner]="showSpinner">
+<ActBarContainer [barTitle]="'Nuevo Local'" [firstActionIcon]="'mdi-exit-to-app'" [showSpinner]="showSpinner" (firstActionEvent)="logout()">
     <CardView class="card-style" margin="10" elevation="100" radius="4" verticalAlignment="center">
         <StackLayout class="form" padding="15">
             <StackLayout class="input-field">

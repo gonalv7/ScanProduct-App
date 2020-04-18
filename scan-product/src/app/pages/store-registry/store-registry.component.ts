@@ -5,7 +5,13 @@ import { Page } from 'tns-core-modules/ui/page';
 import { Store } from "~/app/shared/store";
 import { DialogUtils } from "~/app/utils/dialog-utils";
 import { Router } from "@angular/router";
+import { UserSessionService } from "~/app/shared/user/user-session.service";
+import { Config } from "~/app/config";
+import * as http from 'tns-core-modules/http';
+import { User } from "~/app/shared/user/user";
 registerElement('CardView', () => CardView);
+const firebase = require("nativescript-plugin-firebase");
+
 
 @Component({
     moduleId: module.id,
@@ -14,8 +20,10 @@ registerElement('CardView', () => CardView);
 })
 export class StoreRegistryComponent implements OnInit {
     store: Store;
+    logoutUrl = Config.apiUrl + '/users/';
+    user: User
 
-    public constructor(private _router: Router, private _page: Page,) {
+    public constructor(private _router: Router, private _page: Page, private _sessionService: UserSessionService) {
         this.store = new Store();
     }
 
@@ -34,4 +42,19 @@ export class StoreRegistryComponent implements OnInit {
     public goToScanProduct(){
         this._router.navigate(['/scan-product'])
     }
+
+    logout() {
+        this.user = this._sessionService.getSessionUser();
+        http.request({
+          url: this.logoutUrl + this.user.uid ,
+          method: 'DELETE',
+          headers: {
+            'Authorization': this.user.password,
+          }
+        }).then((res) => {
+          this._sessionService.destroySession();
+          firebase.logout();
+        }, (err) => {
+        });
+      }
 }
