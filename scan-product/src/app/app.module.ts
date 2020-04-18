@@ -16,6 +16,7 @@ import { ScanProductComponent } from "./pages/scan-product/scan-product.componen
 import { RegisterProductComponent } from "./pages/register-product/register-product.component";
 import { ValorateProductComponent } from "./pages/valorate-product/valorate-product.component";
 import { ServiceUtils } from './utils/service-util';
+import { UserSessionService } from "./shared/user/user-session.service";
 
 
 @NgModule({
@@ -47,7 +48,8 @@ import { ServiceUtils } from './utils/service-util';
         ValorateProductComponent
     ],
     providers: [
-        ServiceUtils
+        ServiceUtils,
+        UserSessionService
     ],
     schemas: [
         NO_ERRORS_SCHEMA
