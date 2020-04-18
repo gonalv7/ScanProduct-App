@@ -1,20 +1,20 @@
 import { Injectable } from '@angular/core';
 import { HttpHeaders } from '@angular/common/http';
-// import { UserSessionService } from '../shared/user/user-session.service';
+import { UserSessionService } from '../shared/user/user-session.service';
 
 @Injectable()
 export class ServiceUtils {
 
-  constructor(/*private _sessionService: UserSessionService*/) { }
-  
+  constructor(private _sessionService: UserSessionService) { }
+
   getCommonHeaders() {
-    const isLogged = /*this._sessionService.isSessionAlive();*/ false;
+    const isLogged = this._sessionService.isSessionAlive();;
     let headers = null;
     if (isLogged) {
-      const user = /*this._sessionService.getSessionUser();*/ "user";
+      const user = this._sessionService.getSessionUser();
       headers = new HttpHeaders({
-        // 'X-User-Token': user.password,
-        // 'X-User-Email': user.email,
+        'Authorization': user.password,
+        'UserID': user.uid,
         "Content-Type": "application/json"
       })
     } else headers = new HttpHeaders({ "Content-Type": "application/json" });
@@ -26,7 +26,7 @@ export class ServiceUtils {
     if ((400 > errorResponse.status && errorResponse.status >= 500) || !errorResponse.error || !errorResponse.error.error) {
       return 'El servicio no está disponible. Inténtelo más tarde';
     }
-    
+
     if (typeof errorResponse.error.error === 'string') {
       return errorResponse.error.error;
     }
@@ -40,7 +40,7 @@ export class ServiceUtils {
 
     let errorText = '';
     errorList.forEach((msg, i) => {
-      let separator = (i+1 === errorList.length ? '' : '\n\n');
+      let separator = (i + 1 === errorList.length ? '' : '\n\n');
       errorText += msg + separator;
     });
     return errorText;
