@@ -44,7 +44,11 @@ export class RegisterStoreComponent implements OnInit {
         }
     }
 
-    logout() {
+    logoutConfirmation() {
+        DialogUtils.showConfirmDialog("Confirmación", "Seguro desea comenzar con el registro para " + this.store.name, () => this.logout())
+    }
+
+    logout(){
         this.user = this._sessionService.getSessionUser();
         http.request({
             url: this.logoutUrl + this.user.uid,

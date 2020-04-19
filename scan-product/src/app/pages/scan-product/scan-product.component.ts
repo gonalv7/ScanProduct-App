@@ -71,7 +71,7 @@ export class ScanProductComponent implements OnInit {
           });
         } else {
           DialogUtils.showAlertDialog("Producto encontrado", "", () => {
-            this.router.navigateByUrl("/valoration-product");
+            this.router.navigateByUrl("/valorate-product");
           });
         }
       },
