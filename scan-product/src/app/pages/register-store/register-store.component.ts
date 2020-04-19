@@ -22,7 +22,7 @@ const firebase = require("nativescript-plugin-firebase");
 })
 export class RegisterStoreComponent implements OnInit {
     store: Store;
-    logoutUrl = Config.apiUrl + '/users/';
+    logoutUrl = Config.apiUrl + '/users';
     user: User
     postStore$: Observable<any>;
     subscription: Subscription = new Subscription();
@@ -40,23 +40,25 @@ export class RegisterStoreComponent implements OnInit {
 
     public registerStore() {
         if (this.store.name !== undefined && this.store.name !== "") {
-            DialogUtils.showConfirmDialog("Confirmación", "Seguro desea comenzar con el registro para " + this.store.name, () => this.createStore())
+            DialogUtils.showConfirmDialog("Confirmación", "¿Seguro desea comenzar con el registro para " + this.store.name+"?", () => this.createStore())
         }
     }
 
     logoutConfirmation() {
-        DialogUtils.showConfirmDialog("Confirmación", "Seguro desea comenzar con el registro para " + this.store.name, () => this.logout())
+        DialogUtils.showConfirmDialog("Confirmación", "¿Seguro desea cerrar la sesión?", () => this.logout())
     }
 
     logout(){
         this.user = this._sessionService.getSessionUser();
         http.request({
-            url: this.logoutUrl + this.user.uid,
+            url: this.logoutUrl,
             method: 'DELETE',
             headers: {
                 'Authorization': this.user.password,
+                'UserID': this.user.uid,
             }
         }).then((res) => {
+            console.log("RESP"+JSON.stringify(res));
             this._sessionService.destroySession();
             firebase.logout();
             this._router.navigate(['/login'])
