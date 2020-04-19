@@ -20,8 +20,7 @@ export class UserSessionService {
 
   getSessionUser() {
     const userObject = StorageUtils.getUser();
-    const user = new User();
-    return user;
+    return userObject;
   }
   
   cleanRoutes() {

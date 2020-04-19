@@ -11,12 +11,13 @@ import { IfAndroidDirective, IfIosDirective } from './utils/if-platform.directiv
 import { ActionBarContainerComponent } from "./components/action-bar-container/action-bar-container.component";
 import { DevicePictureComponent } from "./components/device-picture/device-picture.component";
 import { LoginComponent } from "./pages/login/login.component";
-import { StoreRegistryComponent } from "./pages/store-registry/store-registry.component";
+import { RegisterStoreComponent } from "./pages/register-store/register-store.component";
 import { ScanProductComponent } from "./pages/scan-product/scan-product.component";
 import { RegisterProductComponent } from "./pages/register-product/register-product.component";
 import { ValorateProductComponent } from "./pages/valorate-product/valorate-product.component";
 import { ServiceUtils } from './utils/service-util';
 import { UserSessionService } from "./shared/user/user-session.service";
+import { StoreService } from "./shared/store/store.service";
 
 
 @NgModule({
@@ -39,7 +40,7 @@ import { UserSessionService } from "./shared/user/user-session.service";
         IfAndroidDirective,
         IfIosDirective,
         LoginComponent,
-        StoreRegistryComponent,
+        RegisterStoreComponent,
         ScanProductComponent,
         ActionBarContainerComponent,
         DevicePictureComponent,
@@ -49,7 +50,8 @@ import { UserSessionService } from "./shared/user/user-session.service";
     ],
     providers: [
         ServiceUtils,
-        UserSessionService
+        UserSessionService,
+        StoreService
     ],
     schemas: [
         NO_ERRORS_SCHEMA
