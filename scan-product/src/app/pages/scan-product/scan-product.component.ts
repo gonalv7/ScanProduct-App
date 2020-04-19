@@ -5,50 +5,79 @@ import { CardView } from '@nstudio/nativescript-cardview';
 import { Page } from 'tns-core-modules/ui/page';
 import { BarcodeScanner } from 'nativescript-barcodescanner';
 import { DialogUtils } from "~/app/utils/dialog-utils";
+import * as http from 'tns-core-modules/http/http';
+import { Observable, Subscription } from "rxjs";
+import { ProductService } from "~/app/shared/product.service";
+import { Config } from "~/app/config";
 registerElement('CardView', () => CardView);
 
 @Component({
-    moduleId: module.id,
-    templateUrl: "scan-product.component.html",
-    styleUrls: ['./scan-product-common.css'],
+  moduleId: module.id,
+  templateUrl: "scan-product.component.html",
+  styleUrls: ['./scan-product-common.css'],
+  providers: [ProductService]
 })
 export class ScanProductComponent implements OnInit {
+  getProduct$: Observable<any>;
+  subscription: Subscription = new Subscription();
+  private barcodeScanner: BarcodeScanner;
 
-    private barcodeScanner: BarcodeScanner;
 
+  public constructor(private router: RouterExtensions, private _page: Page,
+    private _productService: ProductService) {
+    this.barcodeScanner = new BarcodeScanner();
+  }
 
-    public constructor(private router: RouterExtensions, private _page: Page,) {
-        this.barcodeScanner = new BarcodeScanner();
-    }
+  public ngOnInit() {
+    this._page.actionBarHidden = true;
+  }
 
-    public ngOnInit() {
-        this._page.actionBarHidden = true;
-    }
-
-    public scanProduct() {
-        this.barcodeScanner.available().then((available) => {
-          if (available) {
-            this.barcodeScanner.hasCameraPermission().then((granted) => {
-              if (!granted) {
-                //PermissionUtils.setCameraPermission('Debe activar el permiso de uso de la cámara', () => this.barcodeScanner.requestCameraPermission());
-              }
-            });
+  public scanProduct() {
+    this.barcodeScanner.available().then((available) => {
+      if (available) {
+        this.barcodeScanner.hasCameraPermission().then((granted) => {
+          if (!granted) {
+            //PermissionUtils.setCameraPermission('Debe activar el permiso de uso de la cámara', () => this.barcodeScanner.requestCameraPermission());
           }
         });
-        this.barcodeScanner.scan({
-          formats: 'EAN_13, EAN_8',
-          cancelLabel: 'Cancelar ',
-          beepOnScan: true,
-          resultDisplayDuration: 0,
-          preferFrontCamera: false,
-          showFlipCameraButton: true,
-          showTorchButton: true,
-        }).then(
-          (result) => {
-             this.router.navigateByUrl("/register-product");
-          },
-          (error) => {
-          }
-        );
       }
+    });
+    this.barcodeScanner.scan({
+      formats: 'EAN_13, EAN_8',
+      cancelLabel: 'Cancelar ',
+      beepOnScan: true,
+      resultDisplayDuration: 0,
+      preferFrontCamera: false,
+      showFlipCameraButton: true,
+      showTorchButton: true,
+    }).then(
+      (result) => {
+        this.getProductByCode(result.text);
+      },
+      (error) => {
+      }
+    );
+  }
+
+  getProductByCode(code) {
+    this.getProduct$ = this._productService.getByBarcode(code);
+
+
+    this.subscription = this.getProduct$.subscribe(
+      (res) => {
+        if (res["name"] == "") {
+          DialogUtils.showAlertDialog("Producto no encontrado", "Debera registrarlo para continuar con el proceso", () => {
+            this.router.navigateByUrl("/register-product");
+          });
+        } else {
+          DialogUtils.showAlertDialog("Producto encontrado", "", () => {
+            this.router.navigateByUrl("/valorate-product");
+          });
+        }
+      },
+      (error) => {
+        DialogUtils.showAlertDialog(Config.DEFAULT_TITLE, Config.DEFAULT_ERR, () => {
+        });
+      });
+  }
 }

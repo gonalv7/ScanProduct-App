@@ -14,7 +14,7 @@ export class ProductService {
   constructor(private _httpClient: HttpClient, private _serviceUtils: ServiceUtils) { }
 
   getByBarcode(barcode: string): Observable<any> {
-    return this._httpClient.get<any>(this.baseUrl + '?barcode=' + barcode, { headers: this._serviceUtils.getCommonHeaders() })
+    return this._httpClient.get<any>(this.baseUrl + '/' + barcode, { headers: this._serviceUtils.getCommonHeaders() })
       .pipe(
         map((product: Product) => {
           const fileName = (product.first_file_name !== '' ? product.first_file_name : Config.NO_IMAGE_NAME);

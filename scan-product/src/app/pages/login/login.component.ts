@@ -67,7 +67,8 @@ export class LoginComponent implements OnInit {
                         }
                     );
                 })
-                .catch(error => console.log(error));
+                .catch(error => DialogUtils.showErrorDialog("Error", "Usuario incorrecto"),
+                    this.user.password = "");
         } else {
             DialogUtils.showErrorDialog("Error", "Debe ingresar todos los campos");
         }
