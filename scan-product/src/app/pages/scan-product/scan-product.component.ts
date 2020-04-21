@@ -9,6 +9,8 @@ import * as http from 'tns-core-modules/http/http';
 import { Observable, Subscription } from "rxjs";
 import { ProductService } from "~/app/shared/product.service";
 import { Config } from "~/app/config";
+import { Product } from "~/app/shared/product";
+import { ItemSharedDataService } from "~/app/shared/item-shared-data.service";
 registerElement('CardView', () => CardView);
 
 @Component({
@@ -21,10 +23,11 @@ export class ScanProductComponent implements OnInit {
   getProduct$: Observable<any>;
   subscription: Subscription = new Subscription();
   private barcodeScanner: BarcodeScanner;
+  product:Product;
 
 
   public constructor(private router: RouterExtensions, private _page: Page,
-    private _productService: ProductService) {
+    private _productService: ProductService,  private _itemSharedData: ItemSharedDataService) {
     this.barcodeScanner = new BarcodeScanner();
   }
 
@@ -66,6 +69,8 @@ export class ScanProductComponent implements OnInit {
     this.subscription = this.getProduct$.subscribe(
       (res) => {
         if (res["name"] == "") {
+          this.product = new Product(code,"","",null,null,null);
+          this._itemSharedData.setItem(this.product);
           DialogUtils.showAlertDialog("Producto no encontrado", "Debera registrarlo para continuar con el proceso", () => {
             this.router.navigateByUrl("/register-product");
           });

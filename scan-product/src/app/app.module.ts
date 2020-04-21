@@ -18,6 +18,7 @@ import { ValorateProductComponent } from "./pages/valorate-product/valorate-prod
 import { ServiceUtils } from './utils/service-util';
 import { UserSessionService } from "./shared/user/user-session.service";
 import { StoreService } from "./shared/store/store.service";
+import { ItemSharedDataService } from "./shared/item-shared-data.service";
 
 
 @NgModule({
@@ -51,7 +52,8 @@ import { StoreService } from "./shared/store/store.service";
     providers: [
         ServiceUtils,
         UserSessionService,
-        StoreService
+        StoreService,
+        ItemSharedDataService
     ],
     schemas: [
         NO_ERRORS_SCHEMA

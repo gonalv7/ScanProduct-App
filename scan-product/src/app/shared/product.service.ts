@@ -17,8 +17,8 @@ export class ProductService {
     return this._httpClient.get<any>(this.baseUrl + '/' + barcode, { headers: this._serviceUtils.getCommonHeaders() })
       .pipe(
         map((product: Product) => {
-          const fileName = (product.first_file_name !== '' ? product.first_file_name : Config.NO_IMAGE_NAME);
-          return new Product(product.barcode, product.id, product.name, fileName);
+          // const fileName = (product.main_photo.name !== '' ? product.main_photo.name : Config.NO_IMAGE_NAME);
+          return new Product(product.barcode, product.id, product.name);
         })
       );
   }

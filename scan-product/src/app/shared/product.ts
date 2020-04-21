@@ -3,9 +3,8 @@ export class Product {
         public barcode: string,
         public id: string = "", 
         public name: string = "",
-        public first_file_name: string = "", 
-        public first_file: File = null,
-        public second_file: File = null,
-        public third_file: File = null
+        public main_photo: File = null, 
+        public second_photo: File = null,
+        public third_photo: File = null,
     ) {}
 }
