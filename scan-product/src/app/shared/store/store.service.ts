@@ -17,7 +17,6 @@ export class StoreService {
     return this._httpClient.post(this.baseUrl, store, { headers: this._serviceUtils.getCommonHeaders(), responseType: 'json' })
       .pipe(
         map((res) => {
-          console.log("Res"+res);
           return res;
         })
       );

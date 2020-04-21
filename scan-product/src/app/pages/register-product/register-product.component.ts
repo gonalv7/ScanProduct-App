@@ -2,8 +2,8 @@ import { Component, OnInit } from "@angular/core";
 import { RouterExtensions } from "nativescript-angular/router";
 import { registerElement } from 'nativescript-angular/element-registry';
 import { CardView } from '@nstudio/nativescript-cardview';
-import { Product } from "~/app/shared/product";
-import { ProductService } from "~/app/shared/product.service";
+import { Product } from "~/app/shared/product/product";
+import { ProductService } from "~/app/shared/product/product.service";
 import { Observable, Subscription } from "rxjs";
 registerElement('CardView', () => CardView);
 import { setInterval, clearInterval } from "tns-core-modules/timer";
@@ -51,19 +51,15 @@ export class RegisterProductComponent implements OnInit {
         this.postProduct$ = this._productService.post(this.product);
         this.subscription = this.postProduct$.subscribe(
             (res) => {
-                console.log("RESPUESTA"+ JSON.stringify(res));
                 this.showSpinner = false;
-                DialogUtils.showAlertDialog('Su tip de viaje ha sido enviado',
-                'Muchas gracias! El equipo de NoGluten analizará su tip para publicarlo. Podrá verlo en el listado cuando sea aprobado.',
+                DialogUtils.showAlertDialog('Información',
+                'Producto registrado correctamente.',
                 () => {
-                 //   this.onNavBtnTap();
                 });
         },
         (error) => {
             DialogUtils.showAlertDialog(Config.DEFAULT_TITLE, Config.DEFAULT_ERR, () => {
-           //     this.enabled = true;
                 this.showSpinner = false;
-             //   this.tapSuggestEffect();
             });
         });
        
