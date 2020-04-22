@@ -9,6 +9,7 @@ import { ValorationService } from "~/app/shared/valoration/valoration.service";
 import { Observable, Subscription } from "rxjs";
 import { DialogUtils } from "~/app/utils/dialog-utils";
 import { Config } from "~/app/config";
+import { StorageUtils } from "~/app/utils/storage-utils";
 registerElement('CardView', () => CardView);
 
 @Component({
@@ -37,7 +38,7 @@ export class ValorateProductComponent implements OnInit {
 
     ngOnInit() {
         this.product = this._itemSharedData.getItem();
-        this.store_id = this._itemSharedData.getItem2();
+        this.store_id = StorageUtils.getStoreID();
         this.valoration = new Valoration(this.product.id);
         this.valoration.establishment_id = this.store_id;
     }
@@ -53,7 +54,6 @@ export class ValorateProductComponent implements OnInit {
         this.postValoration$ = this._valorationService.post(this.valoration);
         this.subscription = this.postValoration$.subscribe(
             (res) => {
-                console.log(JSON.stringify(res));
                 this.showSpinner = false;
                 DialogUtils.showAlertDialog('Información',
                 'Se ha registrado correctamente las valoraciones de ' + this.product.name,

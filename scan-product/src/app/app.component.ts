@@ -1,6 +1,7 @@
 import { Component, OnInit } from "@angular/core";
 import { UserSessionService } from "./shared/user/user-session.service";
 import { RouterExtensions } from "nativescript-angular/router";
+import { StorageUtils } from "./utils/storage-utils";
 
 @Component({
     selector: "ns-app",
@@ -12,7 +13,11 @@ export class AppComponent implements OnInit {
     
     ngOnInit() {
         if (this._sessionService.isSessionAlive()) {
-            this.router.navigateByUrl("store-registry");
+            if(StorageUtils.getStoreName() != "") {
+                this.router.navigateByUrl("scan-product");
+            } else {
+                this.router.navigateByUrl("store-registry");
+            }
         }
         else {
             this.router.navigateByUrl("login");

@@ -11,6 +11,7 @@ import { ProductService } from "~/app/shared/product/product.service";
 import { Config } from "~/app/config";
 import { Product } from "~/app/shared/product/product";
 import { ItemSharedDataService } from "~/app/shared/item-shared-data.service";
+import { StorageUtils } from "~/app/utils/storage-utils";
 registerElement('CardView', () => CardView);
 
 @Component({
@@ -25,6 +26,7 @@ export class ScanProductComponent implements OnInit {
   private barcodeScanner: BarcodeScanner;
   product: Product;
   showSpinner: boolean = false;
+  storeName =  "Local: " + StorageUtils.getStoreName() 
 
 
   public constructor(private router: RouterExtensions, private _page: Page,
@@ -34,6 +36,7 @@ export class ScanProductComponent implements OnInit {
 
   public ngOnInit() {
     this._page.actionBarHidden = true;
+    console.log(this.storeName);
   }
 
   public scanProduct() {
@@ -92,5 +95,13 @@ export class ScanProductComponent implements OnInit {
         DialogUtils.showAlertDialog(Config.DEFAULT_TITLE, Config.DEFAULT_ERR, () => {
         });
       });
+  }
+
+  finishRegister(){
+    DialogUtils.showConfirmDialog("Confirmación", "¿Seguro desea finalizar el registro?", () => {
+      StorageUtils.setStoreName("");
+      StorageUtils.setStoreId("");
+      this.router.navigateByUrl("/store-registry");
+    })
   }
 }

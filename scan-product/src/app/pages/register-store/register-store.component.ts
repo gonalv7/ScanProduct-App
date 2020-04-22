@@ -12,6 +12,7 @@ import { User } from "~/app/shared/user/user";
 import { Observable, Subscription } from "rxjs";
 import { StoreService } from "~/app/shared/store/store.service";
 import { ItemSharedDataService } from "~/app/shared/item-shared-data.service";
+import { StorageUtils } from "~/app/utils/storage-utils";
 registerElement('CardView', () => CardView);
 const firebase = require("nativescript-plugin-firebase");
 
@@ -76,7 +77,8 @@ export class RegisterStoreComponent implements OnInit {
                 DialogUtils.showAlertDialog('Información',
                     'Se ha registrado el local',
                     () => {
-                        this._itemSharedData.setItem2(res["id"]);
+                        StorageUtils.setStoreName(this.store.name);
+                        StorageUtils.setStoreId(res["id"]);
                         this.goToScanProduct()
                     });
             },
