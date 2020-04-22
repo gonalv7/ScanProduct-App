@@ -5,8 +5,8 @@ import { DialogUtils } from "~/app/utils/dialog-utils";
 import { User } from "~/app/shared/user/user";
 import { Config } from '../../config';
 import * as http from 'tns-core-modules/http';
-import { Router } from "@angular/router";
 import { UserSessionService } from "~/app/shared/user/user-session.service";
+import { RouterExtensions } from "nativescript-angular/router";
 registerElement('CardView', () => CardView);
 const firebase = require("nativescript-plugin-firebase");
 
@@ -20,7 +20,7 @@ export class LoginComponent implements OnInit {
     public user: User;
     loginUrl = Config.apiUrl + '/users/';
 
-    public constructor(private _router: Router, private _sessionService: UserSessionService) {
+    public constructor(private _routerExtensions: RouterExtensions, private _sessionService: UserSessionService) {
         this.user = new User();
     }
 
@@ -52,7 +52,12 @@ export class LoginComponent implements OnInit {
                                     this.user.email = this.user.email
                                     this.user.uid = res.uid
                                     this.createUserSession(this.user);
-                                    this._router.navigate(['/store-registry']);
+
+                                    this._routerExtensions.back();
+                                    setTimeout(() => {
+                                        this._routerExtensions.navigate(['/store-registry']);
+                                    }, 1000)
+                                    
                                 } else {
                                     DialogUtils.showErrorDialog("Error", 'No se pudo autenticar el usuario.');
                                 }
