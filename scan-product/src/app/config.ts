@@ -1,7 +1,7 @@
 // const { release } = require('../release-info.json');
 const release = false;
 export class Config {
-  static apiUrl = (release ? 'http://localhost:3000/api' : 'http://192.168.0.149:3000/api');
+  static apiUrl = (release ? 'http://localhost:3000/api' : 'http://localhost:3000/api');
   static appKey = 'kid_HyHoT_REf';
   static authHeader = 'Basic a2lkX0h5SG9UX1JFZjo1MTkxMDJlZWFhMzQ0MzMyODFjN2MyODM3MGQ5OTIzMQ';
   static token = '';

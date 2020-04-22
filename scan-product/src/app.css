@@ -61,9 +61,9 @@ ActivityIndicator {
 }
 
 .login-background {
-    background: linear-gradient(to bottom, lightblue,#302b63,#24243e);
+    background: linear-gradient(to bottom, lightblue,#F0BDFA,#E5A8F1 );
   }
-  
+
   .card-style {
     font-size: 16px;
     background: #F5F5F5;
@@ -77,6 +77,7 @@ ActivityIndicator {
     text-align: center;
     font-size: 28;
     vertical-align: center;
+    color: #00264D;
 }
 
 .icon-bg {
