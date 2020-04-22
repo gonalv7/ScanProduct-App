@@ -19,6 +19,7 @@ export class LoginComponent implements OnInit {
 
     public user: User;
     loginUrl = Config.apiUrl + '/users/';
+    showSpinner = false;
 
     public constructor(private _routerExtensions: RouterExtensions, private _sessionService: UserSessionService) {
         this.user = new User();
@@ -29,6 +30,7 @@ export class LoginComponent implements OnInit {
 
     public login() {
         if (this.user.email && this.user.password) {
+            this.showSpinner = true;
             firebase.login(
                 {
                     type: firebase.LoginType.PASSWORD,
@@ -47,6 +49,7 @@ export class LoginComponent implements OnInit {
                             headers: { "Authorization": "Bearer " + resAuth.token }
                         }).then(
                             (res2) => {
+                                this.showSpinner = false;
                                 if (res2.statusCode == 200) {
                                     this.user.password = res2.content.toJSON()['token']
                                     this.user.email = this.user.email
@@ -63,17 +66,19 @@ export class LoginComponent implements OnInit {
                                 }
                             },
                             (err) => {
+                                this.showSpinner = false;
                                 console.log('Error getting user info: ' + err);
                                 DialogUtils.showAlertDialog("Informacion", 'El servicio no está disponible. Inténtelo más tarde');
                             });
                     },
                         function (errorMessage) {
+                            this.showSpinner = false;
                             console.log("Auth result retrieval error: " + errorMessage);
                         }
                     );
                 })
-                .catch(error => DialogUtils.showErrorDialog("Error", "Usuario incorrecto"),
-                    this.user.password = "");
+                .catch(error => DialogUtils.showErrorDialog("Error", "Usuario o contraseña incorrecta"),
+                    this.user.password = "", this.showSpinner = false);
         } else {
             DialogUtils.showErrorDialog("Error", "Debe ingresar todos los campos");
         }

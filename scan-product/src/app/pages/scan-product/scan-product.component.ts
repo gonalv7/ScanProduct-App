@@ -24,6 +24,7 @@ export class ScanProductComponent implements OnInit {
   subscription: Subscription = new Subscription();
   private barcodeScanner: BarcodeScanner;
   product: Product;
+  showSpinner: boolean = false;
 
 
   public constructor(private router: RouterExtensions, private _page: Page,
@@ -64,12 +65,14 @@ export class ScanProductComponent implements OnInit {
   }
 
   getProductByCode(code) {
-    this.getProduct$ = this._productService.getByBarcode(code);
+    this.showSpinner = true;
 
+    this.getProduct$ = this._productService.getByBarcode(code);
 
     this.subscription = this.getProduct$.subscribe(
       (res) => {
         if (res["name"] == "") {
+          this.showSpinner = false;
           this.product = new Product(code, "", "", null, null, null);
           this._itemSharedData.setItem(this.product);
           DialogUtils.showAlertDialog("Producto no encontrado", "Debera registrarlo para continuar con el proceso", () => {
@@ -85,6 +88,7 @@ export class ScanProductComponent implements OnInit {
         }
       },
       (error) => {
+        this.showSpinner = false;
         DialogUtils.showAlertDialog(Config.DEFAULT_TITLE, Config.DEFAULT_ERR, () => {
         });
       });

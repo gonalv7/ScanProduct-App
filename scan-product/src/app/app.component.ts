@@ -7,8 +7,7 @@ import { RouterExtensions } from "nativescript-angular/router";
     template: "<page-router-outlet actionBarVisibility='never'></page-router-outlet>"
 })
 export class AppComponent implements OnInit {
-    user;
-
+    
     constructor(private router: RouterExtensions, private _sessionService: UserSessionService) {}
     
     ngOnInit() {

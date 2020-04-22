@@ -49,7 +49,8 @@ export class RegisterStoreComponent implements OnInit {
         DialogUtils.showConfirmDialog("Confirmación", "¿Seguro desea cerrar la sesión?", () => this.logout())
     }
 
-    logout(){
+    logout() {
+        this.showSpinner = true;
         this.user = this._sessionService.getSessionUser();
         http.request({
             url: this.logoutUrl,
@@ -80,7 +81,7 @@ export class RegisterStoreComponent implements OnInit {
                     });
             },
             (error) => {
-                this.showSpinner = true;
+                this.showSpinner = false;
                 DialogUtils.showAlertDialog(Config.DEFAULT_TITLE, "", () => {
                 });
             });

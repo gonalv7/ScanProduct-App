@@ -43,13 +43,13 @@ export class ValorateProductComponent implements OnInit {
     }
 
     valorateProduct() {
+        this.showSpinner = true;
         this.valoration.excess_fat = this.excessFatChBx.nativeElement.checked;
         this.valoration.excess_saturated_fat = this.excessSaturatedFatChBx.nativeElement.checked;
         this.valoration.excess_sodium = this.excessSodiumChBx.nativeElement.checked;
         this.valoration.excess_sugar = this.excessSugarChBx.nativeElement.checked;
         this.valoration.on_display = this.onDisplayChBx.nativeElement.checked;
         this.valoration.on_sale = this.onSaleChBx.nativeElement.checked;
-        this.showSpinner = true;
         this.postValoration$ = this._valorationService.post(this.valoration);
         this.subscription = this.postValoration$.subscribe(
             (res) => {
