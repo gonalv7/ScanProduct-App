@@ -64,14 +64,14 @@ ActivityIndicator {
     background: linear-gradient(to bottom, lightblue,#F0BDFA,#E5A8F1 );
   }
 
-  .card-style {
-    font-size: 16px;
-    background: #F5F5F5;
-  }
-  
-  .input-field{
-    font-size: 16px;
-  }
+.card-style {
+  font-size: 16px;
+  background: #F5F5F5;
+}
+
+.input-field{
+  font-size: 16px;
+}
 
 .icon-md {
     text-align: center;
