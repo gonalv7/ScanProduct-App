@@ -43,7 +43,7 @@ TextField {
 }
 
 ActivityIndicator {
-    color: black;
+    color: gray;
     background-color: whitesmoke;
     border-radius: 50;
     padding: 5;

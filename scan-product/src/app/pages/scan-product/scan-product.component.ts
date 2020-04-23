@@ -92,6 +92,7 @@ export class ScanProductComponent implements OnInit {
       },
       (error) => {
         this.showSpinner = false;
+        console.log(error);
         DialogUtils.showAlertDialog(Config.DEFAULT_TITLE, Config.DEFAULT_ERR, () => {
         });
       });

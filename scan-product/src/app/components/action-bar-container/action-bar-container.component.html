@@ -20,7 +20,7 @@
     </StackLayout>
     <GridLayout row="1">
         <ng-content></ng-content>
-        <CardView *ngIf="showSpinner" elevation="100" radius="53" verticalAlignment="center" width="53" height="53" background="black">
+        <CardView *ngIf="showSpinner" elevation="100" radius="53" verticalAlignment="center" width="53" height="53" background="gray">
             <ActivityIndicator busy="true" visibility='visible'></ActivityIndicator>
         </CardView>
     </GridLayout>

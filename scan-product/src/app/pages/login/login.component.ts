@@ -19,7 +19,7 @@ export class LoginComponent implements OnInit {
 
     public user: User;
     loginUrl = Config.apiUrl + '/users/';
-    showLoginSpinner;
+    showSpinner = false;
 
     public constructor(private _routerExtensions: RouterExtensions, private _sessionService: UserSessionService) {
         this.user = new User();
@@ -29,7 +29,7 @@ export class LoginComponent implements OnInit {
     }
 
     public login() {
-        this.showLoginSpinner = true;
+        this.showSpinner = true;
         if (this.user.email && this.user.password) {
             firebase.login(
                 {
@@ -49,40 +49,41 @@ export class LoginComponent implements OnInit {
                             headers: { "Authorization": "Bearer " + resAuth.token }
                         }).then(
                             (res2) => {
+                                this.showSpinner = false;
                                 if (res2.statusCode == 200) {
                                     this.user.password = res2.content.toJSON()['token']
                                     this.user.email = this.user.email
                                     this.user.uid = res.uid
                                     this.createUserSession(this.user);
 
-                                    this._routerExtensions.back();
                                     setTimeout(() => {
-                                        this.showLoginSpinner = false;
                                         this._routerExtensions.navigate(['/store-registry']);
                                     }, 1000)
                                     
                                 } else {
                                     DialogUtils.showErrorDialog("Error", 'No se pudo autenticar el usuario.');
-                                    this.showLoginSpinner = false;
+                                    this.showSpinner = false;
                                 }
                             },
                             (err) => {
                                 console.log('Error getting user info: ' + err);
                                 DialogUtils.showAlertDialog("Informacion", 'El servicio no está disponible. Inténtelo más tarde');
-                                this.showLoginSpinner = false;
+                                this.showSpinner = false;
                             });
                     },
-                        function (errorMessage) {
-                            this.showLoginSpinner = false;
-                            console.log("Auth result retrieval error: " + errorMessage);
-                        }
-                    );
+                    (errorMessage) => {
+                        this.showSpinner = false;
+                        console.log("Auth result retrieval error: " + errorMessage);
+                    });
                 })
-                .catch(error => DialogUtils.showErrorDialog("Error", "Usuario o contraseña incorrecta"),
-                    this.user.password = "", this.showLoginSpinner = false);
+                .catch(error => {
+                    DialogUtils.showErrorDialog("Error", "Usuario o contraseña incorrecta");
+                    this.user.password = "";
+                    this.showSpinner = false;
+                });
         } else {
             DialogUtils.showErrorDialog("Error", "Debe ingresar todos los campos");
-            this.showLoginSpinner = false;
+            this.showSpinner = false;
         }
     }
 
