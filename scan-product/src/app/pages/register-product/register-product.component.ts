@@ -51,10 +51,18 @@ export class RegisterProductComponent implements OnInit {
             this.postProduct$ = this._productService.post(this.product);
             this.subscription = this.postProduct$.subscribe(
                 (res) => {
+                    console.log(JSON.stringify(res));
                     this.showSpinner = false;
+                    this.product.id = res.id;
+                    this.product.main_photo_url = res.main_photo;
+                    this._itemSharedData.item(this.product);
                     DialogUtils.showAlertDialog('Información',
                     'Producto registrado correctamente.',
                     () => {
+                        this._routerExtensions.back();
+                        setTimeout(() => {
+                            this._routerExtensions.navigate(['/valorate-product']);
+                        }, 1000)
                     });
             },
             (error) => {
@@ -62,11 +70,6 @@ export class RegisterProductComponent implements OnInit {
                     this.showSpinner = false;
                 });
             });
-        
-            this._routerExtensions.back();
-            setTimeout(() => {
-                this._routerExtensions.navigate(['/valorate-product']);
-            }, 1000)
         }
         else {
             DialogUtils.showAlertDialog('Advertencia', 'Debe ingresar nombre de producto');
