@@ -6,7 +6,6 @@ import { Product } from "~/app/shared/product/product";
 import { ProductService } from "~/app/shared/product/product.service";
 import { Observable, Subscription } from "rxjs";
 registerElement('CardView', () => CardView);
-import { setInterval, clearInterval } from "tns-core-modules/timer";
 import { DialogUtils } from "~/app/utils/dialog-utils";
 import { Config } from "~/app/config";
 import { ItemSharedDataService } from "~/app/shared/item-shared-data.service";
@@ -25,7 +24,7 @@ export class RegisterProductComponent implements OnInit {
     public barcode;
     
 
-    constructor(private _router: RouterExtensions, private _productService: ProductService, private _itemSharedData: ItemSharedDataService) {
+    constructor(private _routerExtensions: RouterExtensions, private _productService: ProductService, private _itemSharedData: ItemSharedDataService) {
         
     }
 
@@ -63,9 +62,9 @@ export class RegisterProductComponent implements OnInit {
             });
         });
        
+        this._routerExtensions.back();
         setTimeout(() => {
-            this._router.navigate(['/valorate-product'])
-        }, 1000);
-
+            this._routerExtensions.navigate(['/valorate-product']);
+        }, 1000)
     }
 }

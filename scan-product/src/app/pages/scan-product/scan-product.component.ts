@@ -102,7 +102,7 @@ export class ScanProductComponent implements OnInit {
     DialogUtils.showConfirmDialog("Confirmación", "¿Seguro desea finalizar el registro?", () => {
       StorageUtils.setStoreName("");
       StorageUtils.setStoreId("");
-      this.router.navigateByUrl("/store-registry");
+      this.router.navigateByUrl("/store-registry", { clearHistory: true });
     })
   }
 }

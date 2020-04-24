@@ -49,16 +49,14 @@ export class LoginComponent implements OnInit {
                             headers: { "Authorization": "Bearer " + resAuth.token }
                         }).then(
                             (res2) => {
-                                this.showSpinner = false;
                                 if (res2.statusCode == 200) {
                                     this.user.password = res2.content.toJSON()['token']
                                     this.user.email = this.user.email
                                     this.user.uid = res.uid
                                     this.createUserSession(this.user);
-
-                                    setTimeout(() => {
-                                        this._routerExtensions.navigate(['/store-registry']);
-                                    }, 1000)
+                                    
+                                    this.showSpinner = false;
+                                    this._routerExtensions.navigate(['/store-registry'], { clearHistory: true });
                                     
                                 } else {
                                     DialogUtils.showErrorDialog("Error", 'No se pudo autenticar el usuario.');

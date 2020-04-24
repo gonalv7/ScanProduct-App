@@ -4,7 +4,6 @@ import { CardView } from '@nstudio/nativescript-cardview';
 import { Page } from 'tns-core-modules/ui/page';
 import { Store } from "~/app/shared/store/store";
 import { DialogUtils } from "~/app/utils/dialog-utils";
-import { Router } from "@angular/router";
 import { UserSessionService } from "~/app/shared/user/user-session.service";
 import { Config } from "~/app/config";
 import * as http from 'tns-core-modules/http';
@@ -13,6 +12,7 @@ import { Observable, Subscription } from "rxjs";
 import { StoreService } from "~/app/shared/store/store.service";
 import { ItemSharedDataService } from "~/app/shared/item-shared-data.service";
 import { StorageUtils } from "~/app/utils/storage-utils";
+import { RouterExtensions } from "nativescript-angular/router";
 registerElement('CardView', () => CardView);
 const firebase = require("nativescript-plugin-firebase");
 
@@ -30,7 +30,7 @@ export class RegisterStoreComponent implements OnInit {
     subscription: Subscription = new Subscription();
     showSpinner: boolean = false;
 
-    public constructor(private _router: Router, private _page: Page, private _sessionService: UserSessionService,
+    public constructor(private _routerExtensions: RouterExtensions, private _page: Page, private _sessionService: UserSessionService,
         private _storeService: StoreService, private _itemSharedData: ItemSharedDataService) {
         this.store = new Store();
     }
@@ -63,7 +63,8 @@ export class RegisterStoreComponent implements OnInit {
         }).then((res) => {
             this._sessionService.destroySession();
             firebase.logout();
-            this._router.navigate(['/login'])
+            this.showSpinner = false;
+            this._routerExtensions.navigate(['/login'], { clearHistory: true });
         }, (err) => {
         });
     }
@@ -90,6 +91,6 @@ export class RegisterStoreComponent implements OnInit {
     }
 
     public goToScanProduct() {
-        this._router.navigate(['/scan-product'])
+        this._routerExtensions.navigate(['/scan-product'], { clearHistory: true });
     }
 }
