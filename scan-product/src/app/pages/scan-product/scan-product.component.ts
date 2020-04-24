@@ -36,7 +36,6 @@ export class ScanProductComponent implements OnInit {
 
   public ngOnInit() {
     this._page.actionBarHidden = true;
-    console.log(this.storeName);
   }
 
   public scanProduct() {

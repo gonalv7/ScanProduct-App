@@ -89,5 +89,5 @@ ActivityIndicator {
 
 .text-link {
     color: dodgerblue;
-    text-decoration: underline;
+    font-size: 16px;
 }
