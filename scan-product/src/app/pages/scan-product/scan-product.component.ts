@@ -78,14 +78,14 @@ export class ScanProductComponent implements OnInit {
           this.showSpinner = false;
           this.product = new Product(code, "", "", null, null, null);
           this._itemSharedData.setItem(this.product);
-          DialogUtils.showAlertDialog("Producto no encontrado", "Debera registrarlo para continuar con el proceso", () => {
+          DialogUtils.showAlertDialog("Producto no encontrado", "Deberá registrarlo para continuar con el proceso", () => {
             this.router.navigateByUrl("/register-product");
           });
         } else {
-          console.log(res);
+          this.showSpinner = false;
           this.product = res;
           this._itemSharedData.setItem(this.product);
-          DialogUtils.showAlertDialog("Producto encontrado", "", () => {
+          DialogUtils.showAlertDialog("Información", "Producto encontrado", () => {
             this.router.navigateByUrl("/valorate-product");
           });
         }

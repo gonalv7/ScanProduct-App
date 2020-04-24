@@ -10,6 +10,7 @@ import { DialogUtils } from "~/app/utils/dialog-utils";
 import { Config } from "~/app/config";
 import { ItemSharedDataService } from "~/app/shared/item-shared-data.service";
 
+
 @Component({
     moduleId: module.id,
     templateUrl: "register-product.component.html",
@@ -30,7 +31,6 @@ export class RegisterProductComponent implements OnInit {
 
     ngOnInit() {
         this.product = this._itemSharedData.getItem();
-        console.log(this.product);
     }
 
     getFirstPicture(file: any) {
@@ -46,25 +46,30 @@ export class RegisterProductComponent implements OnInit {
     }
 
     createProduct() {
-        this.showSpinner = true;
-        this.postProduct$ = this._productService.post(this.product);
-        this.subscription = this.postProduct$.subscribe(
-            (res) => {
-                this.showSpinner = false;
-                DialogUtils.showAlertDialog('Información',
-                'Producto registrado correctamente.',
-                () => {
+        if (this.product.name !== undefined && this.product.name !== "") {
+            this.showSpinner = true;
+            this.postProduct$ = this._productService.post(this.product);
+            this.subscription = this.postProduct$.subscribe(
+                (res) => {
+                    this.showSpinner = false;
+                    DialogUtils.showAlertDialog('Información',
+                    'Producto registrado correctamente.',
+                    () => {
+                    });
+            },
+            (error) => {
+                DialogUtils.showAlertDialog(Config.DEFAULT_TITLE, Config.DEFAULT_ERR, () => {
+                    this.showSpinner = false;
                 });
-        },
-        (error) => {
-            DialogUtils.showAlertDialog(Config.DEFAULT_TITLE, Config.DEFAULT_ERR, () => {
-                this.showSpinner = false;
             });
-        });
-       
-        this._routerExtensions.back();
-        setTimeout(() => {
-            this._routerExtensions.navigate(['/valorate-product']);
-        }, 1000)
+        
+            this._routerExtensions.back();
+            setTimeout(() => {
+                this._routerExtensions.navigate(['/valorate-product']);
+            }, 1000)
+        }
+        else {
+            DialogUtils.showAlertDialog('Advertencia', 'Debe ingresar nombre de producto');
+        }
     }
 }

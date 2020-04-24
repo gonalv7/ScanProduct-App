@@ -44,6 +44,9 @@ export class RegisterStoreComponent implements OnInit {
         if (this.store.name !== undefined && this.store.name !== "") {
             DialogUtils.showConfirmDialog("Confirmación", "¿Seguro desea comenzar con el registro para " + this.store.name+"?", () => this.createStore())
         }
+        else {
+            DialogUtils.showAlertDialog('Advertencia', 'Debe ingresar nombre del local para comenzar el registro');
+        }
     }
 
     logoutConfirmation() {
@@ -75,13 +78,9 @@ export class RegisterStoreComponent implements OnInit {
         this.subscription = this.postStore$.subscribe(
             (res) => {
                 this.showSpinner = false;
-                DialogUtils.showAlertDialog('Información',
-                    'Se ha registrado el local',
-                    () => {
-                        StorageUtils.setStoreName(this.store.name);
-                        StorageUtils.setStoreId(res["id"]);
-                        this.goToScanProduct()
-                    });
+                StorageUtils.setStoreName(this.store.name);
+                StorageUtils.setStoreId(res["id"]);
+                this.goToScanProduct()
             },
             (error) => {
                 this.showSpinner = false;
