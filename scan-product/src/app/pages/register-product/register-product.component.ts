@@ -62,10 +62,7 @@ export class RegisterProductComponent implements OnInit {
                         this.created = true;
                         this.buttonText = "Producto ya registrado";
                         this.showSpinner = false;
-                        this._routerExtensions.back();
-                        setTimeout(() => {
-                            this._routerExtensions.navigate(['/valorate-product']);
-                        }, 1000)
+                        this._routerExtensions.navigate(['/valorate-product']);
                     });
             },
             (error) => {
