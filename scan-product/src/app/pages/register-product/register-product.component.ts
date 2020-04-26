@@ -23,7 +23,8 @@ export class RegisterProductComponent implements OnInit {
     subscription: Subscription = new Subscription();
     showSpinner: boolean = false;
     public barcode;
-    
+    created: boolean = false;
+    buttonText: string = "Guardar";
 
     constructor(private _routerExtensions: RouterExtensions, private _productService: ProductService, private _itemSharedData: ItemSharedDataService) {
         
@@ -58,6 +59,8 @@ export class RegisterProductComponent implements OnInit {
                     DialogUtils.showAlertDialog('Información',
                     'Producto registrado correctamente.',
                     () => {
+                        this.created = true;
+                        this.buttonText = "Producto ya registrado";
                         this.showSpinner = false;
                         this._routerExtensions.back();
                         setTimeout(() => {
