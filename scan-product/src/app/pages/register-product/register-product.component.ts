@@ -52,7 +52,7 @@ export class RegisterProductComponent implements OnInit {
             this.postProduct$ = this._productService.post(this.product);
             this.subscription = this.postProduct$.subscribe(
                 (res) => {
-                    this.product = new Product("", "", "", null, null, null);
+                    this.product = new Product("", "", this.product.name, null, null, null);
                     this.product.id = res.id;
                     this.product.main_photo_url = res.main_photo;
                     this._itemSharedData.setItem(this.product);

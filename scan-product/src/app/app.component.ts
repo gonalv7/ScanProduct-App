@@ -16,7 +16,7 @@ export class AppComponent implements OnInit {
             if(StorageUtils.getStoreName() != "") {
                 this.router.navigateByUrl("scan-product");
             } else {
-                this.router.navigateByUrl("product-registry");
+                this.router.navigateByUrl("store-registry");
             }
         }
         else {
