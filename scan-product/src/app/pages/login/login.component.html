@@ -1,5 +1,5 @@
 <GridLayout class="login-background">
-            <CardView class="card-style" margin="10" elevation="100" radius="4" verticalAlignment="center">
+            <CardView class="card-style-login" margin="10" elevation="100" radius="4" verticalAlignment="center">
                 <StackLayout class="form" padding="15">
                     <StackLayout class="input-field">
                         <Label text="Email" class="label font-weight-bold m-b-5"></Label>
@@ -11,7 +11,7 @@
                         <TextField hint="Ingrese su contraseña" secure="true" class="input" [(ngModel)]="user.password"></TextField>
                         <StackLayout class="hr-light"></StackLayout>
                     </StackLayout>
-                    <Button class="btn btn-primary" text="Ingresar" (tap)="login()"></Button>
+                    <Button class="main-btn" text="Ingresar" (tap)="login()"></Button>
                 </StackLayout>
             </CardView>
             <CardView *ngIf="showSpinner" elevation="100" radius="53" verticalAlignment="center" width="53" height="53" background="gray">

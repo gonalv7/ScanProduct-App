@@ -4,6 +4,6 @@
         <DevicePicture (getPictureEvent)="getFirstPicture($event)"></DevicePicture>
         <DevicePicture (getPictureEvent)="getSecondPicture($event)"></DevicePicture>
         <DevicePicture (getPictureEvent)="getThirdPicture($event)"></DevicePicture>
-        <Button class="btn btn-primary" [text]="buttonText" (tap)="createProduct()" [isEnabled]="!created"></Button>
+        <Button class="main-btn" [text]="buttonText" (tap)="createProduct()" [isEnabled]="!created"></Button>
     </FlexBoxLayout>
 </ActBarContainer>
