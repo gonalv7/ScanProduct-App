@@ -1,4 +1,4 @@
-import { Component, OnInit, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter, Input } from '@angular/core';
 import { CameraUtils } from '~/app/utils/camera-utils';
 
 
@@ -9,6 +9,7 @@ import { CameraUtils } from '~/app/utils/camera-utils';
   styleUrls: ['./device-picture-common.css'],
 })
 export class DevicePictureComponent implements OnInit {
+  @Input() label: string;
   @Output() getPictureEvent = new EventEmitter();
   file: any;
   image: any = "~/assets/default-no-image.png";

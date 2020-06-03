@@ -21,7 +21,7 @@ export class CameraUtils {
                     if (!hasCameraPermissions()) {
                         PermissionUtils.setCameraPermission('Debe activar el permiso de uso de la cámara', () => Camera.requestPermissions());
                     } else {
-                        Camera.takePicture({ width: 720, height: 480, keepAspectRatio: true, saveToGallery: true }).then(picture => {
+                        Camera.takePicture({ width: 640, height: 360, keepAspectRatio: true, saveToGallery: false }).then(picture => {
                             let imageSource: ImageSource;
                             image = picture;
                             fromAsset(picture).then(res => {
