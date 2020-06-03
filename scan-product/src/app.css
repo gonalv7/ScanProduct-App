@@ -32,12 +32,6 @@ The following CSS rule changes the font size of all Buttons that have the
     font-family: "FontAwesome", "fontawesome-webfont";
 }
 
-.btn { 
-    background: #008CBA;
-    color: white;
-    font-weight: bold;
-}
-
 TextField {
   font-size: 14px
 }
@@ -61,7 +55,7 @@ ActivityIndicator {
 }
 
 .login-background {
-    background: linear-gradient(to bottom, lightblue,#F0BDFA,#E5A8F1 );
+    background: #9c90e6;
   }
 
 .card-style {
@@ -90,4 +84,10 @@ ActivityIndicator {
 .text-link {
     color: dodgerblue;
     font-size: 16px;
+}
+
+.main-btn {
+  background-color: #F0E9FF;
+  color: #00264D;
+  font-weight: bold;
 }

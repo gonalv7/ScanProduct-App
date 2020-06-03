@@ -4,6 +4,6 @@
         <DevicePicture [label]="Subir frente del envase" (getPictureEvent)="getFirstPicture($event)"></DevicePicture>
         <DevicePicture [label]="Subir ingredientes" (getPictureEvent)="getSecondPicture($event)"></DevicePicture>
         <DevicePicture [label]="Subir tabla nutricional" (getPictureEvent)="getThirdPicture($event)"></DevicePicture>
-        <Button class="btn btn-primary" [text]="buttonText" (tap)="createProduct()" [isEnabled]="!created"></Button>
+        <Button class="main-btn" [text]="buttonText" (tap)="createProduct()" [isEnabled]="!created"></Button>
     </FlexBoxLayout>
 </ActBarContainer>
