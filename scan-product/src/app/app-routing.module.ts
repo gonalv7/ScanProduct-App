@@ -8,7 +8,6 @@ import { RegisterProductComponent } from "./pages/register-product/register-prod
 import { ValorateProductComponent } from "./pages/valorate-product/valorate-product.component";
 
 const routes: Routes = [
-    { path: "", redirectTo: "/login", pathMatch: "full" },
     { path: "login", component: LoginComponent },
     { path: "store-registry", component: RegisterStoreComponent },
     { path: "scan-product", component: ScanProductComponent },

@@ -22,15 +22,15 @@ export class ActionBarContainerComponent implements OnInit {
   constructor(private _routerExtensions: RouterExtensions) { }
 
   ngOnInit() {
-    this.tapColor = '#F5F5F5';
-    this.firstActionTapColor = '#F5F5F5';
+    this.tapColor = '#00264D';
+    this.firstActionTapColor = '#00264D';
   }
 
   excecuteFirstAction() {
     this.firstActionTapColor = '#808080';
     this.firstActionEvent.emit();
     setTimeout(() => {
-      this.firstActionTapColor = '#F5F5F5';
+      this.firstActionTapColor = '#00264D';
     }, 100);
   }
 
@@ -42,7 +42,7 @@ export class ActionBarContainerComponent implements OnInit {
     this.tapColor = '#808080';
     this._routerExtensions.back();
     setTimeout(() => {
-      this.tapColor = '#F5F5F5';
+      this.tapColor = '#00264D';
     }, 100);
   }
 }

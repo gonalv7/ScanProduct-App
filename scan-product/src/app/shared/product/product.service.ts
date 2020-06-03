@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { ServiceUtils } from '~/app/utils/service-util';
-import { Config } from '../config';
+import { Config } from '../../config';
 import { Product } from './product';
 
 
@@ -16,9 +16,11 @@ export class ProductService {
   getByBarcode(barcode: string): Observable<any> {
     return this._httpClient.get<any>(this.baseUrl + '/' + barcode, { headers: this._serviceUtils.getCommonHeaders() })
       .pipe(
-        map((product: Product) => {
-          const fileName = (product.first_file_name !== '' ? product.first_file_name : Config.NO_IMAGE_NAME);
-          return new Product(product.barcode, product.id, product.name, fileName);
+        map((res) => {
+          if(res[0] != undefined){
+          var product = res[0];
+          return new Product(barcode, product["id"], product["name"],null,null,null,product["main_photo"]);
+          } else return new Product(barcode)
         })
       );
   }

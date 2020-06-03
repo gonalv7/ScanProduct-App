@@ -7,8 +7,11 @@ import { BarcodeScanner } from 'nativescript-barcodescanner';
 import { DialogUtils } from "~/app/utils/dialog-utils";
 import * as http from 'tns-core-modules/http/http';
 import { Observable, Subscription } from "rxjs";
-import { ProductService } from "~/app/shared/product.service";
+import { ProductService } from "~/app/shared/product/product.service";
 import { Config } from "~/app/config";
+import { Product } from "~/app/shared/product/product";
+import { ItemSharedDataService } from "~/app/shared/item-shared-data.service";
+import { StorageUtils } from "~/app/utils/storage-utils";
 registerElement('CardView', () => CardView);
 
 @Component({
@@ -21,10 +24,13 @@ export class ScanProductComponent implements OnInit {
   getProduct$: Observable<any>;
   subscription: Subscription = new Subscription();
   private barcodeScanner: BarcodeScanner;
+  product: Product;
+  showSpinner: boolean = false;
+  storeName =  "Local: " + StorageUtils.getStoreName() 
 
 
   public constructor(private router: RouterExtensions, private _page: Page,
-    private _productService: ProductService) {
+    private _productService: ProductService, private _itemSharedData: ItemSharedDataService) {
     this.barcodeScanner = new BarcodeScanner();
   }
 
@@ -33,6 +39,7 @@ export class ScanProductComponent implements OnInit {
   }
 
   public scanProduct() {
+    //  this.getProductByCode("7730400002298");
     this.barcodeScanner.available().then((available) => {
       if (available) {
         this.barcodeScanner.hasCameraPermission().then((granted) => {
@@ -60,24 +67,41 @@ export class ScanProductComponent implements OnInit {
   }
 
   getProductByCode(code) {
-    this.getProduct$ = this._productService.getByBarcode(code);
+    this.showSpinner = true;
 
+    this.getProduct$ = this._productService.getByBarcode(code);
 
     this.subscription = this.getProduct$.subscribe(
       (res) => {
         if (res["name"] == "") {
-          DialogUtils.showAlertDialog("Producto no encontrado", "Debera registrarlo para continuar con el proceso", () => {
+          this.showSpinner = false;
+          this.product = new Product(code, "", "", null, null, null);
+          this._itemSharedData.setItem(this.product);
+          DialogUtils.showAlertDialog("Producto no encontrado", "Deberá registrarlo para continuar con el proceso", () => {
             this.router.navigateByUrl("/register-product");
           });
         } else {
-          DialogUtils.showAlertDialog("Producto encontrado", "", () => {
+          this.showSpinner = false;
+          this.product = res;
+          this._itemSharedData.setItem(this.product);
+          DialogUtils.showAlertDialog("Información", "Producto encontrado", () => {
             this.router.navigateByUrl("/valorate-product");
           });
         }
       },
       (error) => {
+        this.showSpinner = false;
+        console.log(error);
         DialogUtils.showAlertDialog(Config.DEFAULT_TITLE, Config.DEFAULT_ERR, () => {
         });
       });
+  }
+
+  finishRegister(){
+    DialogUtils.showConfirmDialog("Confirmación", "¿Seguro desea finalizar el registro?", () => {
+      StorageUtils.setStoreName("");
+      StorageUtils.setStoreId("");
+      this.router.navigateByUrl("/store-registry", { clearHistory: true });
+    })
   }
 }

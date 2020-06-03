@@ -21,13 +21,13 @@ export class CameraUtils {
                     if (!hasCameraPermissions()) {
                         PermissionUtils.setCameraPermission('Debe activar el permiso de uso de la cámara', () => Camera.requestPermissions());
                     } else {
-                        Camera.takePicture({ width: 95, height: 95, keepAspectRatio: true, saveToGallery: true }).then(picture => {
+                        Camera.takePicture({ width: 640, height: 360, keepAspectRatio: true, saveToGallery: false }).then(picture => {
                             let imageSource: ImageSource;
                             image = picture;
                             fromAsset(picture).then(res => {
                                 imageSource = res;
-                                const base64 = imageSource.toBase64String('jpeg', 0);
-                                file = 'data:image/jpeg;base64,' + base64;
+                                const base64 = imageSource.toBase64String('jpg', 30);
+                                file = 'data:image/jpg;base64,' + base64;
                                 resolve({"image": image, "file": file});
                             });
                         }, (error) => {

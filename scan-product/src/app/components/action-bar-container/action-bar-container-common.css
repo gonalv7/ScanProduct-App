@@ -1,10 +1,10 @@
 .action-bar {
-    background:  rgb(60, 64, 78);;
+    background:  #F0E9FF;
     height: 10%;
 }
 
 .action-bar-ht-8 {
-    background:  rgb(60, 64, 78);
+    background:  #F0E9FF;
     height: 9%;
 }
 
@@ -28,7 +28,7 @@
     width: 10%;
     text-align: center;
     vertical-align: center;
-    color: whitesmoke;
+    color: #00264D;
 }
 
 .logo-image {
@@ -39,9 +39,9 @@
 .action-bar-title {
     padding-left: 5;
     font-size: 18;
-    color: whitesmoke;
+    color: #00264D;
 }
 
 .back-action {
-    color: whitesmoke;
+    color: #00264D;
 }

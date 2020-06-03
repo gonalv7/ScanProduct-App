@@ -2,8 +2,8 @@
     <ScrollView>
         <FlexBoxLayout flexDirection="column" justifyContent="space-between" class="m-x-20">
             <FlexBoxLayout alignItems="center" class="m-l-15 m-t-20">
-                <Image width="100" height="100" stretch="aspectFill" [src]="image"></Image>
-                <Label text="Nombre del producto encontrado" class="m-l-20" textWrap="true"></Label>
+                <Image width="100" height="100" stretch="aspectFill" [src]="this.product.main_photo_url"></Image>
+                <Label [text]="this.product.name" class="m-l-20" textWrap="true"></Label>
             </FlexBoxLayout>
             <StackLayout class="m-t-20">
                 <CheckBox #CB1 text="Exceso de grasas" checked="false"></CheckBox>
@@ -15,9 +15,8 @@
                 <CheckBox #CB5 text="En exhibición" checked="false"></CheckBox>
                 <CheckBox #CB6 text="En promoción" checked="false"></CheckBox>
             </StackLayout>
-            <!-- <TextView hint="Comentarios" class="h3 -border m-t-20" [(ngModel)]="valoration.comments"></TextView> -->
-            <TextView hint="Comentarios" class="h3 -border m-t-20"></TextView>
-            <Button class="btn btn-primary" text="Guardar" (tap)="valorateProduct()"></Button>
+            <TextView hint="Comentarios" class="h3 -border m-t-20" [(ngModel)]="valoration.comments"></TextView>
+            <Button class="main-btn" text="Guardar" (tap)="valorateProduct()"></Button>
         </FlexBoxLayout>
     </ScrollView>
 </ActBarContainer>

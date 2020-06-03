@@ -5,22 +5,24 @@ import { DialogUtils } from "~/app/utils/dialog-utils";
 import { User } from "~/app/shared/user/user";
 import { Config } from '../../config';
 import * as http from 'tns-core-modules/http';
-import { Router } from "@angular/router";
 import { UserSessionService } from "~/app/shared/user/user-session.service";
+import { RouterExtensions } from "nativescript-angular/router";
 registerElement('CardView', () => CardView);
 const firebase = require("nativescript-plugin-firebase");
 
 @Component({
     moduleId: module.id,
     selector: "ns-login",
-    templateUrl: "login.component.html"
+    templateUrl: "login.component.html",
+    styleUrls: ['./login-common.css'],
 })
 export class LoginComponent implements OnInit {
 
     public user: User;
     loginUrl = Config.apiUrl + '/users/';
+    showSpinner = false;
 
-    public constructor(private _router: Router, private _sessionService: UserSessionService) {
+    public constructor(private _routerExtensions: RouterExtensions, private _sessionService: UserSessionService) {
         this.user = new User();
     }
 
@@ -28,6 +30,7 @@ export class LoginComponent implements OnInit {
     }
 
     public login() {
+        this.showSpinner = true;
         if (this.user.email && this.user.password) {
             firebase.login(
                 {
@@ -52,25 +55,34 @@ export class LoginComponent implements OnInit {
                                     this.user.email = this.user.email
                                     this.user.uid = res.uid
                                     this.createUserSession(this.user);
-                                    this._router.navigate(['/store-registry']);
+                                    
+                                    this.showSpinner = false;
+                                    this._routerExtensions.navigate(['/store-registry'], { clearHistory: true });
+                                    
                                 } else {
                                     DialogUtils.showErrorDialog("Error", 'No se pudo autenticar el usuario.');
+                                    this.showSpinner = false;
                                 }
                             },
                             (err) => {
                                 console.log('Error getting user info: ' + err);
                                 DialogUtils.showAlertDialog("Informacion", 'El servicio no está disponible. Inténtelo más tarde');
+                                this.showSpinner = false;
                             });
                     },
-                        function (errorMessage) {
-                            console.log("Auth result retrieval error: " + errorMessage);
-                        }
-                    );
+                    (errorMessage) => {
+                        this.showSpinner = false;
+                        console.log("Auth result retrieval error: " + errorMessage);
+                    });
                 })
-                .catch(error => DialogUtils.showErrorDialog("Error", "Usuario incorrecto"),
-                    this.user.password = "");
+                .catch(error => {
+                    DialogUtils.showErrorDialog("Error", "Usuario o contraseña incorrecta");
+                    this.user.password = "";
+                    this.showSpinner = false;
+                });
         } else {
             DialogUtils.showErrorDialog("Error", "Debe ingresar todos los campos");
+            this.showSpinner = false;
         }
     }
 

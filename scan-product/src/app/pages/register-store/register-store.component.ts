@@ -4,13 +4,15 @@ import { CardView } from '@nstudio/nativescript-cardview';
 import { Page } from 'tns-core-modules/ui/page';
 import { Store } from "~/app/shared/store/store";
 import { DialogUtils } from "~/app/utils/dialog-utils";
-import { Router } from "@angular/router";
 import { UserSessionService } from "~/app/shared/user/user-session.service";
 import { Config } from "~/app/config";
 import * as http from 'tns-core-modules/http';
 import { User } from "~/app/shared/user/user";
 import { Observable, Subscription } from "rxjs";
 import { StoreService } from "~/app/shared/store/store.service";
+import { ItemSharedDataService } from "~/app/shared/item-shared-data.service";
+import { StorageUtils } from "~/app/utils/storage-utils";
+import { RouterExtensions } from "nativescript-angular/router";
 registerElement('CardView', () => CardView);
 const firebase = require("nativescript-plugin-firebase");
 
@@ -28,8 +30,8 @@ export class RegisterStoreComponent implements OnInit {
     subscription: Subscription = new Subscription();
     showSpinner: boolean = false;
 
-    public constructor(private _router: Router, private _page: Page, private _sessionService: UserSessionService,
-        private _storeService: StoreService) {
+    public constructor(private _routerExtensions: RouterExtensions, private _page: Page, private _sessionService: UserSessionService,
+        private _storeService: StoreService, private _itemSharedData: ItemSharedDataService) {
         this.store = new Store();
     }
 
@@ -42,13 +44,17 @@ export class RegisterStoreComponent implements OnInit {
         if (this.store.name !== undefined && this.store.name !== "") {
             DialogUtils.showConfirmDialog("Confirmación", "¿Seguro desea comenzar con el registro para " + this.store.name+"?", () => this.createStore())
         }
+        else {
+            DialogUtils.showAlertDialog('Advertencia', 'Debe ingresar nombre del local para comenzar el registro');
+        }
     }
 
     logoutConfirmation() {
         DialogUtils.showConfirmDialog("Confirmación", "¿Seguro desea cerrar la sesión?", () => this.logout())
     }
 
-    logout(){
+    logout() {
+        this.showSpinner = true;
         this.user = this._sessionService.getSessionUser();
         http.request({
             url: this.logoutUrl,
@@ -58,10 +64,10 @@ export class RegisterStoreComponent implements OnInit {
                 'UserID': this.user.uid,
             }
         }).then((res) => {
-            console.log("RESP"+JSON.stringify(res));
             this._sessionService.destroySession();
             firebase.logout();
-            this._router.navigate(['/login'])
+            this.showSpinner = false;
+            this._routerExtensions.navigate(['/login'], { clearHistory: true });
         }, (err) => {
         });
     }
@@ -72,20 +78,18 @@ export class RegisterStoreComponent implements OnInit {
         this.subscription = this.postStore$.subscribe(
             (res) => {
                 this.showSpinner = false;
-                DialogUtils.showAlertDialog('Información',
-                    'Se ha registrado el local',
-                    (res) => {
-                        this.goToScanProduct()
-                    });
+                StorageUtils.setStoreName(this.store.name);
+                StorageUtils.setStoreId(res["id"]);
+                this.goToScanProduct()
             },
             (error) => {
-                this.showSpinner = true;
+                this.showSpinner = false;
                 DialogUtils.showAlertDialog(Config.DEFAULT_TITLE, "", () => {
                 });
             });
     }
 
     public goToScanProduct() {
-        this._router.navigate(['/scan-product'])
+        this._routerExtensions.navigate(['/scan-product'], { clearHistory: true });
     }
 }

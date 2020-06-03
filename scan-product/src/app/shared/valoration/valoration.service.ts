@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { ServiceUtils } from '~/app/utils/service-util';
-import { Config } from '../config';
+import { Config } from '../../config';
 import { Valoration } from './valoration';
 
 

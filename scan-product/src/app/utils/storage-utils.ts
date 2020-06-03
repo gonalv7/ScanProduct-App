@@ -33,4 +33,20 @@ export class StorageUtils {
   static userExists() {
     return (appSettings.getString('user', '') !== '');
   }
+
+  static setStoreName(store:any) {
+    appSettings.setString('store', store);
+  }
+
+  static getStoreName() {
+    return appSettings.getString('store',"");
+  }
+
+  static setStoreId(storeID:any) {
+    appSettings.setString('storeID', storeID);
+  }
+
+  static getStoreID() {
+    return appSettings.getString('storeID',"");
+  }
 }
