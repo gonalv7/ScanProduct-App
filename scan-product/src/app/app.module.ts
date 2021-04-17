@@ -1,16 +1,25 @@
 import { NgModule, NO_ERRORS_SCHEMA } from "@angular/core";
 import { NativeScriptModule } from "nativescript-angular/nativescript.module";
+import { NativeScriptFormsModule } from "nativescript-angular/forms";
+import { TNSFontIconModule } from "nativescript-ngx-fonticon";
+import { NativeScriptHttpClientModule } from "nativescript-angular/http-client";
+import { TNSCheckBoxModule } from '@nstudio/nativescript-checkbox/angular';
 
 import { AppRoutingModule } from "./app-routing.module";
 import { AppComponent } from "./app.component";
-import { ItemsComponent } from "./item/items.component";
-import { ItemDetailComponent } from "./item/item-detail.component";
+import { IfAndroidDirective, IfIosDirective } from './utils/if-platform.directive';
+import { ActionBarContainerComponent } from "./components/action-bar-container/action-bar-container.component";
+import { DevicePictureComponent } from "./components/device-picture/device-picture.component";
+import { LoginComponent } from "./pages/login/login.component";
+import { RegisterStoreComponent } from "./pages/register-store/register-store.component";
+import { ScanProductComponent } from "./pages/scan-product/scan-product.component";
+import { RegisterProductComponent } from "./pages/register-product/register-product.component";
+import { ValorateProductComponent } from "./pages/valorate-product/valorate-product.component";
+import { ServiceUtils } from './utils/service-util';
+import { UserSessionService } from "./shared/user/user-session.service";
+import { StoreService } from "./shared/store/store.service";
+import { ItemSharedDataService } from "./shared/item-shared-data.service";
 
-// Uncomment and add to NgModule imports if you need to use two-way binding
-// import { NativeScriptFormsModule } from "nativescript-angular/forms";
-
-// Uncomment and add to NgModule imports if you need to use the HttpClient wrapper
-// import { NativeScriptHttpClientModule } from "nativescript-angular/http-client";
 
 @NgModule({
     bootstrap: [
@@ -18,14 +27,34 @@ import { ItemDetailComponent } from "./item/item-detail.component";
     ],
     imports: [
         NativeScriptModule,
-        AppRoutingModule
+        AppRoutingModule,
+        NativeScriptFormsModule,
+        NativeScriptHttpClientModule,
+        TNSFontIconModule.forRoot({
+            fa: require("../assets/css/font-awesome.css"),
+            mdi: require("../assets/css/material-design-icons.css")
+        }),
+        TNSCheckBoxModule
     ],
     declarations: [
         AppComponent,
-        ItemsComponent,
-        ItemDetailComponent
+        IfAndroidDirective,
+        IfIosDirective,
+        LoginComponent,
+        RegisterStoreComponent,
+        ScanProductComponent,
+        ActionBarContainerComponent,
+        DevicePictureComponent,
+        LoginComponent,
+        RegisterProductComponent,
+        ValorateProductComponent
     ],
-    providers: [],
+    providers: [
+        ServiceUtils,
+        UserSessionService,
+        StoreService,
+        ItemSharedDataService
+    ],
     schemas: [
         NO_ERRORS_SCHEMA
     ]

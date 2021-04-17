@@ -1,0 +1,22 @@
+<ActBarContainer [showBackButton]="true" [barTitle]="'Valorar Producto'" [firstActionIcon]="''" [showSpinner]="showSpinner">
+    <ScrollView>
+        <FlexBoxLayout flexDirection="column" justifyContent="space-between" class="m-x-20">
+            <FlexBoxLayout alignItems="center" class="m-l-15 m-t-20">
+                <Image width="100" height="100" stretch="aspectFill" [src]="this.product.main_photo_url"></Image>
+                <Label [text]="this.product.name" class="m-l-20" textWrap="true"></Label>
+            </FlexBoxLayout>
+            <StackLayout class="m-t-20">
+                <CheckBox #CB1 text="Exceso de grasas" checked="false"></CheckBox>
+                <CheckBox #CB2 text="Exceso de grasas saturadas" checked="false"></CheckBox>
+                <CheckBox #CB3 text="Exceso de sodio" checked="false"></CheckBox>
+                <CheckBox #CB4 text="Exceso de azúcares" checked="false"></CheckBox>
+            </StackLayout>
+            <StackLayout class="m-t-20">
+                <CheckBox #CB5 text="En exhibición" checked="false"></CheckBox>
+                <CheckBox #CB6 text="En promoción" checked="false"></CheckBox>
+            </StackLayout>
+            <TextView hint="Comentarios" class="h3 -border m-t-20" [(ngModel)]="valoration.comments"></TextView>
+            <Button class="main-btn" text="Guardar" (tap)="valorateProduct()"></Button>
+        </FlexBoxLayout>
+    </ScrollView>
+</ActBarContainer>

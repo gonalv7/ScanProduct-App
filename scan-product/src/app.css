@@ -20,6 +20,74 @@ This is where the vast majority of your CSS code goes. */
 The following CSS rule changes the font size of all Buttons that have the
 "-primary" class modifier.
 */
-Button.-primary {
+/* Button.-primary {
     font-size: 18;
+} */
+
+.mdi {
+    font-family: "Material Icons", "MaterialIcons-Regular";
+  }
+  
+.fa {
+    font-family: "FontAwesome", "fontawesome-webfont";
+}
+
+TextField {
+  font-size: 14px
+}
+
+ActivityIndicator {
+    color: gray;
+    background-color: whitesmoke;
+    border-radius: 50;
+    padding: 5;
+    width: 50;
+    height: 50;
+    horizontal-alignment: center;
+    vertical-alignment: center;
+}
+
+.icon-sm {
+    text-align: center;
+    font-size: 22;
+    vertical-align: center;
+    color: rgb(60, 64, 78);;
+}
+
+.login-background {
+    background: #9c90e6;
+  }
+
+.card-style {
+  font-size: 16px;
+  background: #F5F5F5;
+}
+
+.input-field{
+  font-size: 16px;
+}
+
+.icon-md {
+    text-align: center;
+    font-size: 28;
+    vertical-align: center;
+    color: #00264D;
+}
+
+.icon-bg {
+    text-align: center;
+    font-size: 130;
+    vertical-align: center;
+    color: rgb(60, 64, 78);;
+}
+
+.text-link {
+    color: dodgerblue;
+    font-size: 16px;
+}
+
+.main-btn {
+  background-color: #F0E9FF;
+  color: #00264D;
+  font-weight: bold;
 }

@@ -1,0 +1,55 @@
+{
+  "project_info": {
+    "project_number": "640792577086",
+    "firebase_url": "https://scanproduct-9565f.firebaseio.com",
+    "project_id": "scanproduct-9565f",
+    "storage_bucket": "scanproduct-9565f.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:640792577086:android:edc609ea3a82a479b67d6f",
+        "android_client_info": {
+          "package_name": "org.nativescript.scanproduct"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "640792577086-9a5eq37hmdvkqmn1v95n6vuadck8mhs6.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "org.nativescript.scanproduct",
+            "certificate_hash": "9cb2abd8f28bb797587adaa8367fd9cb707da9e4"
+          }
+        },
+        {
+          "client_id": "640792577086-bf0kgv7d4mq7al3hfcrrpe6k9rhl5lv2.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDYbkbTtYEoRS_hOBraQTHnb_oopvYlh6Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "640792577086-bf0kgv7d4mq7al3hfcrrpe6k9rhl5lv2.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "640792577086-pdok13b9vo3tk0jgnfp5iqsb5ke170e6.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "org.nativescript.scanproduct"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
