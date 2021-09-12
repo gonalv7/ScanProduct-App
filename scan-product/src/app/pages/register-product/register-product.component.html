@@ -1,9 +1,0 @@
-<ActBarContainer [showBackButton]="true" [barTitle]="'Nuevo Producto'" [firstActionIcon]="''" [showSpinner]="showSpinner">
-    <FlexBoxLayout flexDirection="column" justifyContent="space-between" class="m-20">
-        <TextField hint="Ingrese nombre de producto" class="h3" [(ngModel)]="product.name" [isEnabled]="!created"></TextField>
-        <DevicePicture [label]="'Subir frente del envase'" (getPictureEvent)="getFirstPicture($event)"></DevicePicture>
-        <DevicePicture [label]="'Subir ingredientes'" (getPictureEvent)="getSecondPicture($event)"></DevicePicture>
-        <DevicePicture [label]="'Subir tabla nutricional'" (getPictureEvent)="getThirdPicture($event)"></DevicePicture>
-        <Button class="main-btn" [text]="buttonText" (tap)="createProduct()" [isEnabled]="!created"></Button>
-    </FlexBoxLayout>
-</ActBarContainer>
