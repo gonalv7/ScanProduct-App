@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:product_scan/screens/main_screen.dart';
 import 'package:product_scan/screens/scanner_screen.dart';
 
 class MyDrawer extends StatelessWidget {
@@ -20,6 +21,14 @@ class MyDrawer extends StatelessWidget {
             onTap: () {
               Navigator.pop(context);
               Navigator.pushNamed(context, ScannerScreen.routeName);
+            },
+          ),
+          ListTile(
+            leading: Icon(Icons.beach_access_rounded),
+            title: Text('Pantalla principal'),
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.pushNamed(context, MainScreen.routeName);
             },
           ),
         ],

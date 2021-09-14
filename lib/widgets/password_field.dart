@@ -5,7 +5,7 @@ class PasswordField extends StatefulWidget {
   final String? hintText;
   final FocusNode? focusNode;
   final TextEditingController? controller;
-  final String Function(String?)? validator;
+  final String? Function(String?)? validator;
   final Function(String?)? onSaved;
   final bool filled;
   final Icon? icon;

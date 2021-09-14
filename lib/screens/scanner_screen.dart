@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:product_scan/screens/qr_example.dart';
+import 'package:product_scan/widgets/drawer.dart';
 
 class ScannerScreen extends StatefulWidget {
   static const routeName = '/scanner';
@@ -17,6 +18,7 @@ class _ScannerStateScreen extends State<ScannerScreen> {
 
     return Scaffold(
       appBar: _appBar,
+      drawer: MyDrawer(),
       body: Center(
         child: ElevatedButton(
           onPressed: () => {

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'my_app.dart';
+import 'screens/my_app.dart';
 
 void main() {
   runApp(MyApp());
