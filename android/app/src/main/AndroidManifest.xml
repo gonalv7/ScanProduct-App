@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.example.product_scan">
+    package="org.nativescript.scanproduct">
    <application
         android:label="product_scan"
         android:icon="@mipmap/ic_launcher">

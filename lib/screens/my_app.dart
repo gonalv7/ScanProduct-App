@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:firebase_core/firebase_core.dart';
 
 import 'package:flutter/services.dart';
 import 'package:product_scan/screens/loading_screen.dart';
@@ -7,7 +8,6 @@ import 'package:product_scan/screens/main_screen.dart';
 import 'package:product_scan/providers/authentication.dart';
 import 'package:product_scan/screens/login_screen.dart';
 import 'package:product_scan/screens/scanner_screen.dart';
-import 'package:product_scan/widgets/drawer.dart';
 
 class MyApp extends StatefulWidget {
   @override
@@ -15,13 +15,54 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
+  bool _initialized = false;
+  bool _error = false;
+
+  // Define an async function to initialize FlutterFire
+  void initializeFlutterFire() async {
+    try {
+      // Wait for Firebase to initialize and set `_initialized` state to true
+      await Firebase.initializeApp();
+      setState(() {
+        _initialized = true;
+      });
+    } catch (e) {
+      // Set `_error` state to true if Firebase initialization fails
+      setState(() {
+        _error = true;
+      });
+    }
+  }
+
+  @override
+  void initState() {
+    initializeFlutterFire();
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
 
+    if (_error) {
+      return MaterialApp(
+        home: Scaffold(
+          body: Center(
+            child: Text('There was an error setting up firebase'),
+          ),
+        ),
+      );
+    }
+
+    if (!_initialized) {
+      return MaterialApp(
+        home: LoadingScreen(),
+      );
+    }
+
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider.value(value: Authentication()),
+        ChangeNotifierProvider<Authentication>.value(value: Authentication()),
       ],
       child: Consumer<Authentication>(
         builder: (ctx, auth, _) => MaterialApp(

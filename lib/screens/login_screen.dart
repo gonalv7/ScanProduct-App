@@ -17,7 +17,6 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   var _isLoading = false;
   final GlobalKey<FormState> _formKey = GlobalKey();
-  final _passwordController = TextEditingController();
   final _passwordFocus = FocusNode();
   Map<String, String> _authenticationData = {
     'email': '',
@@ -26,7 +25,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   void dispose() {
-    _passwordController.dispose();
     _passwordFocus.dispose();
     super.dispose();
   }
@@ -46,11 +44,10 @@ class _LoginScreenState extends State<LoginScreen> {
       final _email = _authenticationData['email'] as String;
       final _password = _authenticationData['password'] as String;
 
-      print(_email);
-      print(_password);
-
+      // await Provider.of<Authentication>(context, listen: false)
+      //     .dummyAuthentication(_email, _password);
       await Provider.of<Authentication>(context, listen: false)
-          .dummyAuthentication(_email, _password);
+          .authenticate(_email, _password, '');
     } on HttpException catch (error) {
       print(error.message);
     } on SocketException catch (_) {
@@ -68,11 +65,6 @@ class _LoginScreenState extends State<LoginScreen> {
     setState(() {
       _isLoading = false;
     });
-
-    // await Future.delayed(Duration(seconds: 2));
-    // setState(() {
-    //   _isLoading = false;
-    // });
   }
 
   @override
@@ -99,13 +91,14 @@ class _LoginScreenState extends State<LoginScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   TextFormField(
-                    // key: _formKey, // se puede agregar widget Form
                     textInputAction: TextInputAction.next,
-                    // onFieldSubmitted: (_) =>
-                    //     FocusScope.of(context).requestFocus(_passwordFocus),
+                    onFieldSubmitted: (_) =>
+                        FocusScope.of(context).requestFocus(_passwordFocus),
                     keyboardType: TextInputType.emailAddress,
                     validator: (value) {
-                      if (value == null || value.isEmpty) {
+                      if (value == null ||
+                          value.isEmpty ||
+                          !value.contains('@')) {
                         //|| value.length < 8) {
                         return 'El email ingresado no es válido';
                       }
@@ -119,13 +112,11 @@ class _LoginScreenState extends State<LoginScreen> {
                       labelText: 'Email',
                       hintText: 'Ingrese su email',
                       filled: true,
-                      // icon: Icon(Icons.email_outlined),
                     ),
                   ),
                   SizedBox(height: 5),
                   PasswordField(
-                    controller: _passwordController,
-                    // focusNode: _passwordFocus,
+                    focusNode: _passwordFocus,
                     labelText: 'Contraseña',
                     hintText: 'Ingrese su contraseña',
                     filled: true,
@@ -136,10 +127,9 @@ class _LoginScreenState extends State<LoginScreen> {
                       return null;
                     },
                     onSaved: (value) {
-                      _authenticationData['email'] =
+                      _authenticationData['password'] =
                           value != null ? value.trim() : '';
                     },
-                    // icon: Icon(Icons.lock),
                   ),
                   SizedBox(height: 10),
                   if (_isLoading)

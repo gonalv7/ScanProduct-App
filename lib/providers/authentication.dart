@@ -9,16 +9,16 @@ import 'package:product_scan/common/http_exception.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class Authentication with ChangeNotifier {
-  int? _token;
+  String? _token;
   DateTime? _expiryDate;
   Timer? _authTimer;
-  // final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
+  final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
 
   bool get isAuthenticated {
     return token != null;
   }
 
-  int? get token {
+  String? get token {
     if (_expiryDate != null &&
         _expiryDate!.isAfter(DateTime.now()) &&
         _token != null) {
@@ -28,7 +28,7 @@ class Authentication with ChangeNotifier {
   }
 
   Future<void> dummyAuthentication(String email, String password) async {
-    _token = 123;
+    _token = '123';
     _expiryDate = DateTime.now().add(Duration(seconds: 86400));
 
     try {
@@ -49,80 +49,85 @@ class Authentication with ChangeNotifier {
     }
   }
 
-  // Future<void> _authenticate(
-  //     String email, String password, String urlSegment) async {
-  //   // final _url = '$serverUrl/auth/$urlSegment';
+  Future<void> authenticate(
+      String email, String password, String urlSegment) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      // final firebaseToken = prefs.getString('firebaseToken');
 
-  //   try {
-  //     final prefs = await SharedPreferences.getInstance();
-  //     // final firebaseToken = prefs.getString('firebaseToken');
+      UserCredential userCredential =
+          await _firebaseAuth.signInWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
 
-  //     UserCredential userCredential =
-  //         await _firebaseAuth.signInWithEmailAndPassword(
-  //       email: email,
-  //       password: password,
-  //     );
+      _token = await userCredential.user?.getIdToken();
 
-  //     _token = userCredential.credential?.token;
-  //     // final uid = userCredential.user?.uid;
-  //     // 86400 seconds = 1 hour
-  //     _expiryDate = DateTime.now().add(Duration(seconds: 86400));
+      final uid = userCredential.user?.uid;
+      // 86400 seconds = 1 hour
+      _expiryDate = DateTime.now().add(Duration(seconds: 86400));
 
-  //     _autoLogout();
-  //     notifyListeners();
+      _autoLogout();
+      notifyListeners();
 
-  //     // final _url = '${Constants.apiUrl}/users/$uid';
+      final userData = json.encode({
+        'token': _token,
+        'expiryDate': _expiryDate?.toIso8601String(),
+      });
 
-  //     // final response = await http
-  //     //     .post(
-  //     //       _url,
-  //     //       headers: _headers,
-  //     //       body: json.encode({
-  //     //         'email': email,
-  //     //         'password': password,
-  //     //         'firebaseToken': firebaseToken
-  //     //       }),
-  //     //     )
-  //     //     .timeout(
-  //     //       Duration(seconds: 5),
-  //     //       onTimeout: () => throw TimeoutException(
-  //     //         'Ocurrió un error de comunicación con el servidor. Intente de nuevo más tarde',
-  //     //       ),
-  //     //     );
+      prefs.setString('userData', userData);
+      // final _url = '${Constants.apiUrl}/users/$uid';
 
-  //     // final responseData = json.decode(response.body);
-  //     // print(responseData);
+      // final response = await http
+      //     .post(
+      //       _url,
+      //       headers: _headers,
+      //       body: json.encode({
+      //         'email': email,
+      //         'password': password,
+      //         'firebaseToken': firebaseToken
+      //       }),
+      //     )
+      //     .timeout(
+      //       Duration(seconds: 5),
+      //       onTimeout: () => throw TimeoutException(
+      //         'Ocurrió un error de comunicación con el servidor. Intente de nuevo más tarde',
+      //       ),
+      //     );
 
-  //     // if (responseData['error'] != null) {
-  //     //   throw HttpException(responseData['error']);
-  //     // }
+      // final responseData = json.decode(response.body);
+      // print(responseData);
 
-  //     // _token = responseData['token'];
-  //     // print(_token);
-  //     // final payload = Jwt.parseJwt(_token);
-  //     // _userId = payload['userId'].toString();
-  //     // _userEmail = payload['email'];
-  //     // _expiryDate = DateTime.now().add(
-  //     //   Duration(
-  //     //     seconds: int.parse(
-  //     //       payload['exp'].toString(),
-  //     //     ),
-  //     //   ),
-  //     // );
-  //     // _autoLogout();
-  //     // notifyListeners();
+      // if (responseData['error'] != null) {
+      //   throw HttpException(responseData['error']);
+      // }
 
-  //     final userData = json.encode({
-  //       'token': _token,
-  //       'expiryDate': _expiryDate?.toIso8601String(),
-  //     });
+      // _token = responseData['token'];
+      // print(_token);
+      // final payload = Jwt.parseJwt(_token);
+      // _userId = payload['userId'].toString();
+      // _userEmail = payload['email'];
+      // _expiryDate = DateTime.now().add(
+      //   Duration(
+      //     seconds: int.parse(
+      //       payload['exp'].toString(),
+      //     ),
+      //   ),
+      // );
+      // _autoLogout();
+      // notifyListeners();
 
-  //     prefs.setString('userData', userData);
-  //   } catch (error) {
-  //     print(error);
-  //     throw error;
-  //   }
-  // }
+      // final userData = json.encode({
+      //   'token': _token,
+      //   'expiryDate': _expiryDate?.toIso8601String(),
+      // });
+
+      // prefs.setString('userData', userData);
+    } catch (error) {
+      print(error);
+      throw error;
+    }
+  }
 
   Future<bool> tryAutoLogin() async {
     final prefs = await SharedPreferences.getInstance();
@@ -140,8 +145,7 @@ class Authentication with ChangeNotifier {
       return false;
     }
 
-    _token = extractedUserData['token'] as int;
-    print('el token en tryAuto $_token');
+    _token = extractedUserData['token'] as String;
     _expiryDate = expiryDate;
 
     notifyListeners();
@@ -159,11 +163,14 @@ class Authentication with ChangeNotifier {
       _authTimer = null;
     }
 
-    // _firebaseAuth.signOut();
+    await _firebaseAuth.signOut();
+
     notifyListeners();
+    print('isAuthenticated after notify: ${this.isAuthenticated}');
 
     final prefs = await SharedPreferences.getInstance();
     prefs.remove('userData');
+    prefs.remove('expiryDate');
     prefs.remove('firebaseToken');
   }
 

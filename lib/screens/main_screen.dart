@@ -13,14 +13,14 @@ class MainScreen extends StatelessWidget {
       appBar: AppBar(
         title: Text('Pantalla principal'),
       ),
-      body: Center(
+      body: Container(
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
             Text('Pantalla principal'),
             ElevatedButton(
-              onPressed: () => {
-                Provider.of<Authentication>(context, listen: false).logout()
+              onPressed: () {
+                Navigator.pop(context);
+                Provider.of<Authentication>(context, listen: false).logout();
               },
               child: Text('Log out'),
             )
