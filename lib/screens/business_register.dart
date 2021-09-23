@@ -1,0 +1,96 @@
+import 'package:flutter/material.dart';
+import 'package:product_scan/services/business_register_service.dart';
+import 'package:product_scan/utils/alert_dialog.dart';
+import 'package:product_scan/utils/colors.dart';
+import 'package:product_scan/utils/constants.dart';
+
+class BusinessRegisterPage extends StatefulWidget {
+  @override
+  _BusinessRegisterPage createState() => _BusinessRegisterPage();
+}
+
+class _BusinessRegisterPage extends State<BusinessRegisterPage> {
+  late TextEditingController nameController;
+  late BusinessRegisterService _businessRegisterService;
+
+  @override
+  void initState() {
+    super.initState();
+    nameController = TextEditingController();
+    _businessRegisterService = BusinessRegisterService();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.deepPurple,
+      ),
+      backgroundColor: Colors.white,
+      body: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+              margin: EdgeInsets.only(bottom: ten),
+              child: Text(
+                businessNameTitleText,
+                style: TextStyle(fontSize: sixteen),
+              )),
+          _createBusinessInput(),
+          SizedBox(
+            height: twenty,
+          ),
+          _createRegiserButton()
+        ],
+      ),
+    );
+  }
+
+  Widget _createBusinessInput() {
+    return ListTile(
+      title: TextField(
+        autofocus: false,
+        controller: nameController,
+        decoration: InputDecoration(
+          labelText: businessNameLabel,
+          filled: true,
+          fillColor: fillInputColor,
+        ),
+        onChanged: (value) => {},
+      ),
+    );
+  }
+
+  Widget _createRegiserButton() {
+    return ElevatedButton(
+        child: Container(
+          width: buttonWidth,
+          height: buttonHeight,
+          padding: EdgeInsets.only(top: five),
+          child: Text(
+            registerBusinessText,
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: sixteen, fontWeight: FontWeight.bold),
+          ),
+        ),
+        style: ButtonStyle(
+          backgroundColor: MaterialStateProperty.all<Color>(Colors.deepPurple),
+          shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+              RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(eighteen))),
+        ),
+        onPressed: () {
+          if(nameController.text.isNotEmpty){
+          _businessRegisterService
+              .registerBusiness(nameController.text)
+              .then((value) => {if (value != null) {
+                //go next page
+              } else {
+                showAlertDialog(context, errorText, errorRegisterBusinessText)
+              }});
+          } else {
+                  showAlertDialog(context, errorText, errorEmptyNameText);
+          }
+        });
+  }
+}
