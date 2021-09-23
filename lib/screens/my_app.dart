@@ -4,10 +4,10 @@ import 'package:firebase_core/firebase_core.dart';
 
 import 'package:flutter/services.dart';
 import 'package:product_scan/screens/loading_screen.dart';
-import 'package:product_scan/screens/main_screen.dart';
 import 'package:product_scan/providers/authentication.dart';
 import 'package:product_scan/screens/login_screen.dart';
 import 'package:product_scan/screens/scanner_screen.dart';
+import '../routes.dart';
 
 class MyApp extends StatefulWidget {
   @override
@@ -79,10 +79,7 @@ class _MyAppState extends State<MyApp> {
                           ? LoadingScreen()
                           : LoginScreen(),
                 ),
-          routes: {
-            ScannerScreen.routeName: (context) => ScannerScreen(),
-            MainScreen.routeName: (context) => MainScreen(),
-          },
+          routes: getApplicationRoutes(),
         ),
       ),
     );
