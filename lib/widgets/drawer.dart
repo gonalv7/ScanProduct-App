@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:product_scan/screens/main_screen.dart';
+import 'package:product_scan/screens/product_register.dart';
 import 'package:product_scan/screens/scanner_screen.dart';
 
 class MyDrawer extends StatelessWidget {
@@ -29,6 +30,14 @@ class MyDrawer extends StatelessWidget {
             onTap: () {
               Navigator.pop(context);
               Navigator.pushNamed(context, MainScreen.routeName);
+            },
+          ),
+          ListTile(
+            leading: Icon(Icons.app_registration),
+            title: Text('Registrar producto'),
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.pushNamed(context, ProductRegister.routeName);
             },
           ),
         ],

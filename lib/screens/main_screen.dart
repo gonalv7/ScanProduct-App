@@ -3,7 +3,7 @@ import 'package:product_scan/providers/authentication.dart';
 import 'package:provider/provider.dart';
 
 class MainScreen extends StatelessWidget {
-  static const routeName = '/main_screen';
+  static const routeName = '/mainScreen';
 
   const MainScreen({Key? key}) : super(key: key);
 
