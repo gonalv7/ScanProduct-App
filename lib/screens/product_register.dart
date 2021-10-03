@@ -39,39 +39,35 @@ class _ProductRegisterState extends State<ProductRegister> {
       appBar: AppBar(
         title: Text('Registrar producto'),
       ),
-      body: LayoutBuilder(
-        builder: (context, constraint) {
-          return SingleChildScrollView(
-            child: ConstrainedBox(
-              constraints: BoxConstraints(
-                minHeight: screenHeight - (appBarHeight + statusBarHeight),
-                maxHeight: screenHeight - (appBarHeight + statusBarHeight),
+      body: SingleChildScrollView(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            minHeight: screenHeight - (appBarHeight + statusBarHeight),
+            maxHeight: screenHeight - (appBarHeight + statusBarHeight),
+          ),
+          child: IntrinsicHeight(
+            child: Padding(
+              padding: EdgeInsets.only(
+                top: paddingTop,
+                right: _horizontalPadding,
+                left: _horizontalPadding,
               ),
-              child: IntrinsicHeight(
-                child: Padding(
-                  padding: EdgeInsets.only(
-                    top: paddingTop,
-                    right: _horizontalPadding,
-                    left: _horizontalPadding,
-                  ),
-                  child: Column(
-                    children: [
-                      productDisplay(),
-                      valorationCheckboxListTile(),
-                      commentsTextField(),
-                      submitButton(),
-                    ],
-                  ),
-                ),
+              child: Column(
+                children: [
+                  _productDisplay(),
+                  _valorationCheckboxListTile(),
+                  _commentsTextField(),
+                  _submitButton('Guardar'),
+                ],
               ),
             ),
-          );
-        },
+          ),
+        ),
       ),
     );
   }
 
-  Widget productDisplay() {
+  Widget _productDisplay() {
     return Expanded(
       flex: 1,
       child: Container(
@@ -106,7 +102,7 @@ class _ProductRegisterState extends State<ProductRegister> {
     );
   }
 
-  Widget valorationCheckboxListTile() {
+  Widget _valorationCheckboxListTile() {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -150,6 +146,7 @@ class _ProductRegisterState extends State<ProductRegister> {
             })
           },
         ),
+        Divider(),
         CheckboxListTile(
           controlAffinity: ListTileControlAffinity.leading,
           title: Text('En exhibición'),
@@ -174,7 +171,7 @@ class _ProductRegisterState extends State<ProductRegister> {
     );
   }
 
-  Expanded commentsTextField() {
+  Expanded _commentsTextField() {
     return Expanded(
       flex: 1,
       child: Align(
@@ -195,7 +192,7 @@ class _ProductRegisterState extends State<ProductRegister> {
     );
   }
 
-  Expanded submitButton() {
+  Expanded _submitButton(String buttonText) {
     return Expanded(
       child: Align(
         alignment: Alignment.center,
@@ -207,7 +204,7 @@ class _ProductRegisterState extends State<ProductRegister> {
               onPressed: () {},
               child: Container(
                 child: Text(
-                  'Guardar',
+                  buttonText,
                   style: TextStyle(fontSize: 25),
                 ),
               ),
