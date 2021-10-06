@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:product_scan/screens/product_photos_screen.dart';
 import 'package:provider/provider.dart';
 import 'package:firebase_core/firebase_core.dart';
 
@@ -77,7 +78,7 @@ class _MyAppState extends State<MyApp> {
                       authResultSnapshot.connectionState ==
                               ConnectionState.waiting
                           ? LoadingScreen()
-                          : LoginScreen(),
+                          : ProductPhotosScreenPage(),
                 ),
           routes: getApplicationRoutes(),
         ),

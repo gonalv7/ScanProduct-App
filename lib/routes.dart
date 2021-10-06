@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
-import 'package:product_scan/screens/business_register.dart';
+import 'package:product_scan/screens/business_register_screen.dart';
 import 'package:product_scan/screens/main_screen.dart';
+import 'package:product_scan/screens/product_photos_screen.dart';
 import 'package:product_scan/screens/qr_example.dart';
 import 'package:product_scan/screens/scanner_screen.dart';
 
@@ -11,5 +12,6 @@ Map<String, WidgetBuilder> getApplicationRoutes() {
     '/scannerPage': (BuildContext context) => QRViewExample(),
     '/scanner': (BuildContext context) => ScannerScreen(),
     '/main_screen': (BuildContext context) => MainScreen(),
+    '/product_photos': (BuildContext context) => ProductPhotosScreenPage(),
   };
 }
