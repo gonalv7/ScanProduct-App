@@ -3,12 +3,13 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:product_scan/utils/colors.dart';
 import 'package:product_scan/utils/commons_utils.dart';
 import 'package:product_scan/utils/constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ProductPhotosScreenPage extends StatefulWidget {
+  static const routeName = '/product_photos';
+
   @override
   _ProductPhotosScreenPageState createState() =>
       _ProductPhotosScreenPageState();
@@ -50,7 +51,9 @@ class _ProductPhotosScreenPageState extends State<ProductPhotosScreenPage> {
       ),
       backgroundColor: Colors.white,
       body: Container(
-          margin: EdgeInsets.all(20), child: _createUserProfileForm()),
+        margin: EdgeInsets.all(20),
+        child: _createUserProfileForm(),
+      ),
     );
   }
 
@@ -114,15 +117,16 @@ class _ProductPhotosScreenPageState extends State<ProductPhotosScreenPage> {
       children: <Widget>[
         customSizedBox(30),
         Container(
-            margin: EdgeInsets.only(left: 20),
-            child: ListTile(
-              title: TextField(
-                autofocus: false,
-                controller: nameController,
-                decoration: InputDecoration(labelText: productLabel),
-                onChanged: (value) => {},
-              ),
-            )),
+          margin: EdgeInsets.only(left: 20),
+          child: ListTile(
+            title: TextField(
+              autofocus: false,
+              controller: nameController,
+              decoration: InputDecoration(labelText: productLabel),
+              onChanged: (value) => {},
+            ),
+          ),
+        ),
         customSizedBox(30),
         Container(
             margin: EdgeInsets.only(left: 20),
@@ -130,6 +134,7 @@ class _ProductPhotosScreenPageState extends State<ProductPhotosScreenPage> {
                 leading: pictureFront != null
                     ? Image.file(pictureFront!)
                     : Image.network(noImageUrl),
+                // : ImageInput(),
                 title: InkWell(
                   child: Text(productImage1),
                   onTap: () => _showPicker(context, "pictureFront"),

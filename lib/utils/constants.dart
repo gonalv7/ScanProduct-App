@@ -10,9 +10,9 @@ const String errorEmptyNameText = "Debe ingresar el nombre del local.";
 const String noImageUrl =
     "https://w7.pngwing.com/pngs/998/203/png-transparent-black-and-white-no-to-camera-logo-video-on-demand-retail-website-simple-no-miscellaneous-television-text.png";
 const String productLabel = "Nombre del Producto";
-const String productImage1 = "Subir frente del envase";
-const String productImage2 = "Subir ingredientes";
-const String productImage3 = "Subir tabla nutricional";
+const String productImage1 = "Frente del envase";
+const String productImage2 = "Ingredientes";
+const String productImage3 = "Tabla nutricional";
 
 // double
 const double buttonWidth = 280;

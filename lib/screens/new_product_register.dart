@@ -1,5 +1,5 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:product_scan/utils/constants.dart';
 import 'package:product_scan/utils/size_config.dart';
 import 'package:product_scan/widgets/image_input.dart';
 import 'package:product_scan/widgets/submit_button.dart';
@@ -35,8 +35,6 @@ class _NewProductRegisterState extends State<ProductRegistration> {
     final appBarHeight = SizeConfig.appBarHeight;
     final statusBarHeight = SizeConfig.statusBarHeight;
 
-    print({"containerHeight": screenHeight - (appBarHeight + statusBarHeight)});
-
     return Scaffold(
       appBar: AppBar(
         title: Text('Nuevo producto'),
@@ -49,14 +47,10 @@ class _NewProductRegisterState extends State<ProductRegistration> {
           mainAxisSize: MainAxisSize.max,
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
-            Text(
-              'Nuevo Producto',
-              style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
-            ),
             _productNameInput(_productNameController),
-            _productImageRow(1),
-            _productImageRow(2),
-            _productImageRow(3),
+            _productImageRow(productImage1),
+            _productImageRow(productImage2),
+            _productImageRow(productImage3),
             SubmitButton(
               buttonText: 'Guardar',
               width: screenWidth,
@@ -74,30 +68,29 @@ Widget _productNameInput(TextEditingController _productNameController) {
     padding: EdgeInsets.symmetric(vertical: 10, horizontal: 10),
     child: TextField(
       controller: _productNameController,
-      // decoration: const InputDecoration(
-      //   border: const OutlineInputBorder(),
-      //   labelText: 'Nombre del producto',
-      // ),
       decoration: InputDecoration(
         labelText: 'Nombre del producto',
-        filled: true,
         // border: const OutlineInputBorder(),
+        filled: true,
       ),
     ),
   );
 }
 
-Widget _productImageRow(int imageNumber) {
-  return Row(
-    // mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-    mainAxisAlignment: MainAxisAlignment.center,
-    children: [
-      ImageInput(),
-      SizedBox(width: 30),
-      Text(
-        'Image $imageNumber',
-        style: TextStyle(fontSize: 21),
-      ),
-    ],
+Widget _productImageRow(String imageDescription) {
+  final horizontalSpace = SizeConfig.blockSizeHorizontal * 7.3;
+
+  return Container(
+    padding: EdgeInsets.symmetric(horizontal: horizontalSpace),
+    child: Row(
+      children: [
+        ImageInput(),
+        SizedBox(width: horizontalSpace),
+        Text(
+          imageDescription,
+          style: TextStyle(fontSize: 21),
+        ),
+      ],
+    ),
   );
 }

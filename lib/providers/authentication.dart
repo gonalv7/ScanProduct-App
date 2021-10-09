@@ -133,7 +133,7 @@ class Authentication with ChangeNotifier {
     final prefs = await SharedPreferences.getInstance();
 
     if (!prefs.containsKey('userData')) {
-      return false;
+      return true;
     }
 
     final extractedUserData =

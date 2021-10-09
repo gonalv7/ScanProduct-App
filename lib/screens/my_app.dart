@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:product_scan/screens/business_register_screen.dart';
 import 'package:product_scan/screens/product_photos_screen.dart';
 import 'package:provider/provider.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -70,8 +71,9 @@ class _MyAppState extends State<MyApp> {
           debugShowCheckedModeBanner: false,
           title: 'Flutter Demo',
           theme: ThemeData(primarySwatch: Colors.purple),
-          home: auth.isAuthenticated
-              ? ScannerScreen()
+          // home: auth.isAuthenticated
+          home: true
+              ? BusinessRegisterPage()
               : FutureBuilder(
                   future: auth.tryAutoLogin(),
                   builder: (ctx, authResultSnapshot) =>
