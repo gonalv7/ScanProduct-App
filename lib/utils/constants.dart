@@ -1,12 +1,18 @@
-
 const String apiUrl = "https://scan-product-dev.herokuapp.com/api";
 const String registerBusinessText = "Comenzar registro";
 const String businessNameTitleText = "Ingrese el nombre del Local";
 const String businessNameLabel = "Nombre";
 const String okText = "OK";
 const String errorText = "ERROR";
-const String errorRegisterBusinessText = "No se pudo crear el local. Verifique que todos los datos son correctos.";
+const String errorRegisterBusinessText =
+    "No se pudo crear el local. Verifique que todos los datos son correctos.";
 const String errorEmptyNameText = "Debe ingresar el nombre del local.";
+const String noImageUrl =
+    "https://w7.pngwing.com/pngs/998/203/png-transparent-black-and-white-no-to-camera-logo-video-on-demand-retail-website-simple-no-miscellaneous-television-text.png";
+const String productLabel = "Nombre del Producto";
+const String productImage1 = "Frente del envase";
+const String productImage2 = "Ingredientes";
+const String productImage3 = "Tabla nutricional";
 
 // double
 const double buttonWidth = 280;
