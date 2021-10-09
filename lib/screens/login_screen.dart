@@ -47,7 +47,7 @@ class _LoginScreenState extends State<LoginScreen> {
       // await Provider.of<Authentication>(context, listen: false)
       //     .dummyAuthentication(_email, _password);
       await Provider.of<Authentication>(context, listen: false)
-          .authenticate(_email, _password, '');
+          .authenticate(_email, _password);
     } on HttpException catch (error) {
       print(error.message);
     } on SocketException catch (_) {

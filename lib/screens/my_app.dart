@@ -71,8 +71,7 @@ class _MyAppState extends State<MyApp> {
           debugShowCheckedModeBanner: false,
           title: 'Flutter Demo',
           theme: ThemeData(primarySwatch: Colors.purple),
-          // home: auth.isAuthenticated
-          home: true
+          home: auth.isAuthenticated
               ? BusinessRegisterPage()
               : FutureBuilder(
                   future: auth.tryAutoLogin(),
@@ -80,7 +79,7 @@ class _MyAppState extends State<MyApp> {
                       authResultSnapshot.connectionState ==
                               ConnectionState.waiting
                           ? LoadingScreen()
-                          : ProductPhotosScreenPage(),
+                          : LoginScreen(),
                 ),
           routes: getApplicationRoutes(),
         ),

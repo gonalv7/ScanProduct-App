@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:product_scan/common/constants.dart';
 import 'package:product_scan/common/http_exception.dart';
+import 'package:product_scan/utils/constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class Authentication with ChangeNotifier {
@@ -49,8 +50,7 @@ class Authentication with ChangeNotifier {
     }
   }
 
-  Future<void> authenticate(
-      String email, String password, String urlSegment) async {
+  Future<void> authenticate(String email, String password) async {
     try {
       final prefs = await SharedPreferences.getInstance();
       // final firebaseToken = prefs.getString('firebaseToken');
@@ -62,9 +62,8 @@ class Authentication with ChangeNotifier {
       );
 
       _token = await userCredential.user?.getIdToken();
-
+      print(_token);
       final uid = userCredential.user?.uid;
-      // 86400 seconds = 1 hour
       _expiryDate = DateTime.now().add(Duration(seconds: 86400));
 
       _autoLogout();
@@ -75,25 +74,31 @@ class Authentication with ChangeNotifier {
         'expiryDate': _expiryDate?.toIso8601String(),
       });
 
-      prefs.setString('userData', userData);
-      // final _url = '${Constants.apiUrl}/users/$uid';
+      // prefs.setString('userData', userData);
+      if (_token == null) {
+        _token = "";
+      }
+      final _url = Uri.parse(apiUrl + '/users/$uid');
+      print(_url);
+      final _headers = <String, String>{
+        'Content-Type': 'application/json; charset=UTF-8',
+        'Authorization': 'Bearer ' + _token!
+      };
 
-      // final response = await http
-      //     .post(
-      //       _url,
-      //       headers: _headers,
-      //       body: json.encode({
-      //         'email': email,
-      //         'password': password,
-      //         'firebaseToken': firebaseToken
-      //       }),
-      //     )
-      //     .timeout(
-      //       Duration(seconds: 5),
-      //       onTimeout: () => throw TimeoutException(
-      //         'Ocurrió un error de comunicación con el servidor. Intente de nuevo más tarde',
-      //       ),
-      //     );
+      final response = await http
+          .get(
+            _url,
+            headers: _headers,
+          )
+          .timeout(
+            Duration(seconds: 5),
+            onTimeout: () => throw TimeoutException(
+              'Ocurrió un error de comunicación con el servidor. Intente de nuevo más tarde',
+            ),
+          );
+
+      print(response.statusCode);
+      print(response.body);
 
       // final responseData = json.decode(response.body);
       // print(responseData);
@@ -133,7 +138,7 @@ class Authentication with ChangeNotifier {
     final prefs = await SharedPreferences.getInstance();
 
     if (!prefs.containsKey('userData')) {
-      return true;
+      return false;
     }
 
     final extractedUserData =

@@ -1,4 +1,5 @@
-const String apiUrl = "https://scan-product-dev.herokuapp.com/api";
+const String apiUrl = "192.168.0.106:3000/api";
+//"https://scan-product-dev.herokuapp.com/api";
 const String registerBusinessText = "Comenzar registro";
 const String businessNameTitleText = "Ingrese el nombre del Local";
 const String businessNameLabel = "Nombre";
