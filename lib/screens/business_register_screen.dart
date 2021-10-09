@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:product_scan/screens/scanner_screen.dart';
 import 'package:product_scan/services/business_register_service.dart';
 import 'package:product_scan/utils/alert_dialog.dart';
 import 'package:product_scan/utils/colors.dart';
@@ -81,21 +82,16 @@ class _BusinessRegisterPage extends State<BusinessRegisterPage> {
               RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(eighteen))),
         ),
-        onPressed: () {
+        onPressed: () async {
           if (nameController.text.isNotEmpty) {
-            _businessRegisterService
-                .registerBusiness(nameController.text)
-                .then((value) => {
-                      if (value != null)
-                        {
-                          //go next page
-                        }
-                      else
-                        {
-                          showAlertDialog(
-                              context, errorText, errorRegisterBusinessText)
-                        }
-                    });
+            final businessResponse = await _businessRegisterService
+                .registerBusiness(nameController.text);
+
+            if (businessResponse != null) {
+              Navigator.of(context).pushNamed(ScannerScreen.routeName);
+            } else {
+              showAlertDialog(context, errorText, errorRegisterBusinessText);
+            }
           } else {
             showAlertDialog(context, errorText, errorEmptyNameText);
           }

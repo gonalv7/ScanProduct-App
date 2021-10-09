@@ -1,4 +1,9 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:image_cropper/image_cropper.dart';
+
 import 'package:product_scan/utils/constants.dart';
 import 'package:product_scan/utils/size_config.dart';
 import 'package:product_scan/widgets/image_input.dart';
@@ -15,11 +20,19 @@ class ProductRegistration extends StatefulWidget {
 
 class _NewProductRegisterState extends State<ProductRegistration> {
   TextEditingController _productNameController = new TextEditingController();
-  Map<String, String> _productImageUrls = {
-    'image1': '',
-    'image2': '',
-    'image3': '',
-  };
+  late File? frontPicture;
+  late File? ingredientsPicture;
+  late File? nutritionalInformationPicture;
+  late ImagePicker _imagePicker;
+
+  @override
+  void initState() {
+    super.initState();
+    frontPicture = null;
+    ingredientsPicture = null;
+    nutritionalInformationPicture = null;
+    _imagePicker = new ImagePicker();
+  }
 
   @override
   void dispose() {
@@ -48,9 +61,9 @@ class _NewProductRegisterState extends State<ProductRegistration> {
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
             _productNameInput(_productNameController),
-            _productImageRow(productImage1),
-            _productImageRow(productImage2),
-            _productImageRow(productImage3),
+            _productImageRow(productImage1, frontPicture),
+            _productImageRow(productImage2, ingredientsPicture),
+            _productImageRow(productImage3, nutritionalInformationPicture),
             SubmitButton(
               buttonText: 'Guardar',
               width: screenWidth,
@@ -77,14 +90,16 @@ Widget _productNameInput(TextEditingController _productNameController) {
   );
 }
 
-Widget _productImageRow(String imageDescription) {
+Widget _productImageRow(String imageDescription, File? productImage) {
   final horizontalSpace = SizeConfig.blockSizeHorizontal * 7.3;
 
   return Container(
     padding: EdgeInsets.symmetric(horizontal: horizontalSpace),
     child: Row(
       children: [
-        ImageInput(),
+        ImageInput(
+          productImage: productImage,
+        ),
         SizedBox(width: horizontalSpace),
         Text(
           imageDescription,

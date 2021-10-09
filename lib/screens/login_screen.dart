@@ -62,9 +62,9 @@ class _LoginScreenState extends State<LoginScreen> {
           'Ha ocurrido un error. Por favor intente de nuevo más tarde';
       print(errorMessage);
     }
-    setState(() {
-      _isLoading = false;
-    });
+    // setState(() {
+    //   _isLoading = false;
+    // });
   }
 
   @override
@@ -91,6 +91,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   TextFormField(
+                    initialValue: 'test2@test.com',
                     textInputAction: TextInputAction.next,
                     onFieldSubmitted: (_) =>
                         FocusScope.of(context).requestFocus(_passwordFocus),

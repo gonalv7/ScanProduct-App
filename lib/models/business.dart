@@ -1,5 +1,5 @@
 class Business {
-  int id;
+  int? id;
   String name;
 
   Business({
@@ -8,6 +8,6 @@ class Business {
   });
 
   factory Business.fromJson(Map<String, dynamic> json) {
-    return Business(id: json['id'], name: json['name']);
+    return Business(id: int.tryParse(json['id']), name: json['name']);
   }
 }

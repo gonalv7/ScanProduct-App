@@ -7,10 +7,12 @@ import 'package:image_picker/image_picker.dart';
 
 class ImageInput extends StatefulWidget {
   final String hintText;
+  File? productImage;
 
-  const ImageInput({
+  ImageInput({
     Key? key,
     this.hintText = 'Ingrese una foto',
+    required this.productImage,
   }) : super(key: key);
 
   @override
@@ -36,18 +38,19 @@ class _ImageInputState extends State<ImageInput> {
             color: Colors.grey,
             strokeWidth: 1,
             child: Container(
-                width: 100,
-                height: 100,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: <Widget>[
-                    Icon(Icons.add_photo_alternate, color: Colors.grey),
-                    Text(
-                      widget.hintText,
-                      textAlign: TextAlign.center,
-                    ),
-                  ],
-                )),
+              width: 100,
+              height: 100,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: <Widget>[
+                  Icon(Icons.add_photo_alternate, color: Colors.grey),
+                  Text(
+                    widget.hintText,
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              ),
+            ),
           ),
         ),
         // SizedBox(width: 8)
@@ -106,17 +109,7 @@ class _ImageInputState extends State<ImageInput> {
         compressQuality: 50);
     if (croppedImage != null) {
       setState(() {
-        switch (photo) {
-          case "pictureFront":
-            // pictureFront = croppedImage;
-            break;
-          case "pictureIngredients":
-            // pictureIngredients = croppedImage;
-            break;
-          default:
-            // pictureNutrition = croppedImage;
-            break;
-        }
+        widget.productImage = croppedImage;
       });
       // pictureFront?.readAsBytes().then((value) => {
       //       // print(value),

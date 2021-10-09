@@ -37,6 +37,7 @@ class _PasswordFieldState extends State<PasswordField> {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      initialValue: 'Test@123',
       controller: widget.controller,
       obscureText: _obscureText,
       focusNode: widget.focusNode,
