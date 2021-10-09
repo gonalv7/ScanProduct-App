@@ -3,6 +3,7 @@ import 'package:product_scan/services/business_register_service.dart';
 import 'package:product_scan/utils/alert_dialog.dart';
 import 'package:product_scan/utils/colors.dart';
 import 'package:product_scan/utils/constants.dart';
+import 'package:product_scan/widgets/drawer.dart';
 
 class BusinessRegisterPage extends StatefulWidget {
   @override
@@ -26,6 +27,7 @@ class _BusinessRegisterPage extends State<BusinessRegisterPage> {
       appBar: AppBar(
         backgroundColor: Colors.deepPurple,
       ),
+      drawer: MyDrawer(),
       backgroundColor: Colors.white,
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -80,16 +82,22 @@ class _BusinessRegisterPage extends State<BusinessRegisterPage> {
                   borderRadius: BorderRadius.circular(eighteen))),
         ),
         onPressed: () {
-          if(nameController.text.isNotEmpty){
-          _businessRegisterService
-              .registerBusiness(nameController.text)
-              .then((value) => {if (value != null) {
-                //go next page
-              } else {
-                showAlertDialog(context, errorText, errorRegisterBusinessText)
-              }});
+          if (nameController.text.isNotEmpty) {
+            _businessRegisterService
+                .registerBusiness(nameController.text)
+                .then((value) => {
+                      if (value != null)
+                        {
+                          //go next page
+                        }
+                      else
+                        {
+                          showAlertDialog(
+                              context, errorText, errorRegisterBusinessText)
+                        }
+                    });
           } else {
-                  showAlertDialog(context, errorText, errorEmptyNameText);
+            showAlertDialog(context, errorText, errorEmptyNameText);
           }
         });
   }
