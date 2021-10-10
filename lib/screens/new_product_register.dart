@@ -91,7 +91,7 @@ Widget _productNameInput(TextEditingController _productNameController) {
 }
 
 Widget _productImageRow(String imageDescription, File? productImage) {
-  final horizontalSpace = SizeConfig.blockSizeHorizontal * 7.3;
+  final horizontalSpace = SizeConfig.blockSizeHorizontal * 4;
 
   return Container(
     padding: EdgeInsets.symmetric(horizontal: horizontalSpace),

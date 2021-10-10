@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:product_scan/screens/main_screen.dart';
+import 'package:provider/provider.dart';
+
+import 'package:product_scan/providers/authentication.dart';
 import 'package:product_scan/screens/new_product_register.dart';
 import 'package:product_scan/screens/product_photos_screen.dart';
 import 'package:product_scan/screens/product_register.dart';
@@ -27,14 +29,6 @@ class MyDrawer extends StatelessWidget {
             },
           ),
           ListTile(
-            leading: Icon(Icons.beach_access_rounded),
-            title: Text('Pantalla principal'),
-            onTap: () {
-              Navigator.pop(context);
-              Navigator.pushNamed(context, MainScreen.routeName);
-            },
-          ),
-          ListTile(
             leading: Icon(Icons.app_registration),
             title: Text('Producto encontrado'),
             onTap: () {
@@ -56,6 +50,14 @@ class MyDrawer extends StatelessWidget {
             onTap: () {
               Navigator.pop(context);
               Navigator.pushNamed(context, ProductPhotosScreenPage.routeName);
+            },
+          ),
+          ListTile(
+            leading: Icon(Icons.logout),
+            title: Text('Logout'),
+            onTap: () {
+              Navigator.pop(context);
+              Provider.of<Authentication>(context, listen: false).logout();
             },
           ),
         ],
