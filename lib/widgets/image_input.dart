@@ -53,7 +53,11 @@ class _ImageInputState extends State<ImageInput> {
                     ),
                   ),
                 )
-              : Container(child: Image.file(widget.productImage!)),
+              : Container(
+                  width: 100,
+                  height: 100,
+                  child: Image.file(widget.productImage!),
+                ),
         ),
         // SizedBox(width: 8)
       ],

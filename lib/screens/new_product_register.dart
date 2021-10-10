@@ -2,7 +2,6 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:image_cropper/image_cropper.dart';
 
 import 'package:product_scan/utils/constants.dart';
 import 'package:product_scan/utils/size_config.dart';
@@ -91,10 +90,10 @@ Widget _productNameInput(TextEditingController _productNameController) {
 }
 
 Widget _productImageRow(String imageDescription, File? productImage) {
-  final horizontalSpace = SizeConfig.blockSizeHorizontal * 4;
+  final horizontalSpace = SizeConfig.blockSizeHorizontal * 8;
 
   return Container(
-    padding: EdgeInsets.symmetric(horizontal: horizontalSpace),
+    padding: EdgeInsets.only(left: horizontalSpace),
     child: Row(
       children: [
         ImageInput(
