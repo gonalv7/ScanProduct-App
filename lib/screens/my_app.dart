@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:product_scan/screens/business_register_screen.dart';
-import 'package:product_scan/screens/product_photos_screen.dart';
+import 'package:product_scan/screens/new_product_register.dart';
 import 'package:provider/provider.dart';
 import 'package:firebase_core/firebase_core.dart';
 
@@ -8,7 +8,6 @@ import 'package:flutter/services.dart';
 import 'package:product_scan/screens/loading_screen.dart';
 import 'package:product_scan/providers/authentication.dart';
 import 'package:product_scan/screens/login_screen.dart';
-import 'package:product_scan/screens/scanner_screen.dart';
 import '../routes.dart';
 
 class MyApp extends StatefulWidget {
@@ -79,7 +78,7 @@ class _MyAppState extends State<MyApp> {
                       authResultSnapshot.connectionState ==
                               ConnectionState.waiting
                           ? LoadingScreen()
-                          : LoginScreen(),
+                          : ProductRegistration(),
                 ),
           routes: getApplicationRoutes(),
         ),

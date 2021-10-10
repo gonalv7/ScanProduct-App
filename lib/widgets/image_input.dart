@@ -34,24 +34,26 @@ class _ImageInputState extends State<ImageInput> {
       children: <Widget>[
         GestureDetector(
           onTap: () => _showPicker(context, 'photo'),
-          child: DottedBorder(
-            color: Colors.grey,
-            strokeWidth: 1,
-            child: Container(
-              width: 100,
-              height: 100,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: <Widget>[
-                  Icon(Icons.add_photo_alternate, color: Colors.grey),
-                  Text(
-                    widget.hintText,
-                    textAlign: TextAlign.center,
+          child: widget.productImage == null
+              ? DottedBorder(
+                  color: Colors.grey,
+                  strokeWidth: 1,
+                  child: Container(
+                    width: 100,
+                    height: 100,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: <Widget>[
+                        Icon(Icons.add_photo_alternate, color: Colors.grey),
+                        Text(
+                          widget.hintText,
+                          textAlign: TextAlign.center,
+                        ),
+                      ],
+                    ),
                   ),
-                ],
-              ),
-            ),
-          ),
+                )
+              : Container(child: Image.file(widget.productImage!)),
         ),
         // SizedBox(width: 8)
       ],
