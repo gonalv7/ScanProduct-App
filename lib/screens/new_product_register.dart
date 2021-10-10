@@ -90,7 +90,9 @@ Widget _productNameInput(TextEditingController _productNameController) {
 }
 
 Widget _productImageRow(String imageDescription, File? productImage) {
-  final horizontalSpace = SizeConfig.blockSizeHorizontal * 8;
+  final horizontalSpace = SizeConfig.screenWidth / 13;
+  print('antes 28.800000000000004');
+  print({'horizontalSpace': SizeConfig.screenWidth});
 
   return Container(
     padding: EdgeInsets.only(left: horizontalSpace),
