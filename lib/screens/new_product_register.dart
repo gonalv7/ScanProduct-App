@@ -47,6 +47,8 @@ class _NewProductRegisterState extends State<ProductRegistration> {
     final appBarHeight = SizeConfig.appBarHeight;
     final statusBarHeight = SizeConfig.statusBarHeight;
 
+    final _horizontalPadding = screenWidth / 20.57;
+
     return Scaffold(
       appBar: AppBar(
         title: Text('Nuevo producto'),
@@ -54,7 +56,7 @@ class _NewProductRegisterState extends State<ProductRegistration> {
       resizeToAvoidBottomInset: false,
       body: Container(
         height: screenHeight - (appBarHeight + statusBarHeight),
-        padding: EdgeInsets.symmetric(horizontal: screenWidth/19),
+        padding: EdgeInsets.symmetric(horizontal: _horizontalPadding),
         child: Column(
           mainAxisSize: MainAxisSize.max,
           mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -90,9 +92,7 @@ Widget _productNameInput(TextEditingController _productNameController) {
 }
 
 Widget _productImageRow(String imageDescription, File? productImage) {
-  final horizontalSpace = SizeConfig.screenWidth / 15;
-  print('antes 28.800000000000004');
-  print({'horizontalSpace': SizeConfig.screenWidth});
+  final horizontalSpace = SizeConfig.screenWidth / 13;
 
   return Container(
     padding: EdgeInsets.only(left: horizontalSpace),
