@@ -95,14 +95,9 @@ class _ImageInputState extends State<ImageInput> {
   }
 
   _processImage(ImageSource origin, String photo) async {
-    print("entro2");
     final pickedFile = await _imagePicker.pickImage(
         source: origin, maxHeight: 480, maxWidth: 640, imageQuality: 50);
-
-    print("Foto");
-    print(pickedFile);
     if (pickedFile != null) {
-      print(pickedFile.path);
       _cropImage(pickedFile.path, photo);
     }
   }

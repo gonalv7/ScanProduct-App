@@ -100,7 +100,6 @@ class _ProductPhotosScreenPageState extends State<ProductPhotosScreenPage> {
   }
 
   _processImage(ImageSource origin, String photo) async {
-    print("entro2");
     final pickedFile = await _imagePicker.pickImage(
         source: origin, maxHeight: 480, maxWidth: 640, imageQuality: 50);
 
