@@ -95,14 +95,10 @@ class _ImageInputState extends State<ImageInput> {
   }
 
   _processImage(ImageSource origin, String photo) async {
-    print("entro2");
     final pickedFile = await _imagePicker.pickImage(
         source: origin, maxHeight: 480, maxWidth: 640, imageQuality: 50);
 
-    print("Foto");
-    print(pickedFile);
     if (pickedFile != null) {
-      print(pickedFile.path);
       _cropImage(pickedFile.path, photo);
     }
   }
@@ -118,14 +114,12 @@ class _ImageInputState extends State<ImageInput> {
         widget.productImage = croppedImage;
       });
       // pictureFront?.readAsBytes().then((value) => {
-      //       // print(value),
       //       // imageBase64 = base64Encode(value),
       //       // appUser.image = imageBase64,
       //       // userService
       //       //     .editClient(appUser, token: token)
       //       //     .then((value) => value != null
       //       //         ? setState(() {
-      //       //             print(appUser.imageUrl);
       //       //             appUser.imageUrl = value.imageUrl;
       //       //           })
       //       //         : showAlertPopup(context, networkError, ""))

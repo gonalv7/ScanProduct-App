@@ -37,8 +37,8 @@ class _MyAppState extends State<MyApp> {
 
   @override
   void initState() {
-    initializeFlutterFire();
     super.initState();
+    initializeFlutterFire();
   }
 
   @override
@@ -63,12 +63,13 @@ class _MyAppState extends State<MyApp> {
 
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider<Authentication>.value(value: Authentication()),
+        ChangeNotifierProvider<Authentication>.value(
+          value: Authentication(),
+        ),
       ],
       child: Consumer<Authentication>(
         builder: (ctx, auth, _) => MaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'Flutter Demo',
           theme: ThemeData(primarySwatch: Colors.purple),
           home: auth.isAuthenticated
               ? BusinessRegisterPage()
@@ -78,7 +79,7 @@ class _MyAppState extends State<MyApp> {
                       authResultSnapshot.connectionState ==
                               ConnectionState.waiting
                           ? LoadingScreen()
-                          : ProductRegistration(),
+                          : LoginScreen(),
                 ),
           routes: getApplicationRoutes(),
         ),
