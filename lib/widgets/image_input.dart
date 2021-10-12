@@ -56,7 +56,10 @@ class _ImageInputState extends State<ImageInput> {
               : Container(
                   width: 100,
                   height: 100,
-                  child: Image.file(widget.productImage!),
+                  child: Image.file(
+                    widget.productImage!,
+                    fit: BoxFit.fill,
+                  ),
                 ),
         ),
         // SizedBox(width: 8)
@@ -97,7 +100,6 @@ class _ImageInputState extends State<ImageInput> {
   _processImage(ImageSource origin, String photo) async {
     final pickedFile = await _imagePicker.pickImage(
         source: origin, maxHeight: 480, maxWidth: 640, imageQuality: 50);
-
     if (pickedFile != null) {
       _cropImage(pickedFile.path, photo);
     }
