@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:product_scan/models/product.dart';
+import 'package:product_scan/utils/constants.dart';
 import 'package:product_scan/utils/size_config.dart';
 
 class ProductFound extends StatefulWidget {
@@ -18,6 +20,7 @@ class _ProductFoundState extends State<ProductFound> {
   bool _sugarExcess = false;
   bool _inExhibition = false;
   bool _onSale = false;
+  late Product _product;
 
   final double _horizontalPadding = 30;
 
@@ -34,6 +37,11 @@ class _ProductFoundState extends State<ProductFound> {
     final appBarHeight = SizeConfig.appBarHeight;
     final statusBarHeight = SizeConfig.statusBarHeight;
     final paddingTop = SizeConfig.blockSizeVertical * 1.6;
+    if (ModalRoute.of(context) != null) {
+      final Map<String, Object> argument =
+          ModalRoute.of(context)!.settings.arguments! as Map<String, Object>;
+      _product = argument['product'] as Product;
+    }
 
     return Scaffold(
       appBar: AppBar(
@@ -83,13 +91,15 @@ class _ProductFoundState extends State<ProductFound> {
                 height: SizeConfig.blockSizeVertical * 10,
                 width: SizeConfig.blockSizeHorizontal * 16,
                 image: NetworkImage(
-                  'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl.jpg',
+                  _product.frontImageUrl != null
+                      ? _product.frontImageUrl!
+                      : noImageUrl,
                 ),
               ),
             ),
             Container(
-              child: const Text(
-                'Producto encontrado',
+              child: Text(
+                _product.name!,
                 style: TextStyle(
                   fontSize: 25,
                   fontWeight: FontWeight.bold,

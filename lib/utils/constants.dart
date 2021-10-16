@@ -15,6 +15,8 @@ const String productLabel = "Nombre del Producto";
 const String productImage1 = "Frente del envase";
 const String productImage2 = "Ingredientes";
 const String productImage3 = "Tabla nutricional";
+const String errorCreateProduct = "Hubo un error al agregar el producto. Intente nuevamente";
+const String base64Heading = "data:image/png;base64,";
 
 // double
 const double buttonWidth = 280;

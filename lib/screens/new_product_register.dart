@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:product_scan/services/product_register_service.dart';
+import 'package:product_scan/utils/alert_dialog.dart';
 
 import 'package:product_scan/utils/constants.dart';
 import 'package:product_scan/utils/size_config.dart';
@@ -30,6 +31,7 @@ class _NewProductRegisterState extends State<ProductRegistration> {
   late String? imageBase64Nutritional;
   late ImagePicker _imagePicker;
   late ProductRegisterService _productRegisterService;
+  bool isPressed = false;
 
   @override
   void initState() {
@@ -249,14 +251,24 @@ class _NewProductRegisterState extends State<ProductRegistration> {
       height: height,
       child: Container(
         child: ElevatedButton(
-          onPressed: () {
-            if (_checkImages()) {
-              _productRegisterService.registerProduct(
-                  _productNameController.text,
-                  "12341234",
-                  imageBase64Front!,
-                  imageBase64Ingredients!,
-                  imageBase64Nutritional!);
+          onPressed: () async {
+            if (!isPressed) {
+              if (_checkImages()) {
+                isPressed = true;
+                var response = await _productRegisterService.registerProduct(
+                    _productNameController.text,
+                    "12341234",
+                    imageBase64Front!,
+                    imageBase64Ingredients!,
+                    imageBase64Nutritional!);
+                if (response != null) {
+                  Navigator.of(context)
+                      .pushNamed('/productFound', arguments: {"product" : response});
+                } else {
+                  showAlertDialog(context, "Error", errorCreateProduct);
+                }
+                isPressed = false;
+              }
             }
           },
           child: Container(

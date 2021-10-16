@@ -7,9 +7,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../models/product.dart';
 
 class ProductRegisterService {
-  String _productRegisterUrl = '/product';
+  String _productRegisterUrl = '/products';
 
-  Future<String?> registerProduct(
+  Future<Product?> registerProduct(
       String productName,
       String barcode,
       String imageBase64Front,
@@ -19,8 +19,6 @@ class ProductRegisterService {
     final prefs = await SharedPreferences.getInstance();
     final userData =
         json.decode(prefs.getString('userData')!) as Map<String, dynamic>;
-    print('$apiUrl$_productRegisterUrl');
-
     final http.Response response = await http.post(
       Uri.parse('$apiUrl$_productRegisterUrl'),
       headers: <String, String>{
@@ -31,17 +29,16 @@ class ProductRegisterService {
       body: jsonEncode(<String, dynamic>{
         'name': productName,
         'barcode': barcode,
-        'main_photo': imageBase64Front,
-        'second_photo': imageBase64Ingredients,
-        'third_photo': imageBase64Nutritional
+        'main_photo': '$base64Heading$imageBase64Front',
+        'second_photo': '$base64Heading$imageBase64Ingredients',
+        'third_photo': '$base64Heading$imageBase64Nutritional'
       }),
     );
 
-    print(json.decode(response.body));
-
     print(response.statusCode);
     if (response.statusCode == 201) {
-      return "";
+      var product = Product.fromJson(json.decode(response.body));
+      return product;
     } else {
       return null;
     }
