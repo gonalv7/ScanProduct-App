@@ -28,7 +28,7 @@ class _ScannerStateScreen extends State<ScannerScreen> {
               ),
             )
           },
-          child: Text('Open Scanner'),
+          child: Text('Escanear'), // agrandar boton
         ),
       ),
     );

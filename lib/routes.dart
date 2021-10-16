@@ -14,7 +14,7 @@ Map<String, WidgetBuilder> getApplicationRoutes() {
     '/scannerPage': (BuildContext context) => QRViewExample(),
     '/scanner': (BuildContext context) => ScannerScreen(),
     '/product_photos': (BuildContext context) => ProductPhotosScreenPage(),
-    '/productRegister': (BuildContext context) => ProductRegister(),
+    '/productFound': (BuildContext context) => ProductFound(),
     '/newProductRegistration': (BuildContext context) => ProductRegistration(),
   };
 }

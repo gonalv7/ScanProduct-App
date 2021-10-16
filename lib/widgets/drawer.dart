@@ -33,7 +33,7 @@ class MyDrawer extends StatelessWidget {
             title: Text('Producto encontrado'),
             onTap: () {
               Navigator.pop(context);
-              Navigator.pushNamed(context, ProductRegister.routeName);
+              Navigator.pushNamed(context, ProductFound.routeName);
             },
           ),
           ListTile(

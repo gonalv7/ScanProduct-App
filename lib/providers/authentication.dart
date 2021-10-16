@@ -42,10 +42,11 @@ class Authentication with ChangeNotifier {
       final uid = userCredential.user?.uid;
       _expiryDate = DateTime.now().add(Duration(seconds: 86400));
 
-      final _url = Uri.parse('$apiUrl/users/$uid');
+      final _url = Uri.parse('$apiUrl/users');
       final _headers = <String, String>{
         'Content-Type': 'application/json; charset=UTF-8',
-        'Authorization': 'Bearer $firebaseToken'
+        'Authorization': 'Bearer $firebaseToken',
+        'uid': '$uid'
       };
 
       final response = await http
@@ -58,6 +59,7 @@ class Authentication with ChangeNotifier {
             onTimeout: () => throw TimeoutException(
               'Ocurrió un error de comunicación con el servidor. Intente de nuevo más tarde',
             ),
+            // display Alert
           );
 
       if (response.statusCode == 201) {
