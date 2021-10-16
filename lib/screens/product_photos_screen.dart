@@ -84,14 +84,12 @@ class _ProductPhotosScreenPageState extends State<ProductPhotosScreenPage> {
         }
       });
       pictureFront?.readAsBytes().then((value) => {
-            // print(value),
             // imageBase64 = base64Encode(value),
             // appUser.image = imageBase64,
             // userService
             //     .editClient(appUser, token: token)
             //     .then((value) => value != null
             //         ? setState(() {
-            //             print(appUser.imageUrl);
             //             appUser.imageUrl = value.imageUrl;
             //           })
             //         : showAlertPopup(context, networkError, ""))
@@ -103,10 +101,7 @@ class _ProductPhotosScreenPageState extends State<ProductPhotosScreenPage> {
     final pickedFile = await _imagePicker.pickImage(
         source: origin, maxHeight: 480, maxWidth: 640, imageQuality: 50);
 
-    print("Foto");
-    print(pickedFile);
     if (pickedFile != null) {
-      print(pickedFile.path);
       _cropImage(pickedFile.path, photo);
     }
   }

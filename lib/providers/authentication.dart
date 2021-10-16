@@ -24,6 +24,7 @@ class Authentication with ChangeNotifier {
         _token != null) {
       return _token;
     }
+
     return null;
   }
 
@@ -41,13 +42,11 @@ class Authentication with ChangeNotifier {
       final uid = userCredential.user?.uid;
       _expiryDate = DateTime.now().add(Duration(seconds: 86400));
 
-      _autoLogout();
-      notifyListeners();
-
-      final _url = Uri.parse('$apiUrl/users/$uid');
+      final _url = Uri.parse('$apiUrl/users');
       final _headers = <String, String>{
         'Content-Type': 'application/json; charset=UTF-8',
-        'Authorization': 'Bearer $firebaseToken'
+        'Authorization': 'Bearer $firebaseToken',
+        'uid': '$uid'
       };
 
       final response = await http
@@ -60,10 +59,11 @@ class Authentication with ChangeNotifier {
             onTimeout: () => throw TimeoutException(
               'Ocurrió un error de comunicación con el servidor. Intente de nuevo más tarde',
             ),
+            // display Alert
           );
 
       if (response.statusCode == 201) {
-        final responseData = json.decode(response.body);
+        final responseData = jsonDecode(response.body);
 
         if (responseData['error'] != null) {
           throw HttpException(responseData['error']);
@@ -75,6 +75,9 @@ class Authentication with ChangeNotifier {
           'expiryDate': _expiryDate?.toIso8601String(),
           'uid': uid
         });
+
+        _autoLogout();
+        notifyListeners();
 
         prefs.setString('userData', userData);
       } else {
@@ -93,7 +96,7 @@ class Authentication with ChangeNotifier {
     }
 
     final extractedUserData =
-        json.decode(prefs.getString('userData')!) as Map<String, Object>;
+        jsonDecode(prefs.getString('userData')!) as Map<String, dynamic>;
     final expiryDate =
         DateTime.parse(extractedUserData['expiryDate'] as String);
 
@@ -122,7 +125,6 @@ class Authentication with ChangeNotifier {
     await _firebaseAuth.signOut();
 
     notifyListeners();
-    print('isAuthenticated after notify: ${this.isAuthenticated}');
 
     final prefs = await SharedPreferences.getInstance();
     prefs.remove('userData');
@@ -134,8 +136,6 @@ class Authentication with ChangeNotifier {
     if (_authTimer != null) {
       _authTimer!.cancel();
     }
-
-    print({'_expiryDate': _expiryDate});
 
     final timeToExpiry = _expiryDate!.difference(DateTime.now()).inSeconds;
     _authTimer = Timer(Duration(seconds: timeToExpiry), logout);

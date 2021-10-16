@@ -3,6 +3,11 @@ import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:product_scan/providers/product.dart';
+import 'package:product_scan/screens/new_product_register.dart';
+import 'package:product_scan/screens/product_register.dart';
+import 'package:product_scan/widgets/loading_dialog.dart';
+import 'package:provider/provider.dart';
 import 'package:qr_code_scanner/qr_code_scanner.dart';
 
 class QRViewExample extends StatefulWidget {
@@ -14,6 +19,7 @@ class _QRViewExampleState extends State<QRViewExample> {
   Barcode? result;
   QRViewController? controller;
   final GlobalKey qrKey = GlobalKey(debugLabel: 'QR');
+  late bool hasScanned;
 
   // In order to get hot reload to work we need to pause the camera if the platform
   // is android, or resume the camera if the platform is iOS.
@@ -24,6 +30,12 @@ class _QRViewExampleState extends State<QRViewExample> {
       controller!.pauseCamera();
     }
     controller!.resumeCamera();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    hasScanned = false;
   }
 
   @override
@@ -128,11 +140,12 @@ class _QRViewExampleState extends State<QRViewExample> {
       key: qrKey,
       onQRViewCreated: _onQRViewCreated,
       overlay: QrScannerOverlayShape(
-          borderColor: Colors.red,
-          borderRadius: 10,
-          borderLength: 30,
-          borderWidth: 10,
-          cutOutSize: scanArea),
+        borderColor: Colors.purple.shade300,
+        borderRadius: 10,
+        borderLength: 30,
+        borderWidth: 10,
+        cutOutSize: scanArea,
+      ),
       onPermissionSet: (ctrl, p) => _onPermissionSet(context, ctrl, p),
     );
   }
@@ -141,10 +154,43 @@ class _QRViewExampleState extends State<QRViewExample> {
     setState(() {
       this.controller = controller;
     });
-    controller.scannedDataStream.listen((scanData) {
-      setState(() {
-        result = scanData;
-      });
+
+    // final scanResult = controller.scannedDataStream.take(1);
+    // print('scanResult $scanResult');
+    // print('hola result${scanResult.first}');
+
+    controller.scannedDataStream.listen((scanData) async {
+      if (!hasScanned) {
+        hasScanned = true;
+        setState(() {
+          result = scanData;
+          print('result ${result?.code}');
+        });
+
+        showDialog(
+          context: context,
+          builder: (_) => LoadingDialog(message: 'Buscando producto'),
+        );
+
+        final product = await Provider.of<Product>(
+          context,
+          listen: false,
+        ).getProductByBarcode(result?.code);
+
+        Navigator.pop(context); // Dismiss Dialog
+        Navigator.pop(context); // out of scanner screen
+
+        print('product $product');
+        if (product != null) {
+          print('Encontrado statuscode');
+          Navigator.pushNamed(context, ProductFound.routeName);
+          // enviar datos de producto, por route params o provider
+        } else {
+          print('NO ENCONTRADO statuscode');
+          Navigator.pushNamed(context, ProductRegistration.routeName);
+        }
+        // si hay error => scanned = false
+      }
     });
   }
 

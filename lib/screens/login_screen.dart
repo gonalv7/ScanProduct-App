@@ -44,8 +44,6 @@ class _LoginScreenState extends State<LoginScreen> {
       final _email = _authenticationData['email'] as String;
       final _password = _authenticationData['password'] as String;
 
-      // await Provider.of<Authentication>(context, listen: false)
-      //     .dummyAuthentication(_email, _password);
       await Provider.of<Authentication>(context, listen: false)
           .authenticate(_email, _password);
     } on HttpException catch (error) {
@@ -62,9 +60,6 @@ class _LoginScreenState extends State<LoginScreen> {
           'Ha ocurrido un error. Por favor intente de nuevo más tarde';
       print(errorMessage);
     }
-    // setState(() {
-    //   _isLoading = false;
-    // });
   }
 
   @override
