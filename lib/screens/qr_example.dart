@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:product_scan/providers/product.dart';
 import 'package:product_scan/screens/new_product_register.dart';
-import 'package:product_scan/screens/product_register.dart';
+import 'package:product_scan/screens/product_valorations_register.dart';
 import 'package:product_scan/widgets/loading_dialog.dart';
 import 'package:provider/provider.dart';
 import 'package:qr_code_scanner/qr_code_scanner.dart';
