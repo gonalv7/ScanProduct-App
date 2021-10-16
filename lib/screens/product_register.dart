@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:product_scan/utils/size_config.dart';
 
-class ProductRegister extends StatefulWidget {
-  static const routeName = '/productRegister';
+class ProductFound extends StatefulWidget {
+  static const routeName = '/productFound';
 
-  const ProductRegister({Key? key}) : super(key: key);
+  const ProductFound({Key? key}) : super(key: key);
 
   @override
-  State<ProductRegister> createState() => _ProductRegisterState();
+  State<ProductFound> createState() => _ProductFoundState();
 }
 
-class _ProductRegisterState extends State<ProductRegister> {
+class _ProductFoundState extends State<ProductFound> {
   TextEditingController _commentsController = new TextEditingController();
   bool _fatExcess = false;
   bool _saturatedFatExcess = false;

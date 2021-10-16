@@ -11,15 +11,16 @@ class BusinessRegisterService {
 
   Future<String?> registerBusiness(String businessName) async {
     final prefs = await SharedPreferences.getInstance();
-    final userData =
-        jsonDecode(prefs.getString('userData')!) as Map<String, dynamic>;
+    final userData = jsonDecode(
+      prefs.getString('userData')!,
+    ) as Map<String, dynamic>;
 
     final http.Response response = await http.post(
       Uri.parse('$apiUrl$_businessRegisterUrl'),
       headers: <String, String>{
         'Content-Type': 'application/json; charset=UTF-8',
         'Authorization': '${userData["token"]}',
-        'userid': '${userData["uid"]}',
+        'UserId': '${userData["UserId"]}',
       },
       body: jsonEncode(<String, dynamic>{
         'name': businessName,
