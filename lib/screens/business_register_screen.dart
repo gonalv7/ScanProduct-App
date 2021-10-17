@@ -54,6 +54,7 @@ class _BusinessRegisterPage extends State<BusinessRegisterPage> {
   Widget _createBusinessInput() {
     return ListTile(
       title: TextField(
+        textCapitalization: TextCapitalization.words,
         autofocus: false,
         controller: nameController,
         decoration: InputDecoration(
