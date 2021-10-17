@@ -97,15 +97,18 @@ class _ProductFoundState extends State<ProductFound> {
                 ),
               ),
             ),
-            Container(
+            Flexible(
               child: Text(
                 _product.name!,
+                // 'Ravioles masa de espinaca rellenas de verdura 750g el buen gusto',
+                // 'Papas Lays 500g',
+                textAlign: TextAlign.left,
                 style: TextStyle(
-                  fontSize: 25,
+                  fontSize: 20,
                   fontWeight: FontWeight.bold,
                 ),
               ),
-            ),
+            )
           ],
         ),
       ),

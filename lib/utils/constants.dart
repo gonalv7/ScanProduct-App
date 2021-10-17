@@ -1,4 +1,4 @@
-const String apiUrl = "http://192.168.68.106:3000/api";
+const String apiUrl = "http://192.168.0.104:3000/api";
 //"https://scan-product-dev.herokuapp.com/api";
 const String registerBusinessText = "Comenzar registro";
 const String businessNameTitleText = "Ingrese el nombre del local";
@@ -15,7 +15,8 @@ const String productLabel = "Nombre del Producto";
 const String productImage1 = "Frente del envase";
 const String productImage2 = "Ingredientes";
 const String productImage3 = "Tabla nutricional";
-const String errorCreateProduct = "Hubo un error al agregar el producto. Intente nuevamente";
+const String errorCreateProduct =
+    "Hubo un error al agregar el producto. Intente nuevamente";
 const String base64Heading = "data:image/png;base64,";
 
 // double

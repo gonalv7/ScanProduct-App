@@ -47,13 +47,14 @@ class Product with ChangeNotifier {
       final prefs = await SharedPreferences.getInstance();
       final userData =
           jsonDecode(prefs.getString('userData')!) as Map<String, dynamic>;
+
       final token = userData['token'] as String;
-      final userId = userData['UserId'] as String;
+      final userId = userData['uid'] as String;
 
       final _headers = <String, String>{
         'Content-Type': 'application/json; charset=UTF-8',
-        'Authorization': 'Bearer $token',
-        'UserId': userId
+        'Authorization': '$token',
+        'uid': '$userId'
       };
 
       final response = await http

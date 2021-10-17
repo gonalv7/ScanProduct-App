@@ -262,8 +262,10 @@ class _NewProductRegisterState extends State<ProductRegistration> {
                     imageBase64Ingredients!,
                     imageBase64Nutritional!);
                 if (response != null) {
-                  Navigator.of(context)
-                      .pushNamed('/productFound', arguments: {"product" : response});
+                  Navigator.of(context).pushNamed(
+                    '/productFound',
+                    arguments: {"product": response},
+                  );
                 } else {
                   showAlertDialog(context, "Error", errorCreateProduct);
                 }
@@ -293,6 +295,7 @@ Widget _productNameInput(TextEditingController _productNameController) {
   return Container(
     padding: EdgeInsets.symmetric(vertical: 10, horizontal: 10),
     child: TextField(
+      textCapitalization: TextCapitalization.sentences,
       controller: _productNameController,
       decoration: InputDecoration(
         labelText: 'Nombre del producto',
