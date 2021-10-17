@@ -60,7 +60,6 @@ class _NewProductRegisterState extends State<ProductRegistration> {
       final Map<String, String?> argument =
           ModalRoute.of(context)!.settings.arguments! as Map<String, String?>;
       _barcode = argument['code'] as String;
-      print(_barcode);
     }
     SizeConfig().init(context);
     final screenHeight = SizeConfig.screenHeight;

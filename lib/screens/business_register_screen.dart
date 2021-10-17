@@ -7,6 +7,8 @@ import 'package:product_scan/utils/constants.dart';
 import 'package:product_scan/widgets/drawer.dart';
 
 class BusinessRegisterPage extends StatefulWidget {
+  static const route = '/businessRegisterPage';
+
   @override
   _BusinessRegisterPage createState() => _BusinessRegisterPage();
 }
