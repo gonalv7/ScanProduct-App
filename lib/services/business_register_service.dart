@@ -20,7 +20,7 @@ class BusinessRegisterService {
       headers: <String, String>{
         'Content-Type': 'application/json; charset=UTF-8',
         'Authorization': 'Bearer ${userData["token"]}',
-        'uid': '${userData["UserId"]}',
+        'uid': '${userData["uid"]}',
       },
       body: jsonEncode(<String, dynamic>{
         'name': businessName,

@@ -88,6 +88,7 @@ class _BusinessRegisterPage extends State<BusinessRegisterPage> {
           if (nameController.text.isNotEmpty) {
             final businessResponse = await _businessRegisterService
                 .registerBusiness(nameController.text);
+            FocusScope.of(context).unfocus();
 
             if (businessResponse != null) {
               Navigator.of(context).pushNamed(ScannerScreen.routeName);
