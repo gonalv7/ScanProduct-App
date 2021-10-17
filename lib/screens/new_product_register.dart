@@ -32,6 +32,7 @@ class _NewProductRegisterState extends State<ProductRegistration> {
   late ImagePicker _imagePicker;
   late ProductRegisterService _productRegisterService;
   bool isPressed = false;
+  String _barcode = "";
 
   @override
   void initState() {
@@ -55,6 +56,11 @@ class _NewProductRegisterState extends State<ProductRegistration> {
 
   @override
   Widget build(BuildContext context) {
+        if (ModalRoute.of(context) != null) {
+      final Map<String, Object> argument =
+          ModalRoute.of(context)!.settings.arguments! as Map<String, Object>;
+      _barcode = argument['code'] as String;
+    }
     SizeConfig().init(context);
     final screenHeight = SizeConfig.screenHeight;
     final screenWidth = SizeConfig.screenWidth;
@@ -257,7 +263,7 @@ class _NewProductRegisterState extends State<ProductRegistration> {
                 isPressed = true;
                 var response = await _productRegisterService.registerProduct(
                     _productNameController.text,
-                    "12341234",
+                    _barcode,
                     imageBase64Front!,
                     imageBase64Ingredients!,
                     imageBase64Nutritional!);

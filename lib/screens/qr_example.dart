@@ -183,11 +183,13 @@ class _QRViewExampleState extends State<QRViewExample> {
         print('product $product');
         if (product != null) {
           print('Encontrado statuscode');
-          Navigator.pushNamed(context, ProductFound.routeName);
+          Navigator.pushNamed(context, ProductFound.routeName,
+              arguments: {"product": product});
           // enviar datos de producto, por route params o provider
         } else {
           print('NO ENCONTRADO statuscode');
-          Navigator.pushNamed(context, ProductRegistration.routeName);
+          Navigator.pushNamed(context, ProductRegistration.routeName,
+              arguments: {"code": result?.code});
         }
         // si hay error => scanned = false
       }
