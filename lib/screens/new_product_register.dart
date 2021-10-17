@@ -56,10 +56,9 @@ class _NewProductRegisterState extends State<ProductRegistration> {
 
   @override
   Widget build(BuildContext context) {
-        if (ModalRoute.of(context) != null) {
+    if (ModalRoute.of(context) != null) {
       final Map<String, Object> argument =
           ModalRoute.of(context)!.settings.arguments! as Map<String, Object>;
-      _barcode = argument['code'] as String;
     }
     SizeConfig().init(context);
     final screenHeight = SizeConfig.screenHeight;

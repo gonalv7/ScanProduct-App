@@ -1,9 +1,9 @@
 import 'dart:developer';
 import 'dart:io' show Platform;
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:product_scan/providers/product.dart';
+import 'package:product_scan/screens/business_register_screen.dart';
 import 'package:product_scan/screens/new_product_register.dart';
 import 'package:product_scan/screens/product_valorations_register.dart';
 import 'package:product_scan/widgets/loading_dialog.dart';
@@ -51,11 +51,9 @@ class _QRViewExampleState extends State<QRViewExample> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: <Widget>[
-                  if (result != null)
-                    Text(
-                        'Barcode Type: ${describeEnum(result!.format)}   Data: ${result!.code}')
-                  else
-                    Text('Scan a code'),
+                  if (result != null) Text(
+                      // 'Barcode Type: ${describeEnum(result!.format)}   Data: ${result!.code}')
+                      'Código: ${result!.code}') else Text('Escanee un código'),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.center,
@@ -70,53 +68,26 @@ class _QRViewExampleState extends State<QRViewExample> {
                             child: FutureBuilder(
                               future: controller?.getFlashStatus(),
                               builder: (context, snapshot) {
-                                return Text('Flash: ${snapshot.data}');
-                              },
-                            )),
-                      ),
-                      Container(
-                        margin: EdgeInsets.all(8),
-                        child: ElevatedButton(
-                            onPressed: () async {
-                              await controller?.flipCamera();
-                              setState(() {});
-                            },
-                            child: FutureBuilder(
-                              future: controller?.getCameraInfo(),
-                              builder: (context, snapshot) {
-                                if (snapshot.data != null) {
-                                  return Text(
-                                      'Camera facing ${describeEnum(snapshot.data!)}');
+                                if (snapshot.data == true) {
+                                  return Icon(Icons.flashlight_on_outlined);
                                 } else {
-                                  return Text('loading');
+                                  return Icon(Icons.flashlight_off_outlined);
                                 }
                               },
                             )),
-                      )
-                    ],
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: <Widget>[
-                      Container(
-                        margin: EdgeInsets.all(8),
-                        child: ElevatedButton(
-                          onPressed: () async {
-                            await controller?.pauseCamera();
-                          },
-                          child: Text('pause', style: TextStyle(fontSize: 20)),
-                        ),
                       ),
                       Container(
                         margin: EdgeInsets.all(8),
                         child: ElevatedButton(
-                          onPressed: () async {
-                            await controller?.resumeCamera();
+                          child: Text('Finalizar registro'),
+                          onPressed: () {
+                            Navigator.pop(context);
+                            Navigator.pop(context);
+                            Navigator.pushNamed(
+                                context, BusinessRegisterPage.route);
                           },
-                          child: Text('resume', style: TextStyle(fontSize: 20)),
                         ),
-                      )
+                      ),
                     ],
                   ),
                 ],
