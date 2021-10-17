@@ -34,7 +34,6 @@ class BusinessRegisterService {
       final establishmentData = Business.fromJson(establishmentJson);
       final id = establishmentData.id;
       final name = establishmentData.name;
-
       final prefs = await SharedPreferences.getInstance();
       prefs.setString('establishmentId', '$id');
       return name;

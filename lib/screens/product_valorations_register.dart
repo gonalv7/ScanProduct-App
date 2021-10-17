@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:product_scan/models/product.dart';
+import 'package:product_scan/models/valoration.dart';
+import 'package:product_scan/services/product_register_service.dart';
 import 'package:product_scan/utils/constants.dart';
 import 'package:product_scan/utils/size_config.dart';
 
@@ -21,8 +23,17 @@ class _ProductFoundState extends State<ProductFound> {
   bool _inExhibition = false;
   bool _onSale = false;
   late Product _product;
+  late ProductRegisterService _productRegisterService;
 
   final double _horizontalPadding = 30;
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+   _productRegisterService = ProductRegisterService();
+    
+  }
 
   @override
   void dispose() {
@@ -214,7 +225,13 @@ class _ProductFoundState extends State<ProductFound> {
           height: SizeConfig.screenHeight * 0.07,
           child: Container(
             child: ElevatedButton(
-              onPressed: () {},
+              onPressed: () async {
+                var valoration = Valoration(productId: _product.id, excessFat: _fatExcess, excessSaturatedFat: _saturatedFatExcess, excessSodium: _sodiumExcess, excessSugar: _sugarExcess, onDisplay: _inExhibition, onSale: _onSale);
+                var response = await _productRegisterService.registerProductValoration(valoration);
+                if(response != null){
+                  Navigator.of(context).pushNamed("/scanner");
+                }
+              },
               child: Container(
                 child: Text(
                   buttonText,

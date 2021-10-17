@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:product_scan/models/valoration.dart';
 import 'package:product_scan/utils/constants.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -39,6 +40,39 @@ class ProductRegisterService {
     if (response.statusCode == 201) {
       var product = Product.fromJson(json.decode(response.body));
       return product;
+    } else {
+      return null;
+    }
+  }
+
+  Future<String?> registerProductValoration(Valoration valoration) async {
+    final prefs = await SharedPreferences.getInstance();
+    final userData =
+        json.decode(prefs.getString('userData')!) as Map<String, dynamic>;
+    final establishmentId = prefs.getString('establishmentId');
+    final http.Response response = await http.post(
+      Uri.parse('$apiUrl$_productRegisterUrl'),
+      headers: <String, String>{
+        'Content-Type': 'application/json; charset=UTF-8',
+        'Authorization': '${userData["token"]}',
+        'uid': '${userData["uid"]}',
+      },
+      body: jsonEncode(<String, dynamic>{
+        'product_id': valoration.productId,
+        'excess_fat': valoration.excessFat,
+        'excess_saturated_fat': valoration.excessSaturatedFat,
+        'excess_sodium': valoration.excessSodium,
+        'excess_sugar': valoration.excessSugar,
+        'on_display': valoration.onDisplay,
+        'on_sale': valoration.onSale,
+        'comments': valoration.comments,
+        'establishment_id': establishmentId,
+      }),
+    );
+
+    print(response.statusCode);
+    if (response.statusCode == 201) {
+      return "OK";
     } else {
       return null;
     }

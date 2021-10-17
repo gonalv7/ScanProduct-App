@@ -1,4 +1,4 @@
-const String apiUrl = "http://192.168.0.104:3000/api";
+const String apiUrl = "https://procuct-scanner-desarrollo.herokuapp.com/api";
 //"https://scan-product-dev.herokuapp.com/api";
 const String registerBusinessText = "Comenzar registro";
 const String businessNameTitleText = "Ingrese el nombre del local";
