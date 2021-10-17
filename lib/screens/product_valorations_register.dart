@@ -31,8 +31,7 @@ class _ProductFoundState extends State<ProductFound> {
   void initState() {
     // TODO: implement initState
     super.initState();
-   _productRegisterService = ProductRegisterService();
-    
+    _productRegisterService = ProductRegisterService();
   }
 
   @override
@@ -226,9 +225,19 @@ class _ProductFoundState extends State<ProductFound> {
           child: Container(
             child: ElevatedButton(
               onPressed: () async {
-                var valoration = Valoration(productId: _product.id, excessFat: _fatExcess, excessSaturatedFat: _saturatedFatExcess, excessSodium: _sodiumExcess, excessSugar: _sugarExcess, onDisplay: _inExhibition, onSale: _onSale);
-                var response = await _productRegisterService.registerProductValoration(valoration);
-                if(response != null){
+                var valoration = Valoration(
+                  productId: _product.id,
+                  excessFat: _fatExcess,
+                  excessSaturatedFat: _saturatedFatExcess,
+                  excessSodium: _sodiumExcess,
+                  excessSugar: _sugarExcess,
+                  onDisplay: _inExhibition,
+                  onSale: _onSale,
+                  comments: _commentsController.text,
+                );
+                var response = await _productRegisterService
+                    .registerProductValoration(valoration);
+                if (response != null) {
                   Navigator.of(context).pushNamed("/scanner");
                 }
               },

@@ -9,6 +9,7 @@ import '../models/product.dart';
 
 class ProductRegisterService {
   String _productRegisterUrl = '/products';
+  String _valorationsUrl = '/valorations';
 
   Future<Product?> registerProduct(
       String productName,
@@ -51,7 +52,7 @@ class ProductRegisterService {
         json.decode(prefs.getString('userData')!) as Map<String, dynamic>;
     final establishmentId = prefs.getString('establishmentId');
     final http.Response response = await http.post(
-      Uri.parse('$apiUrl$_productRegisterUrl'),
+      Uri.parse('$apiUrl$_valorationsUrl'),
       headers: <String, String>{
         'Content-Type': 'application/json; charset=UTF-8',
         'Authorization': 'Bearer ${userData["token"]}',

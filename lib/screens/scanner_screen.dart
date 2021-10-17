@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:product_scan/screens/business_register_screen.dart';
 import 'package:product_scan/screens/qr_example.dart';
 import 'package:product_scan/widgets/drawer.dart';
 
@@ -19,17 +20,32 @@ class _ScannerStateScreen extends State<ScannerScreen> {
     return Scaffold(
       appBar: _appBar,
       drawer: MyDrawer(),
-      body: Center(
-        child: ElevatedButton(
-          onPressed: () => {
-            Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (context) => QRViewExample(),
-              ),
-            )
-          },
-          child: Text('Escanear'), // agrandar boton
-        ),
+      body: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          ElevatedButton(
+            onPressed: () => {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (context) => QRViewExample(),
+                ),
+              )
+            },
+            child: Text('Escanear'), // agrandar boton
+          ),
+          Container(
+            margin: EdgeInsets.all(8),
+            child: ElevatedButton(
+              child: Text('Finalizar registro'),
+              onPressed: () {
+                Navigator.pop(context);
+                Navigator.pop(context);
+                Navigator.pushNamed(context, BusinessRegisterPage.route);
+              },
+            ),
+          ),
+        ],
       ),
     );
   }

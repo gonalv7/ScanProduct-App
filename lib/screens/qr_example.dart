@@ -3,7 +3,6 @@ import 'dart:io' show Platform;
 
 import 'package:flutter/material.dart';
 import 'package:product_scan/providers/product.dart';
-import 'package:product_scan/screens/business_register_screen.dart';
 import 'package:product_scan/screens/new_product_register.dart';
 import 'package:product_scan/screens/product_valorations_register.dart';
 import 'package:product_scan/widgets/loading_dialog.dart';
@@ -75,18 +74,6 @@ class _QRViewExampleState extends State<QRViewExample> {
                                 }
                               },
                             )),
-                      ),
-                      Container(
-                        margin: EdgeInsets.all(8),
-                        child: ElevatedButton(
-                          child: Text('Finalizar registro'),
-                          onPressed: () {
-                            Navigator.pop(context);
-                            Navigator.pop(context);
-                            Navigator.pushNamed(
-                                context, BusinessRegisterPage.route);
-                          },
-                        ),
                       ),
                     ],
                   ),
