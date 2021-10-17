@@ -24,7 +24,7 @@ class ProductRegisterService {
       Uri.parse('$apiUrl$_productRegisterUrl'),
       headers: <String, String>{
         'Content-Type': 'application/json; charset=UTF-8',
-        'Authorization': '${userData["token"]}',
+        'Authorization': 'Bearer ${userData["token"]}',
         'uid': '${userData["uid"]}',
       },
       body: jsonEncode(<String, dynamic>{
@@ -54,7 +54,7 @@ class ProductRegisterService {
       Uri.parse('$apiUrl$_productRegisterUrl'),
       headers: <String, String>{
         'Content-Type': 'application/json; charset=UTF-8',
-        'Authorization': '${userData["token"]}',
+        'Authorization': 'Bearer ${userData["token"]}',
         'uid': '${userData["uid"]}',
       },
       body: jsonEncode(<String, dynamic>{

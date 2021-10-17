@@ -19,8 +19,8 @@ class BusinessRegisterService {
       Uri.parse('$apiUrl$_businessRegisterUrl'),
       headers: <String, String>{
         'Content-Type': 'application/json; charset=UTF-8',
-        'Authorization': '${userData["token"]}',
-        'UserId': '${userData["UserId"]}',
+        'Authorization': 'Bearer ${userData["token"]}',
+        'uid': '${userData["UserId"]}',
       },
       body: jsonEncode(<String, dynamic>{
         'name': businessName,
