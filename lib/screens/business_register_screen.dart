@@ -92,7 +92,7 @@ class _BusinessRegisterPage extends State<BusinessRegisterPage> {
             FocusScope.of(context).unfocus();
 
             if (businessResponse != null) {
-              Navigator.of(context).pushNamed(ScannerScreen.routeName);
+              Navigator.of(context).popAndPushNamed(ScannerScreen.routeName);
             } else {
               showAlertDialog(context, errorText, errorRegisterBusinessText);
             }
