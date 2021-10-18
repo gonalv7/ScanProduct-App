@@ -55,11 +55,10 @@ class Authentication with ChangeNotifier {
             headers: _headers,
           )
           .timeout(
-            Duration(seconds: 10),
+            Duration(seconds: 6),
             onTimeout: () => throw TimeoutException(
               'Ocurrió un error de comunicación con el servidor. Intente de nuevo más tarde',
             ),
-            // display Alert
           );
 
       if (response.statusCode == 201) {
