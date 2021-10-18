@@ -2,7 +2,7 @@ import 'dart:developer';
 import 'dart:io' show Platform;
 
 import 'package:flutter/material.dart';
-import 'package:product_scan/providers/product.dart';
+import 'package:product_scan/providers/product_provider.dart';
 import 'package:product_scan/screens/new_product_register.dart';
 import 'package:product_scan/screens/product_valorations_register.dart';
 import 'package:product_scan/widgets/loading_dialog.dart';
@@ -130,7 +130,7 @@ class _QRViewExampleState extends State<QRViewExample> {
           builder: (_) => LoadingDialog(message: 'Buscando producto'),
         );
 
-        final product = await Provider.of<Product>(
+        var product = await Provider.of<ProductProvider>(
           context,
           listen: false,
         ).getProductByBarcode(result?.code);

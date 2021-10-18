@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:product_scan/providers/product.dart';
+import 'package:product_scan/providers/product_provider.dart';
 import 'package:product_scan/screens/business_register_screen.dart';
 import 'package:provider/provider.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -66,8 +66,8 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider<Authentication>.value(
           value: Authentication(),
         ),
-        ChangeNotifierProvider<Product>.value(
-          value: Product(),
+        ChangeNotifierProvider<ProductProvider>.value(
+          value: ProductProvider(),
         )
       ],
       child: Consumer<Authentication>(
