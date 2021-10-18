@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:product_scan/common/http_exception.dart';
 import 'package:product_scan/providers/authentication.dart';
+import 'package:product_scan/utils/alert_dialog.dart';
 import 'package:product_scan/widgets/password_field.dart';
 import 'package:provider/provider.dart';
 
@@ -54,6 +55,12 @@ class _LoginScreenState extends State<LoginScreen> {
           'Asegúrate de tener conexión a internet';
       print(errorMessage);
     } on TimeoutException catch (error) {
+      setState(() => _isLoading = false);
+      showAlertDialog(
+        context,
+        'Error al iniciar sesión',
+        'Por favor, intente nuevamente',
+      );
       print(error.message);
     } catch (error) {
       const errorMessage =
