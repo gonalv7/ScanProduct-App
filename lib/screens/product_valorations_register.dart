@@ -29,7 +29,6 @@ class _ProductFoundState extends State<ProductFound> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     _productRegisterService = ProductRegisterService();
   }
@@ -204,6 +203,7 @@ class _ProductFoundState extends State<ProductFound> {
           // padding: EdgeInsets.symmetric(vertical: SizeConfig.blockSizeVertical),
           child: TextField(
             controller: _commentsController,
+            textInputAction: TextInputAction.done,
             maxLines: 3,
             decoration: const InputDecoration(
               border: const OutlineInputBorder(),

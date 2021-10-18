@@ -21,6 +21,7 @@ class ProductRegistration extends StatefulWidget {
 }
 
 class _NewProductRegisterState extends State<ProductRegistration> {
+  var _isLoading = false;
   TextEditingController _productNameController = new TextEditingController();
   late File? frontPicture;
   late String? imageBase64Front;
@@ -56,7 +57,7 @@ class _NewProductRegisterState extends State<ProductRegistration> {
 
   @override
   Widget build(BuildContext context) {
-        if (ModalRoute.of(context) != null) {
+    if (ModalRoute.of(context) != null) {
       final Map<String, String?> argument =
           ModalRoute.of(context)!.settings.arguments! as Map<String, String?>;
       _barcode = argument['code'] as String;
@@ -87,7 +88,10 @@ class _NewProductRegisterState extends State<ProductRegistration> {
                 productImage2, "Ingredients", imageBase64Ingredients),
             _productImageRow(
                 productImage3, "Nutritional", imageBase64Nutritional),
-            _submitButton(screenWidth, screenHeight * 0.07)
+            if (_isLoading)
+              CircularProgressIndicator()
+            else
+              _submitButton(screenWidth, screenHeight * 0.07)
           ],
         ),
       ),
@@ -257,28 +261,7 @@ class _NewProductRegisterState extends State<ProductRegistration> {
       height: height,
       child: Container(
         child: ElevatedButton(
-          onPressed: () async {
-            if (!isPressed) {
-              if (_checkImages()) {
-                isPressed = true;
-                var response = await _productRegisterService.registerProduct(
-                    _productNameController.text,
-                    _barcode,
-                    imageBase64Front!,
-                    imageBase64Ingredients!,
-                    imageBase64Nutritional!);
-                if (response != null) {
-                  Navigator.of(context).pushNamed(
-                    '/productFound',
-                    arguments: {"product": response},
-                  );
-                } else {
-                  showAlertDialog(context, "Error", errorCreateProduct);
-                }
-                isPressed = false;
-              }
-            }
-          },
+          onPressed: () => _submitProduct(),
           child: Container(
             child: Text(
               productButtontext,
@@ -288,6 +271,46 @@ class _NewProductRegisterState extends State<ProductRegistration> {
         ),
       ),
     );
+  }
+
+  Future<void> _submitProduct() async {
+    try {
+      if (!isPressed) {
+        if (_checkImages()) {
+          isPressed = true;
+          setState(() => this._isLoading = true);
+          var response = await _productRegisterService.registerProduct(
+            _productNameController.text,
+            _barcode,
+            imageBase64Front!,
+            imageBase64Ingredients!,
+            imageBase64Nutritional!,
+          );
+
+          if (response != null) {
+            Navigator.of(context).pushNamed(
+              '/productFound',
+              arguments: {"product": response},
+            );
+          } else {
+            showAlertDialog(context, "Error", errorCreateProduct);
+          }
+
+          isPressed = false;
+        }
+      }
+    } catch (error) {
+      setState(() => this._isLoading = false);
+      showAlertDialog(
+        context,
+        'Error al registrar el producto',
+        'Por favor, intente nuevamente',
+      );
+
+      const errorMessage =
+          'Ha ocurrido un error. Por favor intente de nuevo más tarde';
+      print(errorMessage);
+    }
   }
 
   bool _checkImages() {

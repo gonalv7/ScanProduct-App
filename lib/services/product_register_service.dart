@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:product_scan/models/valoration.dart';
@@ -21,21 +22,30 @@ class ProductRegisterService {
     final prefs = await SharedPreferences.getInstance();
     final userData =
         json.decode(prefs.getString('userData')!) as Map<String, dynamic>;
-    final http.Response response = await http.post(
-      Uri.parse('$apiUrl$_productRegisterUrl'),
-      headers: <String, String>{
-        'Content-Type': 'application/json; charset=UTF-8',
-        'Authorization': 'Bearer ${userData["token"]}',
-        'uid': '${userData["uid"]}',
-      },
-      body: jsonEncode(<String, dynamic>{
-        'name': productName,
-        'barcode': barcode,
-        'main_photo': '$base64Heading$imageBase64Front',
-        'second_photo': '$base64Heading$imageBase64Ingredients',
-        'third_photo': '$base64Heading$imageBase64Nutritional'
-      }),
-    );
+    final http.Response response = await http
+        .post(
+          Uri.parse('$apiUrl$_productRegisterUrl'),
+          headers: <String, String>{
+            'Content-Type': 'application/json; charset=UTF-8',
+            'Authorization': 'Bearer ${userData["token"]}',
+            'uid': '${userData["uid"]}',
+          },
+          body: jsonEncode(
+            <String, dynamic>{
+              'name': productName,
+              'barcode': barcode,
+              'main_photo': '$base64Heading$imageBase64Front',
+              'second_photo': '$base64Heading$imageBase64Ingredients',
+              'third_photo': '$base64Heading$imageBase64Nutritional'
+            },
+          ),
+        )
+        .timeout(
+          Duration(seconds: 10),
+          onTimeout: () => throw TimeoutException(
+            'Ocurrió un error de comunicación con el servidor. Intente de nuevo más tarde',
+          ),
+        );
 
     print(response.statusCode);
     if (response.statusCode == 201) {
