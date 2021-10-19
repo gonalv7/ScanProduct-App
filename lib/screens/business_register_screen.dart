@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'package:product_scan/screens/scanner_screen.dart';
 import 'package:product_scan/services/business_register_service.dart';
 import 'package:product_scan/utils/alert_dialog.dart';
@@ -28,10 +29,10 @@ class _BusinessRegisterPage extends State<BusinessRegisterPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.deepPurple,
-      ),
+          // backgroundColor: Colors.deepPurple,
+          ),
       drawer: MyDrawer(),
-      backgroundColor: Colors.white,
+      // backgroundColor: Colors.white,
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -80,10 +81,12 @@ class _BusinessRegisterPage extends State<BusinessRegisterPage> {
           ),
         ),
         style: ButtonStyle(
-          backgroundColor: MaterialStateProperty.all<Color>(Colors.deepPurple),
+          // backgroundColor: MaterialStateProperty.all<Color>(Colors.deepPurple),
           shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-              RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(eighteen))),
+            RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(eighteen),
+            ),
+          ),
         ),
         onPressed: () async {
           if (nameController.text.isNotEmpty) {

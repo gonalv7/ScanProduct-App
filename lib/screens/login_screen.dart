@@ -53,14 +53,24 @@ class _LoginScreenState extends State<LoginScreen> {
       const errorMessage =
           'No se pudo establecer la comunicación con el servidor. '
           'Asegúrate de tener conexión a internet';
+
+      setState(() => _isLoading = false);
+
+      showAlertDialog(
+        context,
+        'No se pudo establecer la comunicación con el servidor',
+        'Asegúrate de tener conexión a internet',
+      );
       print(errorMessage);
     } on TimeoutException catch (error) {
       setState(() => _isLoading = false);
+
       showAlertDialog(
         context,
         'Error al iniciar sesión',
         'Por favor, intente nuevamente',
       );
+
       print(error.message);
     } catch (error) {
       const errorMessage =
