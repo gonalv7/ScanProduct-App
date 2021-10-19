@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+
 import 'package:product_scan/screens/business_register_screen.dart';
-import 'package:product_scan/screens/qr_example.dart';
+import 'package:product_scan/screens/qr_scanner.dart';
 import 'package:product_scan/utils/size_config.dart';
 import 'package:product_scan/widgets/drawer.dart';
 
@@ -37,7 +38,7 @@ class _ScannerStateScreen extends State<ScannerScreen> {
                   onPressed: () => {
                     Navigator.of(context).push(
                       MaterialPageRoute(
-                        builder: (context) => QRViewExample(),
+                        builder: (context) => QRScanner(),
                       ),
                     )
                   },
