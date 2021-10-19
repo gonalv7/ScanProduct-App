@@ -55,7 +55,7 @@ class Authentication with ChangeNotifier {
             headers: _headers,
           )
           .timeout(
-            Duration(seconds: 6),
+            Duration(seconds: 8),
             onTimeout: () => throw TimeoutException(
               'Ocurrió un error de comunicación con el servidor. Intente de nuevo más tarde',
             ),
