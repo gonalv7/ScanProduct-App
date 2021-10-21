@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:product_scan/providers/authentication.dart';
 
 import 'package:product_scan/screens/scanner_screen.dart';
 import 'package:product_scan/services/business_register_service.dart';
 import 'package:product_scan/utils/alert_dialog.dart';
 import 'package:product_scan/utils/colors.dart';
 import 'package:product_scan/utils/constants.dart';
-import 'package:product_scan/widgets/drawer.dart';
 
 class BusinessRegisterPage extends StatefulWidget {
   static const route = '/businessRegisterPage';
@@ -28,11 +29,13 @@ class _BusinessRegisterPage extends State<BusinessRegisterPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-          // backgroundColor: Colors.deepPurple,
-          ),
-      drawer: MyDrawer(),
-      // backgroundColor: Colors.white,
+      appBar: AppBar(actions: <Widget>[
+        IconButton(
+            onPressed:  () {
+              Provider.of<Authentication>(context, listen: false).logout();
+            },
+            icon: Icon(Icons.logout))
+      ]),
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [

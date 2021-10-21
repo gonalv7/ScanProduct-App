@@ -8,7 +8,6 @@ import 'package:product_scan/screens/business_register_screen.dart';
 
 Map<String, WidgetBuilder> getApplicationRoutes() {
   return <String, WidgetBuilder>{
-    // 'login': (BuildContext context) => LoginPage(),
     '/businessRegisterPage': (BuildContext context) => BusinessRegisterPage(),
     '/scannerPage': (BuildContext context) => QRScanner(),
     '/scanner': (BuildContext context) => ScannerScreen(),

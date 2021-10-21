@@ -15,7 +15,7 @@ class Authentication with ChangeNotifier {
   final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
 
   bool get isAuthenticated {
-    return token != null;
+    return _token != null;
   }
 
   String? get token {
@@ -69,6 +69,7 @@ class Authentication with ChangeNotifier {
         }
 
         _token = responseData['token'];
+
         final userData = json.encode({
           'token': _token,
           'expiryDate': _expiryDate?.toIso8601String(),
@@ -77,7 +78,6 @@ class Authentication with ChangeNotifier {
 
         _autoLogout();
         notifyListeners();
-
         prefs.setString('userData', userData);
       } else {
         throw Exception('Error de login');
@@ -114,6 +114,7 @@ class Authentication with ChangeNotifier {
 
   Future<void> logout() async {
     _token = null;
+    print("entro");
     _expiryDate = null;
 
     if (_authTimer != null) {
@@ -121,9 +122,8 @@ class Authentication with ChangeNotifier {
       _authTimer = null;
     }
 
-    await _firebaseAuth.signOut();
-
     notifyListeners();
+    await _firebaseAuth.signOut();
 
     final prefs = await SharedPreferences.getInstance();
     prefs.remove('userData');

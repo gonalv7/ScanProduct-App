@@ -57,9 +57,7 @@ class _ScannerStateScreen extends State<ScannerScreen> {
                 child: ElevatedButton.icon(
                   icon: Icon(Icons.done_outline_rounded),
                   onPressed: () {
-                    Navigator.pop(context);
-                    Navigator.pop(context);
-                    Navigator.pushNamed(context, BusinessRegisterPage.route);
+                    Navigator.popAndPushNamed(context, BusinessRegisterPage.route);
                   },
                   label: Text(
                     'Finalizar registro',
