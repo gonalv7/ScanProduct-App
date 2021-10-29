@@ -10,7 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class Authentication with ChangeNotifier {
   String? _token;
-  DateTime? _expiryDate;
+  // DateTime? _expiryDate;
   Timer? _authTimer;
   final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
 
@@ -19,9 +19,7 @@ class Authentication with ChangeNotifier {
   }
 
   String? get token {
-    if (_expiryDate != null &&
-        _expiryDate!.isAfter(DateTime.now()) &&
-        _token != null) {
+    if (_token != null) {
       return _token;
     }
 
@@ -40,7 +38,7 @@ class Authentication with ChangeNotifier {
 
       final firebaseToken = await userCredential.user?.getIdToken();
       final uid = userCredential.user?.uid;
-      _expiryDate = DateTime.now().add(Duration(seconds: 86400));
+      // _expiryDate = DateTime.now().add(Duration(seconds: 86400));
 
       final _url = Uri.parse('$apiUrl/users');
       final _headers = <String, String>{
@@ -72,11 +70,10 @@ class Authentication with ChangeNotifier {
 
         final userData = json.encode({
           'token': _token,
-          'expiryDate': _expiryDate?.toIso8601String(),
+          // 'expiryDate': _expiryDate?.toIso8601String(),
           'uid': uid
         });
 
-        _autoLogout();
         notifyListeners();
         prefs.setString('userData', userData);
       } else {
@@ -96,47 +93,36 @@ class Authentication with ChangeNotifier {
 
     final extractedUserData =
         jsonDecode(prefs.getString('userData')!) as Map<String, dynamic>;
-    final expiryDate =
-        DateTime.parse(extractedUserData['expiryDate'] as String);
+    // final expiryDate =
+    //     DateTime.parse(extractedUserData['expiryDate'] as String);
 
-    if (expiryDate.isBefore(DateTime.now())) {
-      return false;
-    }
+    // if (expiryDate.isBefore(DateTime.now())) {
+    //   return false;
+    // }
 
     _token = extractedUserData['token'] as String;
-    _expiryDate = expiryDate;
+    // _expiryDate = expiryDate;
 
     notifyListeners();
-    _autoLogout();
 
     return true;
   }
 
   Future<void> logout() async {
     _token = null;
-    print("entro");
-    _expiryDate = null;
+    // _expiryDate = null;
 
     if (_authTimer != null) {
       _authTimer!.cancel();
       _authTimer = null;
     }
-
-    notifyListeners();
+    // notifyListeners();
     await _firebaseAuth.signOut();
 
     final prefs = await SharedPreferences.getInstance();
     prefs.remove('userData');
+    notifyListeners();
     // prefs.remove('expiryDate');
     // prefs.remove('firebaseToken');
-  }
-
-  void _autoLogout() async {
-    if (_authTimer != null) {
-      _authTimer!.cancel();
-    }
-
-    final timeToExpiry = _expiryDate!.difference(DateTime.now()).inSeconds;
-    _authTimer = Timer(Duration(seconds: timeToExpiry), logout);
   }
 }

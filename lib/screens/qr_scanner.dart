@@ -141,12 +141,12 @@ class _QRScannerState extends State<QRScanner> {
         print('product $product');
         if (product != null) {
           print('Encontrado statuscode');
-          Navigator.pushNamed(context, ProductFound.routeName,
+          Navigator.popAndPushNamed(context, ProductFound.routeName,
               arguments: {"product": product});
           // enviar datos de producto, por route params o provider
         } else {
           print('NO ENCONTRADO statuscode');
-          Navigator.pushNamed(context, ProductRegistration.routeName,
+          Navigator.popAndPushNamed(context, ProductRegistration.routeName,
               arguments: {"code": result?.code});
         }
         // si hay error => scanned = false

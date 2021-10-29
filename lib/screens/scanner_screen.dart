@@ -23,7 +23,6 @@ class _ScannerStateScreen extends State<ScannerScreen> {
 
     return Scaffold(
       appBar: _appBar,
-      drawer: MyDrawer(),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,

@@ -32,7 +32,8 @@ class _BusinessRegisterPage extends State<BusinessRegisterPage> {
       appBar: AppBar(actions: <Widget>[
         IconButton(
             onPressed:  () {
-              Provider.of<Authentication>(context, listen: false).logout();
+              // Provider.of<Authentication>(context, listen: false).logout();
+             Navigator.of(context).popAndPushNamed("/login");
             },
             icon: Icon(Icons.logout))
       ]),

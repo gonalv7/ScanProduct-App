@@ -3,8 +3,8 @@ import 'package:product_scan/providers/product_provider.dart';
 import 'package:product_scan/screens/business_register_screen.dart';
 import 'package:provider/provider.dart';
 import 'package:firebase_core/firebase_core.dart';
-
 import 'package:flutter/services.dart';
+
 import 'package:product_scan/screens/loading_screen.dart';
 import 'package:product_scan/providers/authentication.dart';
 import 'package:product_scan/screens/login_screen.dart';
@@ -66,6 +66,7 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider<Authentication>.value(
           value: Authentication(),
         ),
+        // ChangeNotifierProvider(create: (context) => Authentication()),
         ChangeNotifierProvider<ProductProvider>.value(
           value: ProductProvider(),
         )
@@ -74,6 +75,7 @@ class _MyAppState extends State<MyApp> {
         builder: (ctx, auth, _) => MaterialApp(
           debugShowCheckedModeBanner: false,
           theme: ThemeData(primarySwatch: Colors.purple),
+          // home: LoginScreen(),
           home: auth.isAuthenticated
               ? BusinessRegisterPage()
               : FutureBuilder(
