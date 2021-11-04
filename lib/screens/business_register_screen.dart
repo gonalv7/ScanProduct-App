@@ -29,14 +29,14 @@ class _BusinessRegisterPage extends State<BusinessRegisterPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(actions: <Widget>[
-        IconButton(
-            onPressed:  () {
-              // Provider.of<Authentication>(context, listen: false).logout();
-             Navigator.of(context).popAndPushNamed("/login");
-            },
-            icon: Icon(Icons.logout))
-      ]),
+      appBar: AppBar(
+        actions: <Widget>[
+          IconButton(
+              onPressed: () =>
+                  Provider.of<Authentication>(context, listen: false).logout(),
+              icon: Icon(Icons.logout))
+        ],
+      ),
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -74,38 +74,39 @@ class _BusinessRegisterPage extends State<BusinessRegisterPage> {
 
   Widget _createRegiserButton() {
     return ElevatedButton(
-        child: Container(
-          width: buttonWidth,
-          height: buttonHeight,
-          padding: EdgeInsets.only(top: five),
-          child: Text(
-            registerBusinessText,
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: sixteen, fontWeight: FontWeight.bold),
+      child: Container(
+        width: buttonWidth,
+        height: buttonHeight,
+        padding: EdgeInsets.only(top: five),
+        child: Text(
+          registerBusinessText,
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: sixteen, fontWeight: FontWeight.bold),
+        ),
+      ),
+      style: ButtonStyle(
+        // backgroundColor: MaterialStateProperty.all<Color>(Colors.deepPurple),
+        shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+          RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(eighteen),
           ),
         ),
-        style: ButtonStyle(
-          // backgroundColor: MaterialStateProperty.all<Color>(Colors.deepPurple),
-          shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-            RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(eighteen),
-            ),
-          ),
-        ),
-        onPressed: () async {
-          if (nameController.text.isNotEmpty) {
-            final businessResponse = await _businessRegisterService
-                .registerBusiness(nameController.text);
-            FocusScope.of(context).unfocus();
+      ),
+      onPressed: () async {
+        if (nameController.text.isNotEmpty) {
+          final businessResponse = await _businessRegisterService
+              .registerBusiness(nameController.text);
+          FocusScope.of(context).unfocus();
 
-            if (businessResponse != null) {
-              Navigator.of(context).popAndPushNamed(ScannerScreen.routeName);
-            } else {
-              showAlertDialog(context, errorText, errorRegisterBusinessText);
-            }
+          if (businessResponse != null) {
+            Navigator.of(context).pushNamed(ScannerScreen.routeName);
           } else {
-            showAlertDialog(context, errorText, errorEmptyNameText);
+            showAlertDialog(context, errorText, errorRegisterBusinessText);
           }
-        });
+        } else {
+          showAlertDialog(context, errorText, errorEmptyNameText);
+        }
+      },
+    );
   }
 }

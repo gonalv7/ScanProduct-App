@@ -10,6 +10,8 @@ import 'package:provider/provider.dart';
 import 'package:qr_code_scanner/qr_code_scanner.dart';
 
 class QRScanner extends StatefulWidget {
+  static const routeName = '/scannerPage';
+
   @override
   State<StatefulWidget> createState() => _QRScannerState();
 }
@@ -135,7 +137,6 @@ class _QRScannerState extends State<QRScanner> {
           listen: false,
         ).getProductByBarcode(result?.code);
 
-        Navigator.pop(context); // Dismiss Dialog
         Navigator.pop(context); // out of scanner screen
 
         print('product $product');

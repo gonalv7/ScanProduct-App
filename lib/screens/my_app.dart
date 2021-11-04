@@ -63,12 +63,11 @@ class _MyAppState extends State<MyApp> {
 
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider<Authentication>.value(
-          value: Authentication(),
+        ChangeNotifierProvider(
+          create: (context) => Authentication(),
         ),
-        // ChangeNotifierProvider(create: (context) => Authentication()),
-        ChangeNotifierProvider<ProductProvider>.value(
-          value: ProductProvider(),
+        ChangeNotifierProvider<ProductProvider>(
+          create: (context) => ProductProvider(),
         )
       ],
       child: Consumer<Authentication>(

@@ -9,7 +9,7 @@ import 'package:product_scan/utils/alert_dialog.dart';
 import 'package:product_scan/utils/constants.dart';
 import 'package:product_scan/utils/size_config.dart';
 import 'package:dotted_border/dotted_border.dart';
-// import 'package:image_cropper/image_cropper.dart';
+import 'package:image_cropper/image_cropper.dart';
 
 class ProductRegistration extends StatefulWidget {
   static const routeName = '/newProductRegistration';
@@ -126,14 +126,14 @@ class _NewProductRegisterState extends State<ProductRegistration> {
       case 'Ingredients':
         productImageFile = ingredientsPicture;
         break;
-      default:
+      case 'Nutritional':
         productImageFile = nutritionalInformationPicture;
         break;
     }
     return Row(
       children: <Widget>[
         GestureDetector(
-          onTap: () => _showPicker(context, 'photo', productImage, imageBase64),
+          onTap: () => _openCamera(context, 'photo', productImage, imageBase64),
           child: productImageFile == null
               ? DottedBorder(
                   color: Colors.grey,
@@ -166,37 +166,13 @@ class _NewProductRegisterState extends State<ProductRegistration> {
     );
   }
 
-  void _showPicker(
-      context, String photo, String pictureType, String? imageBase64) {
-    showModalBottomSheet(
-        context: context,
-        builder: (BuildContext bc) {
-          return SafeArea(
-            child: Container(
-              child: new Wrap(
-                children: <Widget>[
-                  new ListTile(
-                      leading: new Icon(Icons.photo_library),
-                      title: new Text('Galeria'),
-                      onTap: () {
-                        _processImage(ImageSource.gallery, photo, pictureType,
-                            imageBase64);
-                        Navigator.of(context).pop();
-                      }),
-                  new ListTile(
-                    leading: new Icon(Icons.photo_camera),
-                    title: new Text('Cámara'),
-                    onTap: () {
-                      _processImage(
-                          ImageSource.camera, photo, pictureType, imageBase64);
-                      Navigator.of(context).pop();
-                    },
-                  ),
-                ],
-              ),
-            ),
-          );
-        });
+  void _openCamera(
+    context,
+    String photo,
+    String pictureType,
+    String? imageBase64,
+  ) {
+    _processImage(ImageSource.camera, photo, pictureType, imageBase64);
   }
 
   _processImage(
@@ -208,31 +184,31 @@ class _NewProductRegisterState extends State<ProductRegistration> {
     final pickedFile = await _imagePicker.pickImage(
         source: origin, maxHeight: 480, maxWidth: 640, imageQuality: 50);
     if (pickedFile != null) {
-      // _cropImage(pickedFile.path, photo, pictureType, imageBase64);
+      _cropImage(pickedFile.path, photo, pictureType, imageBase64);
       _setImageFile(pictureType);
     }
   }
 
-  // _cropImage(
-  //     filePath, String photo, String pictureType, String? imageBase64) async {
-  //   // File? croppedImage = await ImageCropper.cropImage(
-  //   //     sourcePath: filePath,
-  //   //     maxWidth: 1080,
-  //   //     maxHeight: 1080,
-  //   //     compressQuality: 50);
-  //   if (croppedImage != null) {
-  //     setState(() {
-  //       cropPicture = croppedImage;
-  //       _setImageFile(pictureType);
-  //     });
-  //     cropPicture?.readAsBytes().then(
-  //           (value) => {
-  //             imageBase64 = base64Encode(value),
-  //             _setImageBase64(pictureType, imageBase64)
-  //           },
-  //         );
-  //   }
-  // }
+  _cropImage(
+      filePath, String photo, String pictureType, String? imageBase64) async {
+    File? croppedImage = await ImageCropper.cropImage(
+        sourcePath: filePath,
+        maxWidth: 1080,
+        maxHeight: 1080,
+        compressQuality: 50);
+    if (croppedImage != null) {
+      setState(() {
+        cropPicture = croppedImage;
+        _setImageFile(pictureType);
+      });
+      cropPicture?.readAsBytes().then(
+            (value) => {
+              imageBase64 = base64Encode(value),
+              _setImageBase64(pictureType, imageBase64)
+            },
+          );
+    }
+  }
 
   _setImageBase64(String pictureType, String? imageBase64) {
     switch (pictureType) {
@@ -242,8 +218,9 @@ class _NewProductRegisterState extends State<ProductRegistration> {
       case 'Ingredients':
         this.imageBase64Ingredients = imageBase64;
         break;
-      default:
+      case 'Nutritional':
         this.imageBase64Nutritional = imageBase64;
+        break;
     }
   }
 
@@ -255,8 +232,9 @@ class _NewProductRegisterState extends State<ProductRegistration> {
       case 'Ingredients':
         ingredientsPicture = cropPicture;
         break;
-      default:
+      case 'Nutritional':
         nutritionalInformationPicture = cropPicture;
+        break;
     }
   }
 
