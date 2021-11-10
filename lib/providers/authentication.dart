@@ -10,8 +10,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class Authentication with ChangeNotifier {
   String? _token;
-  // DateTime? _expiryDate;
-  Timer? _authTimer;
   final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
 
   bool get isAuthenticated {
@@ -38,7 +36,6 @@ class Authentication with ChangeNotifier {
 
       final firebaseToken = await userCredential.user?.getIdToken();
       final uid = userCredential.user?.uid;
-      // _expiryDate = DateTime.now().add(Duration(seconds: 86400));
 
       final _url = Uri.parse('$apiUrl/users');
       final _headers = <String, String>{
@@ -68,11 +65,7 @@ class Authentication with ChangeNotifier {
 
         _token = responseData['token'];
 
-        final userData = json.encode({
-          'token': _token,
-          // 'expiryDate': _expiryDate?.toIso8601String(),
-          'uid': uid
-        });
+        final userData = json.encode({'token': _token, 'uid': uid});
 
         notifyListeners();
         prefs.setString('userData', userData);
@@ -93,15 +86,8 @@ class Authentication with ChangeNotifier {
 
     final extractedUserData =
         jsonDecode(prefs.getString('userData')!) as Map<String, dynamic>;
-    // final expiryDate =
-    //     DateTime.parse(extractedUserData['expiryDate'] as String);
-
-    // if (expiryDate.isBefore(DateTime.now())) {
-    //   return false;
-    // }
 
     _token = extractedUserData['token'] as String;
-    // _expiryDate = expiryDate;
 
     notifyListeners();
 
@@ -110,19 +96,10 @@ class Authentication with ChangeNotifier {
 
   Future<void> logout() async {
     _token = null;
-    // _expiryDate = null;
-
-    if (_authTimer != null) {
-      _authTimer!.cancel();
-      _authTimer = null;
-    }
-    // notifyListeners();
     await _firebaseAuth.signOut();
 
+    notifyListeners();
     final prefs = await SharedPreferences.getInstance();
     prefs.remove('userData');
-    notifyListeners();
-    // prefs.remove('expiryDate');
-    // prefs.remove('firebaseToken');
   }
 }

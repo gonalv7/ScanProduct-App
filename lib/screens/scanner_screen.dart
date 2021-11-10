@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:product_scan/screens/business_register_screen.dart';
 import 'package:product_scan/screens/qr_scanner.dart';
 import 'package:product_scan/utils/size_config.dart';
-import 'package:product_scan/widgets/drawer.dart';
 
 class ScannerScreen extends StatefulWidget {
   static const routeName = '/scanner';
@@ -34,13 +32,8 @@ class _ScannerStateScreen extends State<ScannerScreen> {
                 height: _buttonHeight,
                 child: ElevatedButton.icon(
                   icon: Icon(Icons.qr_code_scanner),
-                  onPressed: () => {
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (context) => QRScanner(),
-                      ),
-                    )
-                  },
+                  onPressed: () => Navigator.of(context)
+                      .pushReplacementNamed(QRScanner.routeName),
                   label: Text(
                     'Escanear',
                     style: TextStyle(fontSize: 20),
@@ -55,9 +48,7 @@ class _ScannerStateScreen extends State<ScannerScreen> {
                 height: _buttonHeight,
                 child: ElevatedButton.icon(
                   icon: Icon(Icons.done_outline_rounded),
-                  onPressed: () {
-                    Navigator.popAndPushNamed(context, BusinessRegisterPage.route);
-                  },
+                  onPressed: () => Navigator.of(context).pop(),
                   label: Text(
                     'Finalizar registro',
                     style: TextStyle(fontSize: 20),

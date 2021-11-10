@@ -4,7 +4,6 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:product_scan/common/http_exception.dart';
 import 'package:product_scan/providers/authentication.dart';
-import 'package:product_scan/screens/business_register_screen.dart';
 import 'package:product_scan/utils/alert_dialog.dart';
 import 'package:product_scan/widgets/password_field.dart';
 import 'package:provider/provider.dart';
@@ -46,9 +45,8 @@ class _LoginScreenState extends State<LoginScreen> {
       final _email = _authenticationData['email'] as String;
       final _password = _authenticationData['password'] as String;
 
-await Provider.of<Authentication>(context, listen: false)
+      await Provider.of<Authentication>(context, listen: false)
           .authenticate(_email, _password);
-      // Navigator.of(context).popAndPushNamed(BusinessRegisterPage.route);
     } on HttpException catch (error) {
       print(error.message);
     } on SocketException catch (_) {
