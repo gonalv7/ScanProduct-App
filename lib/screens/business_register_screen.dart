@@ -96,14 +96,6 @@ class _BusinessRegisterPage extends State<BusinessRegisterPage> {
           style: TextStyle(fontSize: sixteen, fontWeight: FontWeight.bold),
         ),
       ),
-      style: ButtonStyle(
-        // backgroundColor: MaterialStateProperty.all<Color>(Colors.deepPurple),
-        shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-          RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(eighteen),
-          ),
-        ),
-      ),
       onPressed: () async {
         if (nameController.text.isNotEmpty) {
           final businessResponse = await _businessRegisterService
