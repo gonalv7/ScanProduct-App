@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:product_scan/screens/product_valorations_register.dart';
 import 'package:product_scan/services/product_register_service.dart';
 import 'package:product_scan/utils/alert_dialog.dart';
 
@@ -242,7 +243,7 @@ class _NewProductRegisterState extends State<ProductRegistration> {
   Future<void> _submitProduct() async {
     try {
       if (!isPressed) {
-        if (_checkImages()) {
+        if (_checkImages() && _checkProductName()) {
           isPressed = true;
           setState(() => this._isLoading = true);
           var response = await _productRegisterService.registerProduct(
@@ -254,12 +255,19 @@ class _NewProductRegisterState extends State<ProductRegistration> {
           );
 
           if (response != null) {
-            Navigator.pop(context);
+            Navigator.popAndPushNamed(context, ProductFound.routeName,
+                arguments: {"product": response});
           } else {
             showAlertDialog(context, "Error", errorCreateProduct);
+            isPressed = false;
+            setState(() {
+              this._isLoading = false;
+            });
           }
 
           isPressed = false;
+        } else {
+          showAlertDialog(context, "Error", validationFieldsError);
         }
       }
     } catch (error) {
@@ -280,6 +288,10 @@ class _NewProductRegisterState extends State<ProductRegistration> {
     return imageBase64Front != null &&
         imageBase64Ingredients != null &&
         imageBase64Nutritional != null;
+  }
+
+  bool _checkProductName() {
+    return _productNameController.text.isNotEmpty;
   }
 }
 
