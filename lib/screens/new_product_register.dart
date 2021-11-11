@@ -133,7 +133,10 @@ class _NewProductRegisterState extends State<ProductRegistration> {
     return Row(
       children: <Widget>[
         GestureDetector(
-          onTap: () => _openCamera(context, 'photo', productImage, imageBase64),
+          onTap: () {
+            _openCamera(context, 'photo', productImage, imageBase64);
+            FocusScope.of(context).unfocus();
+          },
           child: productImageFile == null
               ? DottedBorder(
                   color: Colors.grey,
