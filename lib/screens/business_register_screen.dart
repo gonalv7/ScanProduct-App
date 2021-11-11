@@ -7,6 +7,7 @@ import 'package:product_scan/services/business_register_service.dart';
 import 'package:product_scan/utils/alert_dialog.dart';
 import 'package:product_scan/utils/colors.dart';
 import 'package:product_scan/utils/constants.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class BusinessRegisterPage extends StatefulWidget {
   static const route = '/businessRegisterPage';
@@ -18,12 +19,23 @@ class BusinessRegisterPage extends StatefulWidget {
 class _BusinessRegisterPage extends State<BusinessRegisterPage> {
   late TextEditingController nameController;
   late BusinessRegisterService _businessRegisterService;
+  late SharedPreferences _prefs;
+  String? businessId = null;
 
   @override
   void initState() {
     super.initState();
     nameController = TextEditingController();
     _businessRegisterService = BusinessRegisterService();
+    _initPrefs();
+  }
+
+  _initPrefs() async {
+    _prefs = await SharedPreferences.getInstance();
+    businessId = _prefs.getString(establishmentId);
+    if (businessId != null) {
+      Navigator.pushNamed(context, ScannerScreen.routeName);
+    }
   }
 
   @override
@@ -84,19 +96,12 @@ class _BusinessRegisterPage extends State<BusinessRegisterPage> {
           style: TextStyle(fontSize: sixteen, fontWeight: FontWeight.bold),
         ),
       ),
-      style: ButtonStyle(
-        // backgroundColor: MaterialStateProperty.all<Color>(Colors.deepPurple),
-        shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-          RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(eighteen),
-          ),
-        ),
-      ),
       onPressed: () async {
         if (nameController.text.isNotEmpty) {
           final businessResponse = await _businessRegisterService
               .registerBusiness(nameController.text);
           FocusScope.of(context).unfocus();
+          nameController.clear();
 
           if (businessResponse != null) {
             Navigator.of(context).pushNamed(ScannerScreen.routeName);
