@@ -137,7 +137,7 @@ class _QRScannerState extends State<QRScanner> {
           listen: false,
         ).getProductByBarcode(result?.code);
 
-        Navigator.pop(context); // out of scanner screen
+        Navigator.pop(context); // dismiss alert
 
         print('product $product');
         if (product != null) {

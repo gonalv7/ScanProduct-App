@@ -271,11 +271,7 @@ class _NewProductRegisterState extends State<ProductRegistration> {
           );
 
           if (response != null) {
-            Navigator.popAndPushNamed(
-              context,
-              '/productFound',
-              arguments: {"product": response},
-            );
+            Navigator.pop(context);
           } else {
             showAlertDialog(context, "Error", errorCreateProduct);
           }

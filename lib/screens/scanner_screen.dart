@@ -32,8 +32,9 @@ class _ScannerStateScreen extends State<ScannerScreen> {
                 height: _buttonHeight,
                 child: ElevatedButton.icon(
                   icon: Icon(Icons.qr_code_scanner),
-                  onPressed: () => Navigator.of(context)
-                      .pushReplacementNamed(QRScanner.routeName),
+                  onPressed: () {
+                    Navigator.of(context).pushNamed(QRScanner.routeName);
+                  },
                   label: Text(
                     'Escanear',
                     style: TextStyle(fontSize: 20),
