@@ -9,7 +9,6 @@ import 'package:product_scan/utils/alert_dialog.dart';
 import 'package:product_scan/utils/constants.dart';
 import 'package:product_scan/utils/size_config.dart';
 import 'package:dotted_border/dotted_border.dart';
-import 'package:image_cropper/image_cropper.dart';
 
 class ProductRegistration extends StatefulWidget {
   static const routeName = '/newProductRegistration';
@@ -184,29 +183,13 @@ class _NewProductRegisterState extends State<ProductRegistration> {
     final pickedFile = await _imagePicker.pickImage(
         source: origin, maxHeight: 480, maxWidth: 640, imageQuality: 50);
     if (pickedFile != null) {
-      _cropImage(pickedFile.path, photo, pictureType, imageBase64);
-      _setImageFile(pictureType);
-    }
-  }
-
-  _cropImage(
-      filePath, String photo, String pictureType, String? imageBase64) async {
-    File? croppedImage = await ImageCropper.cropImage(
-        sourcePath: filePath,
-        maxWidth: 1080,
-        maxHeight: 1080,
-        compressQuality: 50);
-    if (croppedImage != null) {
       setState(() {
-        cropPicture = croppedImage;
+        cropPicture = File(pickedFile.path);
         _setImageFile(pictureType);
       });
-      cropPicture?.readAsBytes().then(
-            (value) => {
-              imageBase64 = base64Encode(value),
-              _setImageBase64(pictureType, imageBase64)
-            },
-          );
+      final bytes = File(pickedFile.path).readAsBytesSync();
+      imageBase64 = base64Encode(bytes);
+      _setImageBase64(pictureType, imageBase64);
     }
   }
 
