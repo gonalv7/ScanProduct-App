@@ -87,7 +87,7 @@ class _MyAppState extends State<MyApp> {
           theme: ThemeData(primarySwatch: Colors.purple),
           // home: LoginScreen(),
           home: auth.isAuthenticated
-              ? goToSelectedPage()
+              ? BusinessRegisterPage()
               : FutureBuilder(
                   future: auth.tryAutoLogin(),
                   builder: (ctx, authResultSnapshot) =>
@@ -100,9 +100,5 @@ class _MyAppState extends State<MyApp> {
         ),
       ),
     );
-  }
-
-  goToSelectedPage() {
-    return businessId != null ? ScannerScreen() : BusinessRegisterPage();
   }
 }

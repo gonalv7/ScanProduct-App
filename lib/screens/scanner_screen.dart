@@ -30,7 +30,10 @@ class _ScannerStateScreen extends State<ScannerScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final _appBar = AppBar(title: Text('Escanear producto'));
+    final _appBar = AppBar(
+      title: Text('Escanear producto'),
+      automaticallyImplyLeading: false,
+    );
     final _buttonWidth = SizeConfig.screenWidth / 1.5;
     final _buttonHeight = SizeConfig.screenHeight * 0.07;
 
@@ -64,10 +67,9 @@ class _ScannerStateScreen extends State<ScannerScreen> {
                 height: _buttonHeight,
                 child: ElevatedButton.icon(
                   icon: Icon(Icons.done_outline_rounded),
-                  onPressed: () => {
-                    Navigator.popAndPushNamed(
-                        context, BusinessRegisterPage.route),
-                    _prefs.remove(establishmentId)
+                  onPressed: () {
+                    Navigator.pop(context);
+                    _prefs.remove(establishmentId);
                   },
                   label: Text(
                     'Finalizar registro',
