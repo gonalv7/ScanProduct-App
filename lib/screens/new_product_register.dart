@@ -3,13 +3,13 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:product_scan/screens/product_valorations_register.dart';
 import 'package:product_scan/services/product_register_service.dart';
 import 'package:product_scan/utils/alert_dialog.dart';
 
 import 'package:product_scan/utils/constants.dart';
 import 'package:product_scan/utils/size_config.dart';
 import 'package:dotted_border/dotted_border.dart';
-import 'package:image_cropper/image_cropper.dart';
 
 class ProductRegistration extends StatefulWidget {
   static const routeName = '/newProductRegistration';
@@ -126,14 +126,17 @@ class _NewProductRegisterState extends State<ProductRegistration> {
       case 'Ingredients':
         productImageFile = ingredientsPicture;
         break;
-      default:
+      case 'Nutritional':
         productImageFile = nutritionalInformationPicture;
         break;
     }
     return Row(
       children: <Widget>[
         GestureDetector(
-          onTap: () => _showPicker(context, 'photo', productImage, imageBase64),
+          onTap: () {
+            _openCamera(context, 'photo', productImage, imageBase64);
+            FocusScope.of(context).unfocus();
+          },
           child: productImageFile == null
               ? DottedBorder(
                   color: Colors.grey,
@@ -166,66 +169,31 @@ class _NewProductRegisterState extends State<ProductRegistration> {
     );
   }
 
-  void _showPicker(
-      context, String photo, String pictureType, String? imageBase64) {
-    showModalBottomSheet(
-        context: context,
-        builder: (BuildContext bc) {
-          return SafeArea(
-            child: Container(
-              child: new Wrap(
-                children: <Widget>[
-                  new ListTile(
-                      leading: new Icon(Icons.photo_library),
-                      title: new Text('Galeria'),
-                      onTap: () {
-                        _processImage(ImageSource.gallery, photo, pictureType,
-                            imageBase64);
-                        Navigator.of(context).pop();
-                      }),
-                  new ListTile(
-                    leading: new Icon(Icons.photo_camera),
-                    title: new Text('Cámara'),
-                    onTap: () {
-                      _processImage(
-                          ImageSource.camera, photo, pictureType, imageBase64);
-                      Navigator.of(context).pop();
-                    },
-                  ),
-                ],
-              ),
-            ),
-          );
-        });
+  void _openCamera(
+    context,
+    String photo,
+    String pictureType,
+    String? imageBase64,
+  ) {
+    _processImage(ImageSource.camera, photo, pictureType, imageBase64);
   }
 
-  _processImage(ImageSource origin, String photo, String pictureType,
-      String? imageBase64) async {
+  _processImage(
+    ImageSource origin,
+    String photo,
+    String pictureType,
+    String? imageBase64,
+  ) async {
     final pickedFile = await _imagePicker.pickImage(
         source: origin, maxHeight: 480, maxWidth: 640, imageQuality: 50);
     if (pickedFile != null) {
-      _cropImage(pickedFile.path, photo, pictureType, imageBase64);
-    }
-  }
-
-  _cropImage(
-      filePath, String photo, String pictureType, String? imageBase64) async {
-    File? croppedImage = await ImageCropper.cropImage(
-        sourcePath: filePath,
-        maxWidth: 1080,
-        maxHeight: 1080,
-        compressQuality: 50);
-    if (croppedImage != null) {
       setState(() {
-        cropPicture = croppedImage;
+        cropPicture = File(pickedFile.path);
         _setImageFile(pictureType);
       });
-      cropPicture?.readAsBytes().then(
-            (value) => {
-              imageBase64 = base64Encode(value),
-              _setImageBase64(pictureType, imageBase64)
-            },
-          );
+      final bytes = File(pickedFile.path).readAsBytesSync();
+      imageBase64 = base64Encode(bytes);
+      _setImageBase64(pictureType, imageBase64);
     }
   }
 
@@ -237,8 +205,9 @@ class _NewProductRegisterState extends State<ProductRegistration> {
       case 'Ingredients':
         this.imageBase64Ingredients = imageBase64;
         break;
-      default:
+      case 'Nutritional':
         this.imageBase64Nutritional = imageBase64;
+        break;
     }
   }
 
@@ -250,8 +219,9 @@ class _NewProductRegisterState extends State<ProductRegistration> {
       case 'Ingredients':
         ingredientsPicture = cropPicture;
         break;
-      default:
+      case 'Nutritional':
         nutritionalInformationPicture = cropPicture;
+        break;
     }
   }
 
@@ -276,7 +246,7 @@ class _NewProductRegisterState extends State<ProductRegistration> {
   Future<void> _submitProduct() async {
     try {
       if (!isPressed) {
-        if (_checkImages()) {
+        if (_checkImages() && _checkProductName()) {
           isPressed = true;
           setState(() => this._isLoading = true);
           var response = await _productRegisterService.registerProduct(
@@ -288,15 +258,19 @@ class _NewProductRegisterState extends State<ProductRegistration> {
           );
 
           if (response != null) {
-            Navigator.of(context).pushNamed(
-              '/productFound',
-              arguments: {"product": response},
-            );
+            Navigator.popAndPushNamed(context, ProductFound.routeName,
+                arguments: {"product": response});
           } else {
             showAlertDialog(context, "Error", errorCreateProduct);
+            isPressed = false;
+            setState(() {
+              this._isLoading = false;
+            });
           }
 
           isPressed = false;
+        } else {
+          showAlertDialog(context, "Error", validationFieldsError);
         }
       }
     } catch (error) {
@@ -317,6 +291,10 @@ class _NewProductRegisterState extends State<ProductRegistration> {
     return imageBase64Front != null &&
         imageBase64Ingredients != null &&
         imageBase64Nutritional != null;
+  }
+
+  bool _checkProductName() {
+    return _productNameController.text.isNotEmpty;
   }
 }
 

@@ -17,7 +17,10 @@ const String productImage2 = "Ingredientes";
 const String productImage3 = "Tabla nutricional";
 const String errorCreateProduct =
     "Hubo un error al agregar el producto. Intente nuevamente";
+const String validationFieldsError =
+    "Debe completar todos los campos para registrar el producto";
 const String base64Heading = "data:image/png;base64,";
+const String establishmentId = 'establishmentId';
 
 // double
 const double buttonWidth = 280;

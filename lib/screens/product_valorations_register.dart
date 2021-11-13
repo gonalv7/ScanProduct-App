@@ -238,7 +238,7 @@ class _ProductFoundState extends State<ProductFound> {
                 var response = await _productRegisterService
                     .registerProductValoration(valoration);
                 if (response != null) {
-                  Navigator.of(context).pushNamed("/scanner");
+                  Navigator.pop(context);
                 }
               },
               child: Container(

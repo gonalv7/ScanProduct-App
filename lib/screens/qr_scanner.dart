@@ -10,6 +10,8 @@ import 'package:provider/provider.dart';
 import 'package:qr_code_scanner/qr_code_scanner.dart';
 
 class QRScanner extends StatefulWidget {
+  static const routeName = '/scannerPage';
+
   @override
   State<StatefulWidget> createState() => _QRScannerState();
 }
@@ -135,18 +137,17 @@ class _QRScannerState extends State<QRScanner> {
           listen: false,
         ).getProductByBarcode(result?.code);
 
-        Navigator.pop(context); // Dismiss Dialog
-        Navigator.pop(context); // out of scanner screen
+        Navigator.pop(context); // dismiss alert
 
         print('product $product');
         if (product != null) {
           print('Encontrado statuscode');
-          Navigator.pushNamed(context, ProductFound.routeName,
+          Navigator.popAndPushNamed(context, ProductFound.routeName,
               arguments: {"product": product});
           // enviar datos de producto, por route params o provider
         } else {
           print('NO ENCONTRADO statuscode');
-          Navigator.pushNamed(context, ProductRegistration.routeName,
+          Navigator.popAndPushNamed(context, ProductRegistration.routeName,
               arguments: {"code": result?.code});
         }
         // si hay error => scanned = false
