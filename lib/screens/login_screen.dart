@@ -103,7 +103,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   TextFormField(
-                    initialValue: 'test2@test.com',
+                    // initialValue: 'test2@test.com',
                     textInputAction: TextInputAction.next,
                     onFieldSubmitted: (_) =>
                         FocusScope.of(context).requestFocus(_passwordFocus),
@@ -112,7 +112,6 @@ class _LoginScreenState extends State<LoginScreen> {
                       if (value == null ||
                           value.isEmpty ||
                           !value.contains('@')) {
-                        //|| value.length < 8) {
                         return 'El email ingresado no es válido';
                       }
                       return null;

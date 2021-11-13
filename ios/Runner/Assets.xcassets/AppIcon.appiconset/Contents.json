@@ -1,124 +1,138 @@
 {
   "images" : [
     {
-      "size" : "20x20",
-      "idiom" : "iphone",
       "filename" : "icon-20@2x.png",
-      "scale" : "2x"
+      "idiom" : "iphone",
+      "scale" : "2x",
+      "size" : "20x20"
     },
     {
-      "size" : "20x20",
-      "idiom" : "iphone",
       "filename" : "icon-20@3x.png",
-      "scale" : "3x"
+      "idiom" : "iphone",
+      "scale" : "3x",
+      "size" : "20x20"
     },
     {
-      "size" : "29x29",
-      "idiom" : "iphone",
       "filename" : "icon-29.png",
-      "scale" : "1x"
+      "idiom" : "iphone",
+      "scale" : "1x",
+      "size" : "29x29"
     },
     {
-      "size" : "29x29",
-      "idiom" : "iphone",
       "filename" : "icon-29@2x.png",
-      "scale" : "2x"
+      "idiom" : "iphone",
+      "scale" : "2x",
+      "size" : "29x29"
     },
     {
-      "size" : "29x29",
-      "idiom" : "iphone",
       "filename" : "icon-29@3x.png",
-      "scale" : "3x"
+      "idiom" : "iphone",
+      "scale" : "3x",
+      "size" : "29x29"
     },
     {
-      "size" : "40x40",
-      "idiom" : "iphone",
       "filename" : "icon-40@2x.png",
-      "scale" : "2x"
+      "idiom" : "iphone",
+      "scale" : "2x",
+      "size" : "40x40"
     },
     {
-      "size" : "40x40",
-      "idiom" : "iphone",
       "filename" : "icon-40@3x.png",
-      "scale" : "3x"
+      "idiom" : "iphone",
+      "scale" : "3x",
+      "size" : "40x40"
     },
     {
-      "size" : "60x60",
-      "idiom" : "iphone",
       "filename" : "icon-60@2x.png",
-      "scale" : "2x"
-    },
-    {
-      "size" : "60x60",
       "idiom" : "iphone",
+      "scale" : "2x",
+      "size" : "60x60"
+    },
+    {
       "filename" : "icon-60@3x.png",
-      "scale" : "3x"
+      "idiom" : "iphone",
+      "scale" : "3x",
+      "size" : "60x60"
     },
     {
-      "size" : "20x20",
-      "idiom" : "ipad",
+      "filename" : "icon-1.png",
+      "idiom" : "ios-marketing",
+      "scale" : "1x",
+      "size" : "1024x1024"
+    },
+    {
       "filename" : "icon-20.png",
-      "scale" : "1x"
-    },
-    {
+      "idiom" : "ipad",
+      "scale" : "1x",
       "size" : "20x20",
-      "idiom" : "ipad",
+      "unassigned" : true
+    },
+    {
       "filename" : "icon-20@2x.png",
-      "scale" : "2x"
+      "idiom" : "ipad",
+      "scale" : "2x",
+      "size" : "20x20",
+      "unassigned" : true
     },
     {
-      "size" : "29x29",
-      "idiom" : "ipad",
       "filename" : "icon-29.png",
-      "scale" : "1x"
-    },
-    {
+      "idiom" : "ipad",
+      "scale" : "1x",
       "size" : "29x29",
-      "idiom" : "ipad",
+      "unassigned" : true
+    },
+    {
       "filename" : "icon-29@2x.png",
-      "scale" : "2x"
+      "idiom" : "ipad",
+      "scale" : "2x",
+      "size" : "29x29",
+      "unassigned" : true
     },
     {
-      "size" : "40x40",
-      "idiom" : "ipad",
       "filename" : "icon-40.png",
-      "scale" : "1x"
-    },
-    {
+      "idiom" : "ipad",
+      "scale" : "1x",
       "size" : "40x40",
-      "idiom" : "ipad",
+      "unassigned" : true
+    },
+    {
       "filename" : "icon-40@2x.png",
-      "scale" : "2x"
+      "idiom" : "ipad",
+      "scale" : "2x",
+      "size" : "40x40",
+      "unassigned" : true
     },
     {
-      "size" : "76x76",
-      "idiom" : "ipad",
       "filename" : "icon-76.png",
-      "scale" : "1x"
-    },
-    {
+      "idiom" : "ipad",
+      "scale" : "1x",
       "size" : "76x76",
-      "idiom" : "ipad",
-      "filename" : "icon-76@2x.png",
-      "scale" : "2x"
+      "unassigned" : true
     },
     {
-      "size" : "83.5x83.5",
+      "filename" : "icon-76@2x.png",
       "idiom" : "ipad",
-      "filename" : "icon-83.5@2x.png",
-      "scale" : "2x"
+      "scale" : "2x",
+      "size" : "76x76",
+      "unassigned" : true
     },
-    {"size":"1024x1024",
-      "filename":"icon.png",
-      "expected-size":"1024",
-      "idiom":"ios-marketing",
-      "folder":"Assets.xcassets/AppIcon.appiconset/",
-      "scale":"1x"
+    {
+      "filename" : "icon-83.5@2x.png",
+      "idiom" : "ipad",
+      "scale" : "2x",
+      "size" : "83.5x83.5",
+      "unassigned" : true
+    },
+    {
+      "filename" : "icon.png",
+      "idiom" : "ios-marketing",
+      "scale" : "1x",
+      "size" : "1024x1024",
+      "unassigned" : true
     }
   ],
-
   "info" : {
-    "version" : 1,
-    "author" : "xcode"
+    "author" : "xcode",
+    "version" : 1
   }
 }
