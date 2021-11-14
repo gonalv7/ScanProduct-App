@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:product_scan/common/http_exception.dart';
 import 'package:product_scan/providers/authentication.dart';
@@ -45,16 +46,18 @@ class _LoginScreenState extends State<LoginScreen> {
       final _email = _authenticationData['email'] as String;
       final _password = _authenticationData['password'] as String;
 
-      await Provider.of<Authentication>(context, listen: false)
-          .authenticate(_email, _password);
+      await Provider.of<Authentication>(
+        context,
+        listen: false,
+      ).authenticate(_email, _password);
     } on HttpException catch (error) {
       print(error.message);
-    } on SocketException catch (_) {
+    } on SocketException catch (error) {
+      print(error);
+
       const errorMessage =
           'No se pudo establecer la comunicación con el servidor. '
           'Asegúrate de tener conexión a internet';
-
-      setState(() => _isLoading = false);
 
       showAlertDialog(
         context,
@@ -63,7 +66,23 @@ class _LoginScreenState extends State<LoginScreen> {
       );
       print(errorMessage);
     } on TimeoutException catch (error) {
-      setState(() => _isLoading = false);
+      print(error);
+
+      showAlertDialog(
+        context,
+        'Error al iniciar sesión',
+        'Por favor, intente nuevamente',
+      );
+    } on FirebaseAuthException catch (error) {
+      print(error);
+
+      showAlertDialog(
+        context,
+        'Error al iniciar sesión',
+        'Por favor, verifique sus credenciales',
+      );
+    } catch (error) {
+      print(error);
 
       showAlertDialog(
         context,
@@ -71,11 +90,11 @@ class _LoginScreenState extends State<LoginScreen> {
         'Por favor, intente nuevamente',
       );
 
-      print(error.message);
-    } catch (error) {
       const errorMessage =
           'Ha ocurrido un error. Por favor intente de nuevo más tarde';
       print(errorMessage);
+    } finally {
+      setState(() => _isLoading = false);
     }
   }
 
