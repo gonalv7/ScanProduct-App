@@ -11,7 +11,6 @@ import 'package:product_scan/providers/authentication.dart';
 import 'package:product_scan/screens/login_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../routes.dart';
-import 'scanner_screen.dart';
 
 class MyApp extends StatefulWidget {
   @override

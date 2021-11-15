@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:product_scan/screens/business_register_screen.dart';
 
 import 'package:product_scan/screens/qr_scanner.dart';
 import 'package:product_scan/utils/constants.dart';
