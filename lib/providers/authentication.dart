@@ -28,11 +28,17 @@ class Authentication with ChangeNotifier {
     try {
       final prefs = await SharedPreferences.getInstance();
 
-      UserCredential userCredential =
-          await _firebaseAuth.signInWithEmailAndPassword(
-        email: email,
-        password: password,
-      ); // ver que respuestas puede traer
+      UserCredential userCredential = await _firebaseAuth
+          .signInWithEmailAndPassword(
+            email: email,
+            password: password,
+          )
+          .timeout(
+            Duration(seconds: 10),
+            onTimeout: () => throw TimeoutException(
+              'Ocurrió un error de comunicación con el servidor. Intente de nuevo más tarde',
+            ),
+          );
 
       final firebaseToken = await userCredential.user?.getIdToken();
       final uid = userCredential.user?.uid;
