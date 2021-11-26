@@ -1,7 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="org.nativescript.scanproduct">
    <application
-        android:label="product_scan"
+        android:label="Product Scan"
         android:icon="@mipmap/ic_launcher">
         <activity
             android:name=".MainActivity"
