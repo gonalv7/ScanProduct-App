@@ -58,6 +58,7 @@ class ProductRegisterService {
 
   Future<String?> registerProductValoration(Valoration valoration) async {
     final prefs = await SharedPreferences.getInstance();
+    print(valoration.barcode);
     final userData =
         json.decode(prefs.getString('userData')!) as Map<String, dynamic>;
     final establishmentId = prefs.getString('establishmentId');
@@ -69,7 +70,7 @@ class ProductRegisterService {
         'uid': '${userData["uid"]}',
       },
       body: jsonEncode(<String, dynamic>{
-        'product_id': valoration.productId,
+        'product_barcode': valoration.barcode,
         'excess_fat': valoration.excessFat,
         'excess_saturated_fat': valoration.excessSaturatedFat,
         'excess_sodium': valoration.excessSodium,
@@ -82,6 +83,7 @@ class ProductRegisterService {
     );
 
     print(response.statusCode);
+    print(response.body);
     if (response.statusCode == 201) {
       return "OK";
     } else {
