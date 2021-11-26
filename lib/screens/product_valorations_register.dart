@@ -226,7 +226,7 @@ class _ProductFoundState extends State<ProductFound> {
             child: ElevatedButton(
               onPressed: () async {
                 var valoration = Valoration(
-                  productId: _product.id,
+                  barcode: _product.barcode,
                   excessFat: _fatExcess,
                   excessSaturatedFat: _saturatedFatExcess,
                   excessSodium: _sodiumExcess,

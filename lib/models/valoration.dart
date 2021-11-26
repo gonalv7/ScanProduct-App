@@ -1,6 +1,6 @@
 class Valoration {
   String? id = "";
-  int? productId = -1;
+  String? barcode = "";
   bool? excessFat = false;
   bool? excessSaturatedFat = false;
   bool? excessSodium = false;
@@ -12,7 +12,7 @@ class Valoration {
 
   Valoration({
     this.id,
-    this.productId,
+    this.barcode,
     this.excessFat,
     this.excessSaturatedFat,
     this.excessSodium,
