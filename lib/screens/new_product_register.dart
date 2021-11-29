@@ -185,7 +185,7 @@ class _NewProductRegisterState extends State<ProductRegistration> {
     String? imageBase64,
   ) async {
     final pickedFile = await _imagePicker.pickImage(
-        source: origin, maxHeight: 480, maxWidth: 640, imageQuality: 50);
+        source: origin, maxHeight: 960, maxWidth: 1280, imageQuality: 100);
     if (pickedFile != null) {
       setState(() {
         cropPicture = File(pickedFile.path);
