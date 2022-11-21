@@ -5,12 +5,15 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:product_scan/common/http_exception.dart';
-import 'package:product_scan/utils/constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../app_environment.dart';
 
 class Authentication with ChangeNotifier {
   String? _token;
   final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
+
+  final String _apiUrl = AppEnvironment.getApiURL();
 
   bool get isAuthenticated {
     return _token != null;
@@ -42,8 +45,7 @@ class Authentication with ChangeNotifier {
 
       final firebaseToken = await userCredential.user?.getIdToken();
       final uid = userCredential.user?.uid;
-
-      final _url = Uri.parse('$apiUrl/users');
+      final _url = Uri.parse('$_apiUrl/users');
       final _headers = <String, String>{
         'Content-Type': 'application/json; charset=UTF-8',
         'Authorization': 'Bearer $firebaseToken',
@@ -76,6 +78,9 @@ class Authentication with ChangeNotifier {
         notifyListeners();
         prefs.setString('userData', userData);
       } else {
+        print(_apiUrl);
+        print(response.statusCode);
+        print(response.body);
         throw Exception('Error de login');
       }
     } catch (error) {
