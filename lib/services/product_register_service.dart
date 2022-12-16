@@ -6,11 +6,13 @@ import 'package:product_scan/utils/constants.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../app_environment.dart';
 import '../models/product.dart';
 
 class ProductRegisterService {
-  String _productRegisterUrl = '/products';
-  String _valorationsUrl = '/valorations';
+  final String _apiUrl = AppEnvironment.getApiURL();
+  final String _productRegisterUrl = '/products';
+  final String _valorationsUrl = '/valorations';
 
   Future<Product?> registerProduct(
       String productName,
@@ -24,7 +26,7 @@ class ProductRegisterService {
         json.decode(prefs.getString('userData')!) as Map<String, dynamic>;
     final http.Response response = await http
         .post(
-          Uri.parse('$apiUrl$_productRegisterUrl'),
+          Uri.parse('$_apiUrl$_productRegisterUrl'),
           headers: <String, String>{
             'Content-Type': 'application/json; charset=UTF-8',
             'Authorization': 'Bearer ${userData["token"]}',
@@ -63,7 +65,7 @@ class ProductRegisterService {
         json.decode(prefs.getString('userData')!) as Map<String, dynamic>;
     final establishmentId = prefs.getString('establishmentId');
     final http.Response response = await http.post(
-      Uri.parse('$apiUrl$_valorationsUrl'),
+      Uri.parse('$_apiUrl$_valorationsUrl'),
       headers: <String, String>{
         'Content-Type': 'application/json; charset=UTF-8',
         'Authorization': 'Bearer ${userData["token"]}',

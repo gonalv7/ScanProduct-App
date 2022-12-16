@@ -1,5 +1,3 @@
-const String apiUrl = "https://procuct-scanner-production.herokuapp.com/api";
-//"https://scan-product-dev.herokuapp.com/api";
 const String registerBusinessText = "Comenzar registro";
 const String businessNameTitleText = "Ingrese el nombre del local";
 const String businessNameLabel = "Nombre";

@@ -4,17 +4,17 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:product_scan/models/product.dart';
-
-import 'package:product_scan/utils/constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class ProductProvider with ChangeNotifier {
+import '../app_environment.dart';
 
+class ProductProvider with ChangeNotifier {
   Future<Product?> getProductByBarcode(String? barcode) async {
     Product? product;
+    final String _apiUrl = AppEnvironment.getApiURL();
 
     try {
-      final uri = Uri.parse('$apiUrl/products/$barcode');
+      final uri = Uri.parse('$_apiUrl/products/$barcode');
       print('uri $uri');
       print('code $barcode');
 

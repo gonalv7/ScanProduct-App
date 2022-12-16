@@ -4,9 +4,11 @@ import 'package:product_scan/utils/constants.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../app_environment.dart';
 import '../models/business.dart';
 
 class BusinessRegisterService {
+  String _apiUrl = AppEnvironment.getApiURL();
   String _businessRegisterUrl = '/establishments';
 
   Future<String?> registerBusiness(String businessName) async {
@@ -16,7 +18,7 @@ class BusinessRegisterService {
     ) as Map<String, dynamic>;
 
     final http.Response response = await http.post(
-      Uri.parse('$apiUrl$_businessRegisterUrl'),
+      Uri.parse('$_apiUrl$_businessRegisterUrl'),
       headers: <String, String>{
         'Content-Type': 'application/json; charset=UTF-8',
         'Authorization': 'Bearer ${userData["token"]}',
