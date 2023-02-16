@@ -119,3 +119,5 @@ app.*.symbols
 **/ios/Podfile
 **/ios/Flutter/**
 **/ios/Runner/**
+
+.fvm/flutter_sdk
