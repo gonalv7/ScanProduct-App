@@ -1,5 +1,3 @@
-import 'package:mobile_scanner/mobile_scanner.dart';
-
 import 'package:flutter/material.dart';
 
 class NewQrScanner extends StatefulWidget {
