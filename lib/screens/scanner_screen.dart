@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../screens/qr_scanner.dart';
 import '../utils/constants.dart';
 import '../utils/size_config.dart';
 import 'package:shared_preferences/shared_preferences.dart';

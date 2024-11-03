@@ -30,7 +30,8 @@ class Authentication with ChangeNotifier {
   Future<void> authenticate(String email, String password) async {
     try {
       final prefs = await SharedPreferences.getInstance();
-
+      print(email);
+      print(password);
       UserCredential userCredential = await _firebaseAuth
           .signInWithEmailAndPassword(
             email: email,
@@ -74,6 +75,8 @@ class Authentication with ChangeNotifier {
         _token = responseData['token'];
 
         final userData = json.encode({'token': _token, 'uid': uid});
+        print(userData);
+        print(token);
 
         notifyListeners();
         prefs.setString('userData', userData);

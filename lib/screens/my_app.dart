@@ -3,7 +3,6 @@ import '../providers/product_provider.dart';
 import '../screens/business_register_screen.dart';
 import '../utils/constants.dart';
 import 'package:provider/provider.dart';
-import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/services.dart';
 
 import '../screens/loading_screen.dart';
@@ -23,27 +22,8 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  bool _initialized = false;
-  bool _error = false;
   late SharedPreferences _prefs;
   String? businessId;
-
-  // Define an async function to initialize FlutterFire
-  void initializeFlutterFire() async {
-    try {
-      // Wait for Firebase to initialize and set `_initialized` state to true
-      await Firebase.initializeApp();
-      setState(() {
-        _initialized = true;
-      });
-    } catch (e) {
-      // Set `_error` state to true if Firebase initialization fails
-      print(e);
-      setState(() {
-        _error = true;
-      });
-    }
-  }
 
   @override
   void initState() {
@@ -61,24 +41,6 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
 
-    if (_error) {
-      return const MaterialApp(
-        home: Scaffold(
-          body: Center(
-            child: Text('There was an error setting up firebase'),
-          ),
-        ),
-      );
-    }
-
-    if (!_initialized) {
-      return const MaterialApp(
-        // home: NewQrScanner(),
-        // home: QRScanner(),
-        home: BarcodeScannerScreen(),
-      );
-    }
-
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(
@@ -92,7 +54,6 @@ class _MyAppState extends State<MyApp> {
         builder: (ctx, auth, _) => MaterialApp(
           debugShowCheckedModeBanner: false,
           theme: ThemeData(primarySwatch: Colors.purple),
-          // home: LoginScreen(),
           home: auth.isAuthenticated
               ? const BusinessRegisterPage()
               : FutureBuilder(
