@@ -1,7 +1,10 @@
 import 'package:barcode_scan2/barcode_scan2.dart';
-import 'package:permission_handler/permission_handler.dart';
 
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:scan_product_app/providers/product_provider.dart';
+import 'package:scan_product_app/screens/new_product_register.dart';
+import 'package:scan_product_app/screens/product_valorations_register.dart';
 
 class BarcodeScannerScreen extends StatefulWidget {
   const BarcodeScannerScreen({super.key});
@@ -13,31 +16,19 @@ class BarcodeScannerScreen extends StatefulWidget {
 class _BarcodeScannerScreenState extends State<BarcodeScannerScreen> {
   String barcodeResult = "Escanea un código de barras";
 
-  Future<void> scanBarcode() async {
-    var cameraStatus = await Permission.camera.status;
+  _scanBarcode(BuildContext context) async {
+    try {
+      final scanResult = await BarcodeScanner.scan();
 
-    if (!cameraStatus.isGranted) {
-      await Permission.camera.request();
-    }
-
-    if (await Permission.camera.isGranted) {
-      try {
-        var scanResult = await BarcodeScanner.scan();
-
-        setState(() {
-          barcodeResult = scanResult.rawContent.isEmpty
-              ? 'No se detectó código'
-              : 'Código escaneado: ${scanResult.rawContent}';
-        });
-      } catch (e) {
-        setState(() {
-          barcodeResult = 'Error al escanear: $e';
-        });
-      }
-    } else {
       setState(() {
-        barcodeResult = 'Permiso de cámara denegado';
+        barcodeResult = scanResult.rawContent.isEmpty
+            ? 'No se detectó código'
+            : _findProduct(scanResult.rawContent, context);
       });
+    } catch (e) {
+      //   setState(() {
+      //     barcodeResult = 'Error al escanear: $e';
+      //   });
     }
   }
 
@@ -58,12 +49,30 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen> {
             ),
             const SizedBox(height: 20),
             ElevatedButton(
-              onPressed: scanBarcode,
+              onPressed: () => _scanBarcode(context),
               child: const Text('Escanear Código de Barras'),
             ),
           ],
         ),
       ),
     );
+  }
+
+  _findProduct(String code, BuildContext context) async {
+    var product = await Provider.of<ProductProvider>(
+      context,
+      listen: false,
+    ).getProductByBarcode(code);
+
+    if (product != null) {
+      print('Encontrado statuscode');
+      Navigator.popAndPushNamed(context, ProductFound.routeName,
+          arguments: {"product": product});
+      // enviar datos de producto, por route params o provider
+    } else {
+      print('NO ENCONTRADO statuscode');
+      Navigator.popAndPushNamed(context, ProductRegistration.routeName,
+          arguments: {"code": code});
+    }
   }
 }

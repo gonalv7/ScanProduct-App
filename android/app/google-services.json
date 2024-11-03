@@ -3,7 +3,7 @@
     "project_number": "640792577086",
     "firebase_url": "https://scanproduct-9565f.firebaseio.com",
     "project_id": "scanproduct-9565f",
-    "storage_bucket": "scanproduct-9565f.appspot.com"
+    "storage_bucket": "scanproduct-9565f.firebasestorage.app"
   },
   "client": [
     {
@@ -56,10 +56,10 @@
               "client_type": 3
             },
             {
-              "client_id": "640792577086-pdok13b9vo3tk0jgnfp5iqsb5ke170e6.apps.googleusercontent.com",
+              "client_id": "640792577086-jp0oljf72m4lafrmab8ji7m0okj065of.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "org.nativescript.scanproduct"
+                "bundle_id": "com.goforit.productScan"
               }
             }
           ]
