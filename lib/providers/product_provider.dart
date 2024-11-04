@@ -1,15 +1,14 @@
-import 'dart:async';
 import 'dart:convert';
-
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
-import '../models/product.dart';
+import 'package:scan_product_app/app_environment.dart';
+import 'package:scan_product_app/models/product.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
-import '../app_environment.dart';
+import 'package:tuple/tuple.dart';
 
 class ProductProvider with ChangeNotifier {
-  Future<Product?> getProductByBarcode(String? barcode) async {
+  Future<Tuple2<Product?, int>> getProductByBarcode(String? barcode) async {
     Product? product;
     final String apiUrl = AppEnvironment.getApiURL();
 
@@ -43,18 +42,19 @@ class ProductProvider with ChangeNotifier {
             ),
           );
 
-      print(response.statusCode);
-
       if (response.statusCode == 200) {
         final responseBody = jsonDecode(response.body);
         product = Product.fromJson(responseBody);
-        return product;
+        return Tuple2(product,
+            response.statusCode); // Return product with status code 200
       }
 
-      return null;
+      return Tuple2(
+          null, response.statusCode); // Return null if status code is not 200
     } catch (e) {
       print('hubo error $e');
-      rethrow;
+      return const Tuple2(
+          null, 500); // Return null with status code 500 on error
     }
   }
 }
