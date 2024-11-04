@@ -1,4 +1,4 @@
-package com.example.scan_product_app
+package org.nativescript.scanproduct
 
 import io.flutter.embedding.android.FlutterActivity
 
