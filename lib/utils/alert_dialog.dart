@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import '../providers/authentication.dart';
 import 'constants.dart';
 
 showAlertDialog(BuildContext context, String title, String message) {
@@ -34,9 +36,9 @@ void showTimeOutDialog(BuildContext context) {
           "Tu sesión ha expirado. Por favor, inicia sesión nuevamente."),
       actions: [
         TextButton(
-          onPressed: () {
+          onPressed: () async {
             Navigator.of(context).pop();
-            Navigator.pushReplacementNamed(context, "/login");
+            await Provider.of<Authentication>(context, listen: false).logout();
           },
           child: const Text("OK"),
         ),

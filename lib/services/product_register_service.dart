@@ -59,8 +59,14 @@ class ProductRegisterService {
             ),
           );
 
-      final product = Product.fromJson(json.decode(response.body));
-      return Tuple2(response.statusCode, product);
+      Product? product;
+      final statusCode = response.statusCode;
+
+      if (statusCode == 201) {
+        product = Product.fromJson(json.decode(response.body));
+      }
+
+      return Tuple2(statusCode, product);
     } catch (e) {
       return const Tuple2(500, null);
     }

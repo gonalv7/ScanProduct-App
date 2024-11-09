@@ -10,9 +10,6 @@ import '../providers/authentication.dart';
 import '../screens/login_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../routes.dart';
-import 'bar_code_scanner.dart';
-// import 'new_qr_scanner.dart';
-// import 'qr_scanner.dart';
 
 class MyApp extends StatefulWidget {
   const MyApp({super.key});
