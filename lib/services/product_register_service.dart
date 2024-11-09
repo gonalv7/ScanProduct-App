@@ -20,48 +20,53 @@ class ProductRegisterService {
       String imageBase64Front,
       String imageBase64Ingredients,
       String imageBase64Nutritional) async {
-    final prefs = await SharedPreferences.getInstance();
-    final userData =
-        jsonDecode(prefs.getString('userData')!) as Map<String, dynamic>;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final userData =
+          jsonDecode(prefs.getString('userData')!) as Map<String, dynamic>;
 
-    final Uri uri = Uri.parse('$_apiUrl$_productRegisterUrl');
+      final Uri uri = Uri.parse('$_apiUrl$_productRegisterUrl');
 
-    final token = userData['token'] as String;
-    final userId = userData['uid'] as String;
+      final token = userData['token'] as String;
+      final userId = userData['uid'] as String;
 
-    final headers = <String, String>{
-      'Content-Type': 'application/json; charset=UTF-8',
-      'Authorization': 'Bearer $token',
-      'uid': userId
-    };
+      final headers = <String, String>{
+        'Content-Type': 'application/json; charset=UTF-8',
+        'Authorization': 'Bearer $token',
+        'uid': userId
+      };
 
-    final http.Response response = await http
-        .post(
-          uri,
-          headers: headers,
-          body: jsonEncode(
-            <String, dynamic>{
-              'name': productName,
-              'barcode': barcode,
-              'main_photo': '$base64Heading$imageBase64Front',
-              'second_photo': '$base64Heading$imageBase64Ingredients',
-              'third_photo': '$base64Heading$imageBase64Nutritional'
-            },
-          ),
-        )
-        .timeout(
-          const Duration(seconds: 30),
-          onTimeout: () => throw TimeoutException(
-            'Ocurrió un error de comunicación con el servidor. Intente de nuevo más tarde',
-          ),
-        );
+      final http.Response response = await http
+          .post(
+            uri,
+            headers: headers,
+            body: jsonEncode(
+              <String, dynamic>{
+                'name': productName,
+                'barcode': barcode,
+                'main_photo': '$base64Heading$imageBase64Front',
+                'second_photo': '$base64Heading$imageBase64Ingredients',
+                'third_photo': '$base64Heading$imageBase64Nutritional'
+              },
+            ),
+          )
+          .timeout(
+            const Duration(seconds: 30),
+            onTimeout: () => throw TimeoutException(
+              'Ocurrió un error de comunicación con el servidor. Intente de nuevo más tarde',
+            ),
+          );
 
-    if (response.statusCode == 201) {
-      final product = Product.fromJson(json.decode(response.body));
+      if (response.statusCode == 201) {
+        final product = Product.fromJson(json.decode(response.body));
 
-      return product;
-    } else {
-      return null;
+        return product;
+      } else {
+        return null;
+      }
+    } catch (e) {
+      print(e);
+      rethrow;
     }
   }
 

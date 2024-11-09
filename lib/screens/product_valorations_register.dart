@@ -231,7 +231,9 @@ class _ProductFoundState extends State<ProductFound> {
               var response = await _productRegisterService
                   .registerProductValoration(valoration);
               if (response != null) {
-                Navigator.pop(context);
+                if (context.mounted) {
+                  Navigator.pop(context);
+                }
               }
             },
             child: Text(
