@@ -38,7 +38,7 @@ class Authentication with ChangeNotifier {
             password: password,
           )
           .timeout(
-            const Duration(seconds: 10),
+            const Duration(seconds: 30),
             onTimeout: () => throw TimeoutException(
               'Ocurrió un error de comunicación con el servidor. Intente de nuevo más tarde',
             ),
