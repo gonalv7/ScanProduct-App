@@ -20,18 +20,25 @@ class ProductRegisterService {
       String imageBase64Front,
       String imageBase64Ingredients,
       String imageBase64Nutritional) async {
-    print(productName);
     final prefs = await SharedPreferences.getInstance();
     final userData =
-        json.decode(prefs.getString('userData')!) as Map<String, dynamic>;
+        jsonDecode(prefs.getString('userData')!) as Map<String, dynamic>;
+
+    final Uri uri = Uri.parse('$_apiUrl$_productRegisterUrl');
+
+    final token = userData['token'] as String;
+    final userId = userData['uid'] as String;
+
+    final headers = <String, String>{
+      'Content-Type': 'application/json; charset=UTF-8',
+      'Authorization': 'Bearer $token',
+      'uid': userId
+    };
+
     final http.Response response = await http
         .post(
-          Uri.parse('$_apiUrl$_productRegisterUrl'),
-          headers: <String, String>{
-            'Content-Type': 'application/json; charset=UTF-8',
-            'Authorization': 'Bearer ${userData["token"]}',
-            'uid': '${userData["uid"]}',
-          },
+          uri,
+          headers: headers,
           body: jsonEncode(
             <String, dynamic>{
               'name': productName,
@@ -43,15 +50,15 @@ class ProductRegisterService {
           ),
         )
         .timeout(
-          const Duration(seconds: 10),
+          const Duration(seconds: 30),
           onTimeout: () => throw TimeoutException(
             'Ocurrió un error de comunicación con el servidor. Intente de nuevo más tarde',
           ),
         );
 
-    print(response.statusCode);
     if (response.statusCode == 201) {
-      var product = Product.fromJson(json.decode(response.body));
+      final product = Product.fromJson(json.decode(response.body));
+
       return product;
     } else {
       return null;

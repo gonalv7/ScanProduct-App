@@ -91,7 +91,7 @@ class _NewProductRegisterState extends State<ProductRegistration> {
             if (_isLoading)
               const CircularProgressIndicator()
             else
-              _submitButton(screenWidth, screenHeight * 0.07)
+              _submitButton(screenWidth, screenHeight * 0.07, context)
           ],
         ),
       ),
@@ -225,12 +225,12 @@ class _NewProductRegisterState extends State<ProductRegistration> {
     }
   }
 
-  Widget _submitButton(double width, double height) {
+  Widget _submitButton(double width, double height, BuildContext context) {
     return SizedBox(
       width: width,
       height: height,
       child: ElevatedButton(
-        onPressed: () => _submitProduct(),
+        onPressed: () => _submitProduct(context),
         child: const Text(
           productButtontext,
           style: TextStyle(fontSize: 25),
@@ -239,13 +239,14 @@ class _NewProductRegisterState extends State<ProductRegistration> {
     );
   }
 
-  Future<void> _submitProduct() async {
+  Future<void> _submitProduct(BuildContext context) async {
     try {
       if (!isPressed) {
         if (_checkImages() && _checkProductName()) {
           isPressed = true;
-          setState(() => this._isLoading = true);
-          var response = await _productRegisterService.registerProduct(
+          setState(() => _isLoading = true);
+
+          final response = await _productRegisterService.registerProduct(
             _productNameController.text,
             _barcode,
             imageBase64Front!,
@@ -254,13 +255,20 @@ class _NewProductRegisterState extends State<ProductRegistration> {
           );
 
           if (response != null) {
-            Navigator.popAndPushNamed(context, ProductFound.routeName,
-                arguments: {"product": response});
+            if (context.mounted) {
+              Navigator.popAndPushNamed(
+                context,
+                ProductFound.routeName,
+                arguments: {"product": response},
+              );
+            }
           } else {
-            showAlertDialog(context, "Error", errorCreateProduct);
+            if (context.mounted) {
+              showAlertDialog(context, "Error", errorCreateProduct);
+            }
             isPressed = false;
             setState(() {
-              this._isLoading = false;
+              _isLoading = false;
             });
           }
 
@@ -271,11 +279,14 @@ class _NewProductRegisterState extends State<ProductRegistration> {
       }
     } catch (error) {
       setState(() => this._isLoading = false);
-      showAlertDialog(
-        context,
-        'Error al registrar el producto',
-        'Por favor, intente nuevamente',
-      );
+
+      if (context.mounted) {
+        showAlertDialog(
+          context,
+          'Error al registrar el producto',
+          'Por favor, intente nuevamente',
+        );
+      }
 
       const errorMessage =
           'Ha ocurrido un error. Por favor intente de nuevo más tarde';
