@@ -46,9 +46,10 @@ class _ProductFoundState extends State<ProductFound> {
     final appBarHeight = SizeConfig.appBarHeight;
     final statusBarHeight = SizeConfig.statusBarHeight;
     final paddingTop = SizeConfig.blockSizeVertical * 1.6;
+
     if (ModalRoute.of(context) != null) {
-      final Map<String, Object> argument =
-          ModalRoute.of(context)!.settings.arguments! as Map<String, Object>;
+      final Map<String, dynamic> argument =
+          ModalRoute.of(context)!.settings.arguments! as Map<String, dynamic>;
       _product = argument['product'] as Product;
     }
 
