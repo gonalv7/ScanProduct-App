@@ -30,12 +30,15 @@ class BusinessRegisterService {
       }),
     );
 
-    // If the server did return a 201 CREATED response,
-    // then parse the JSON.
-    final establishmentJson = jsonDecode(response.body)['establishment'];
-    final establishmentData = Business.fromJson(establishmentJson);
-    final id = establishmentData.id;
-    prefs.setString(establishmentId, '$id');
-    return response.statusCode;
+    final responseStatusCode = response.statusCode;
+
+    if (responseStatusCode == 201) {
+      final establishmentJson = jsonDecode(response.body)['establishment'];
+      final establishmentData = Business.fromJson(establishmentJson);
+      final id = establishmentData.id;
+      prefs.setString(establishmentId, '$id');
+    }
+
+    return responseStatusCode;
   }
 }
