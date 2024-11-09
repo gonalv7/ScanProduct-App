@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:tuple/tuple.dart';
+
 import '../models/valoration.dart';
 import '../utils/constants.dart';
 import 'package:http/http.dart' as http;
@@ -14,7 +16,7 @@ class ProductRegisterService {
   final String _productRegisterUrl = '/products';
   final String _valorationsUrl = '/valorations';
 
-  Future<Product?> registerProduct(
+  Future<Tuple2<int, Product?>> registerProduct(
       String productName,
       String barcode,
       String imageBase64Front,
@@ -57,20 +59,14 @@ class ProductRegisterService {
             ),
           );
 
-      if (response.statusCode == 201) {
-        final product = Product.fromJson(json.decode(response.body));
-
-        return product;
-      } else {
-        return null;
-      }
+      final product = Product.fromJson(json.decode(response.body));
+      return Tuple2(response.statusCode, product);
     } catch (e) {
-      print(e);
-      rethrow;
+      return const Tuple2(500, null);
     }
   }
 
-  Future<String?> registerProductValoration(Valoration valoration) async {
+  Future<int> registerProductValoration(Valoration valoration) async {
     final prefs = await SharedPreferences.getInstance();
     print(valoration.barcode);
     final userData =
@@ -95,13 +91,6 @@ class ProductRegisterService {
         'establishment_id': establishmentId,
       }),
     );
-
-    print(response.statusCode);
-    print(response.body);
-    if (response.statusCode == 201) {
-      return "OK";
-    } else {
-      return null;
-    }
+    return response.statusCode;
   }
 }

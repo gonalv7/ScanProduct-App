@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:scan_product_app/utils/alert_dialog.dart';
 import '../models/product.dart';
 import '../models/valoration.dart';
 import '../services/product_register_service.dart';
@@ -230,10 +231,10 @@ class _ProductFoundState extends State<ProductFound> {
               );
               var response = await _productRegisterService
                   .registerProductValoration(valoration);
-              if (response != null) {
-                if (context.mounted) {
-                  Navigator.pop(context);
-                }
+              if (response == 201) {
+                Navigator.pop(context);
+              } else {
+                _handleError(response, context);
               }
             },
             child: Text(
@@ -244,5 +245,13 @@ class _ProductFoundState extends State<ProductFound> {
         ),
       ),
     );
+  }
+
+  void _handleError(int statusCode, BuildContext context) {
+    if (statusCode == 401) {
+      showTimeOutDialog(context);
+    } else if (statusCode == 500) {
+      showAlertDialog(context, errorText, errorValorationsRegistration);
+    }
   }
 }

@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
+import 'package:tuple/tuple.dart';
 
 import '../utils/constants.dart';
 import '../app_environment.dart';
@@ -11,7 +12,7 @@ class BusinessRegisterService {
   String apiUrl = AppEnvironment.getApiURL();
   String businessRegisterUrl = '/establishments';
 
-  Future<String?> registerBusiness(String businessName) async {
+  Future<int> registerBusiness(String businessName) async {
     final prefs = await SharedPreferences.getInstance();
     final userData = jsonDecode(
       prefs.getString('userData')!,
@@ -29,18 +30,12 @@ class BusinessRegisterService {
       }),
     );
 
-    if (response.statusCode == 201) {
-      // If the server did return a 201 CREATED response,
-      // then parse the JSON.
-      final establishmentJson = jsonDecode(response.body)['establishment'];
-      final establishmentData = Business.fromJson(establishmentJson);
-      final id = establishmentData.id;
-      final name = establishmentData.name;
-      final prefs = await SharedPreferences.getInstance();
-      prefs.setString(establishmentId, '$id');
-      return name;
-    } else {
-      return null;
-    }
+    // If the server did return a 201 CREATED response,
+    // then parse the JSON.
+    final establishmentJson = jsonDecode(response.body)['establishment'];
+    final establishmentData = Business.fromJson(establishmentJson);
+    final id = establishmentData.id;
+    prefs.setString(establishmentId, '$id');
+    return response.statusCode;
   }
 }

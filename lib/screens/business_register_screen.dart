@@ -91,7 +91,7 @@ class _BusinessRegisterPage extends State<BusinessRegisterPage> {
       child: Container(
         width: buttonWidth,
         height: buttonHeight,
-        padding: EdgeInsets.only(top: five),
+        padding: const EdgeInsets.only(top: five),
         child: const Text(
           registerBusinessText,
           textAlign: TextAlign.center,
@@ -105,15 +105,27 @@ class _BusinessRegisterPage extends State<BusinessRegisterPage> {
           FocusScope.of(context).unfocus();
           nameController.clear();
 
-          if (businessResponse != null) {
-            Navigator.of(context).pushNamed(ScannerScreen.routeName);
+          if (businessResponse == 201) {
+            if (context.mounted) {
+              Navigator.of(context).pushNamed(ScannerScreen.routeName);
+            }
           } else {
-            showAlertDialog(context, errorText, errorRegisterBusinessText);
+            if (context.mounted) {
+              _handleError(businessResponse, context);
+            }
           }
         } else {
           showAlertDialog(context, errorText, errorEmptyNameText);
         }
       },
     );
+  }
+
+  void _handleError(int statusCode, BuildContext context) {
+    if (statusCode == 401) {
+      showTimeOutDialog(context);
+    } else if (statusCode == 500) {
+      showAlertDialog(context, errorText, errorRegisterBusinessText);
+    }
   }
 }

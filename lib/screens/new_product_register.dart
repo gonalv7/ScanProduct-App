@@ -254,24 +254,23 @@ class _NewProductRegisterState extends State<ProductRegistration> {
             imageBase64Nutritional!,
           );
 
-          if (response != null) {
+          if (response.item1 == 201 && response.item2 != null) {
             if (context.mounted) {
               Navigator.popAndPushNamed(
                 context,
                 ProductFound.routeName,
-                arguments: {"product": response},
+                arguments: {"product": response.item2},
               );
             }
           } else {
             if (context.mounted) {
-              showAlertDialog(context, "Error", errorCreateProduct);
+              _handleError(response.item1, context);
             }
             isPressed = false;
             setState(() {
               _isLoading = false;
             });
           }
-
           isPressed = false;
         } else {
           showAlertDialog(context, "Error", validationFieldsError);
@@ -287,10 +286,14 @@ class _NewProductRegisterState extends State<ProductRegistration> {
           'Por favor, intente nuevamente',
         );
       }
+    }
+  }
 
-      const errorMessage =
-          'Ha ocurrido un error. Por favor intente de nuevo más tarde';
-      print(errorMessage);
+  void _handleError(int statusCode, BuildContext context) {
+    if (statusCode == 401) {
+      showTimeOutDialog(context);
+    } else if (statusCode == 500) {
+      showAlertDialog(context, errorText, errorCreateProduct);
     }
   }
 
@@ -305,12 +308,12 @@ class _NewProductRegisterState extends State<ProductRegistration> {
   }
 }
 
-Widget _productNameInput(TextEditingController _productNameController) {
+Widget _productNameInput(TextEditingController productNameController) {
   return Container(
     padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
     child: TextField(
       textCapitalization: TextCapitalization.sentences,
-      controller: _productNameController,
+      controller: productNameController,
       decoration: const InputDecoration(
         labelText: 'Nombre del producto',
         // border: const OutlineInputBorder(),

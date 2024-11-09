@@ -5,6 +5,8 @@ import 'package:scan_product_app/providers/product_provider.dart';
 import 'package:scan_product_app/screens/new_product_register.dart';
 import 'package:scan_product_app/screens/product_valorations_register.dart';
 
+import '../utils/alert_dialog.dart';
+
 class BarcodeScannerScreen extends StatefulWidget {
   const BarcodeScannerScreen({super.key});
 
@@ -40,19 +42,23 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen> {
       listen: false,
     ).getProductByBarcode(code);
     if (response.item1 != null) {
-      Navigator.popAndPushNamed(
-        context,
-        ProductFound.routeName,
-        arguments: {"product": response.item1},
-      );
+      if (context.mounted) {
+        Navigator.popAndPushNamed(
+          context,
+          ProductFound.routeName,
+          arguments: {"product": response.item1},
+        );
+      }
     } else {
-      _handleError(response.item2, code, context);
+      if (context.mounted) {
+        _handleError(response.item2, code, context);
+      }
     }
   }
 
   void _handleError(int statusCode, String code, BuildContext context) {
     if (statusCode == 401) {
-      Navigator.pushReplacementNamed(context, "/login");
+      showTimeOutDialog(context);
     } else if (statusCode == 500) {
       _showErrorDialog(
           context, "Ocurrió un error en el servidor. Intente más tarde.");

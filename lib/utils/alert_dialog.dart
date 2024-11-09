@@ -24,3 +24,23 @@ showAlertDialog(BuildContext context, String title, String message) {
     },
   );
 }
+
+void showTimeOutDialog(BuildContext context) {
+  showDialog(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: const Text("Sesión expirada"),
+      content: const Text(
+          "Tu sesión ha expirado. Por favor, inicia sesión nuevamente."),
+      actions: [
+        TextButton(
+          onPressed: () {
+            Navigator.of(context).pop();
+            Navigator.pushReplacementNamed(context, "/login");
+          },
+          child: const Text("OK"),
+        ),
+      ],
+    ),
+  );
+}

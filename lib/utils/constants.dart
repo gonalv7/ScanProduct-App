@@ -17,6 +17,8 @@ const String errorCreateProduct =
     "Hubo un error al agregar el producto. Intente nuevamente";
 const String validationFieldsError =
     "Debe completar todos los campos para registrar el producto";
+const String errorValorationsRegistration =
+    "Hubo un error al registrar las valoraciones. Intente nuevamente";
 const String base64Heading = "data:image/png;base64,";
 const String establishmentId = 'establishmentId';
 
