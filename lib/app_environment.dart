@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 
 class AppEnvironment {
   static const String _prodApiUrl = "https://scan-product-prod.fly.dev/api";
-  static const String _devApiUrl = "https://scan-product-dev.fly.dev/api/api";
+  static const String _devApiUrl = "https://scan-product-dev.fly.dev/api";
 
   //https://scan-product-dev.fly.dev/api
 
